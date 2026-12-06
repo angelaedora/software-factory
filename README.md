@@ -28,7 +28,7 @@ These items are marked unverified in the guide:
 <!-- timeline:start -->
 ## Timeline
 
-Latest 5 of 9 sources. The full list is in [TIMELINE.md](TIMELINE.md).
+Latest 5 of 10 sources. The full list is in [TIMELINE.md](TIMELINE.md).
 
 > ● **[The Software Factory: From Bug Report to Production Code](https://www.youtube.com/watch?v=exiwa9QbQXI)**<br>Davis Palmie, Factory<br>October 2026 · [PR #8](https://github.com/angelaedora/software-factory/pull/8)
 >
