@@ -1016,7 +1016,7 @@ ol.timeline > li::before {
   <h2>Step-by-step Cursor setup</h2>
   <p>Build in layers and let rules come from agent failures. Do not start with dozens of rules. Cloud Agents need Premium or higher, Teams, or Enterprise; Free and Plus do not include them.</p>
   <ol class="steps">
-    <li><strong>Decide the target and the blast radius.</strong> Aim for level 3 to 4: agents write most of the code, you review PRs and traces. This is not a dark factory. Write down protected zones: crypto and FIPS-boundary code, auth, key handling, CI config, and <code>.cursor/</code>. The talk's rule: humans decide security, auth, databases and payments.</li>
+    <li><strong>Decide the target and the blast radius.</strong> Aim for level 3 to 4: agents write most of the code, you review PRs and traces. This is not a dark factory. Write down protected zones: crypto code, auth, key handling, CI config, and <code>.cursor/</code>. The talk's rule: humans decide security, auth, databases and payments.</li>
     <li><strong>Make the repo agent-friendly.</strong> Add <code>AGENTS.md</code> at the root (how to build, test, lint and run; where things live; do and don't), plus nested files in sub-areas. Make start, test and lint one-liners with standard names so agents can find them. Keep reference implementations. Add <code>docs/factory/</code> for specs, plans and a short factory README with owners.</li>
     <li><strong>Make work verifiable.</strong> One command each for unit tests, integration tests, lint and typecheck, documented in <code>AGENTS.md</code>. For UI, a Playwright suite the agent can run. Add a <code>stop</code> hook that blocks “done” until tests pass, with <code>loop_limit</code> so it cannot spin forever. Keep acceptance tests and graders outside the agent's write scope. Held-out tests in <code>evals/holdout/</code> are also hidden from reads (<code>.cursorignore</code> plus <code>guard-holdout.sh</code>).</li>
     <li><strong>Put guardrails in before you scale.</strong> <code>.cursor/hooks.json</code> with <code>failClosed: true</code> for protected-path writes, secret file reads and risky shell commands. CLI permissions in <code>.cursor/cli.json</code> (deny beats allow). <code>.cursorignore</code> for files the agent should never see. Server side: branch protection plus CODEOWNERS on <code>.cursor/**</code>, <code>.github/**</code>, protected code and <code>evals/</code>.</li>
@@ -1120,8 +1120,8 @@ alwaysApply: true
 <div class="code-block">
   <div class="code-head"><span>.cursor/rules/crypto-boundary.mdc</span><span></span><button type="button" class="copy-btn">Copy</button></div>
   <pre><code>---
-description: Rules for code in the crypto/FIPS boundary
-globs: crypto/**, fips/**, **/*openssl*
+description: Rules for code in the crypto boundary
+globs: crypto/**, **/*openssl*
 alwaysApply: false
 ---
 - Agents may propose changes as a patch description only; humans write or review every line here.
@@ -1260,7 +1260,7 @@ Report findings by severity. Do not edit files.
 <details class="file"><summary>.cursor/BUGBOT.md</summary>
 <div class="code-block">
   <div class="code-head"><span>.cursor/BUGBOT.md</span><span></span><button type="button" class="copy-btn">Copy</button></div>
-  <pre><code>- Flag any change under crypto/, fips/, auth/ unless the PR description says "HUMAN-REVIEWED".
+  <pre><code>- Flag any change under crypto/, auth/ unless the PR description says "HUMAN-REVIEWED".
 - Flag edits to evals/, .cursor/, .github/ made in the same PR as feature code.
 - Flag disabled/weakened tests or removed assertions.
 </code></pre>
@@ -1344,7 +1344,6 @@ agent -p --sandbox enabled -w feat-123 --output-format json "/factory-implement 
     <li>Team consistency is a culture problem more than a tooling one.</li>
     <li>Hooks run on the client. Back them with server-side controls.</li>
     <li>Bugbot findings default to <code>neutral</code> checks and do not block merges by default.</li>
-    <li>The talk does not cover FIPS or other regulated environments. For crypto-boundary work, keep the boundary human-written and use agents for tests, docs and the harness around it.</li>
   </ul>
   <div class="callout warn">
     <span class="label">Unverified, check before relying on it</span>
