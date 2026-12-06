@@ -28,12 +28,8 @@ These items are marked unverified in the guide:
 <!-- timeline:start -->
 ## Timeline
 
-> ● **[Building your own software factory](https://www.youtube.com/watch?v=rnDm57Py54A)**<br>Eric Zakariasson, Cursor<br>April 2026
->
-> ● **[Replacing 12K LoC with a 200 LoC Skill](https://www.youtube.com/watch?v=WE_Gnowy3uw)**<br>David Gomes, Cursor<br>April 2026 · [PR #16](https://github.com/angelaedora/software-factory/pull/16)
->
-> ● **[Why Software Factories Fail](https://www.youtube.com/watch?v=Ib5GBkD555M)**<br>Dex Horthy, Human Layer<br>July 2026 · [PR #14](https://github.com/angelaedora/software-factory/pull/14)
->
+Latest 5 of 9 sources. The full list is in [TIMELINE.md](TIMELINE.md).
+
 > ● **[The Software Factory: From Bug Report to Production Code](https://www.youtube.com/watch?v=exiwa9QbQXI)**<br>Davis Palmie, Factory<br>October 2026 · [PR #8](https://github.com/angelaedora/software-factory/pull/8)
 >
 > ● **[All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)**<br>Lauren Tan, xAI<br>November 2026 · [PR #5](https://github.com/angelaedora/software-factory/pull/5)
