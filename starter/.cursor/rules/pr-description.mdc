@@ -2,6 +2,6 @@
 description: When opening or updating a pull request
 alwaysApply: false
 ---
-- Fill in `.github/pull_request_template.md`: Summary, Before, After, How verified.
+- Fill in `.github/pull_request_template.md`: Summary, Owner, Before, After, Evidence.
 - Use the `pr-before-after` skill to write the Before and After Mermaid diagrams. Do not leave the fences empty.
-- Agent PRs without both diagrams fail the `pr-diagram-check` workflow.
+- Agent PRs without both diagrams fail the `pr-diagram-check` workflow. Labelled `agent-written` PRs also need an `Owner:` line and an `## Evidence` section (`agent-pr-evidence`).

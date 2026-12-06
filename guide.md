@@ -159,34 +159,27 @@ Track: runs that touched no files, loops, CI failure rates, revert rate, review 
 .
 ├── AGENTS.md
 ├── CODEOWNERS                       # (or .github/CODEOWNERS) protect factory + evals
-├── docs/factory/
-│   ├── README.md                    # map of the factory, owners, how to change it
-│   ├── specs/                       # one spec per unit of work (human-approved)
-│   └── plans/                       # saved Plan Mode output
-├── evals/                           # acceptance tests / graders (agent-read-only by policy)
-├── .cursorignore
+├── docs/factory/                    # specs, plans, promises, readiness, loops, registry, scorecard
+├── evals/                           # acceptance tests (agents cannot edit)
+│   └── holdout/                     # hidden from agents
+├── .cursorignore                    # includes evals/holdout/
+├── .github/
+│   ├── pull_request_template.md     # Summary, Owner, Before, After, Evidence
+│   └── workflows/                   # pr-diagram-check, agent-pr-evidence, outer-loop
+├── oxlint.config.example.ts
+├── scripts/factory-scorecard.sh
 └── .cursor/
     ├── hooks.json
-    ├── hooks/
-    │   ├── guard-shell.sh
-    │   ├── guard-read.sh
-    │   ├── guard-write.sh
-    │   └── require-tests.sh
-    ├── rules/
-    │   ├── factory-core.mdc
-    │   └── crypto-boundary.mdc
-    ├── skills/
-    │   ├── factory-spec/SKILL.md
-    │   ├── factory-implement/SKILL.md
-    │   └── factory-verify/SKILL.md
-    ├── agents/
-    │   ├── verifier.md
-    │   └── security-auditor.md
+    ├── hooks/                       # guard-shell, guard-read, guard-write, guard-holdout, require-tests, lib/log-hit.sh
+    ├── rules/                       # factory-core, crypto-boundary, corrections-become-checks, pr-description, pr-provenance
+    ├── skills/                      # see "Also in the starter pack" below
+    ├── agents/                      # verifier, security-auditor, user-tester
     ├── BUGBOT.md
     ├── config/bugbot.yaml
-    ├── cli.json                     # CLI permissions (project)
-    ├── environment.json             # cloud agent env (optional)
-    └── worktrees.json               # worktree setup
+    ├── cli.json
+    ├── environment.json             # optional
+    ├── worktrees.json
+    └── worktree-setup.sh
 ```
 
 ### AGENTS.md
@@ -230,10 +223,12 @@ alwaysApply: false
   "version": 1,
   "hooks": {
     "beforeShellExecution": [
-      { "command": ".cursor/hooks/guard-shell.sh", "failClosed": true, "timeout": 10 }
+      { "command": ".cursor/hooks/guard-shell.sh", "failClosed": true, "timeout": 10 },
+      { "command": ".cursor/hooks/guard-holdout.sh", "failClosed": true, "timeout": 10 }
     ],
     "beforeReadFile": [
-      { "command": ".cursor/hooks/guard-read.sh", "failClosed": true, "timeout": 10 }
+      { "command": ".cursor/hooks/guard-read.sh", "failClosed": true, "timeout": 10 },
+      { "command": ".cursor/hooks/guard-holdout.sh", "failClosed": true, "timeout": 10 }
     ],
     "preToolUse": [
       { "command": ".cursor/hooks/guard-write.sh", "matcher": "Write", "failClosed": true, "timeout": 10 }
@@ -291,6 +286,8 @@ else
 fi
 ```
 (Hooks fail OPEN by default unless `failClosed: true`; only permission hooks block on invalid JSON. `chmod +x` each script. Needs `jq`.)
+
+On deny, `guard-read`, `guard-shell`, `guard-write` and `guard-holdout` call `.cursor/hooks/lib/log-hit.sh`, which appends a line to `.cursor/logs/guard-hits.jsonl` (git-ignored). `guard-holdout.sh` blocks reads of `evals/holdout/` on both `beforeReadFile` and `beforeShellExecution`.
 
 ### .cursor/skills/factory-spec/SKILL.md
 ```md
@@ -376,6 +373,41 @@ autofix:
 }
 ```
 
+
+### Also in the starter pack
+
+These were added from later talks. They live under `starter/`. Copy what you need.
+
+Skills
+- `/factory-plan` — turn an approved spec into a saved plan and stop for human approval. Small tasks can skip a plan.
+- `/factory-verify` — run the `verifier` and black-box `user-tester` subagents and paste the combined table into the PR's `## Evidence` section.
+- `/factory-promises` — propose the smallest check for each product promise in `docs/factory/promises.md` that has no check yet. One PR per promise.
+- `/factory-readiness` — audit the repo against an eight-pillar checklist and write a PASS/FAIL report. Do not make the fixes in that run.
+- `/factory-correct` — turn repeated corrections into checks (architecture, then types, then lint, then a test; prose last). Vendored from Lauren Tan's pstack `correct` skill (MIT). This repo keeps the rule table in `docs/factory/enforcement-table.md`.
+- `/factory-prune` — find stale or contradicted agent instructions and open a deletion PR for a human to review.
+- `/factory-skill-improver` — improve one named skill from recent PR feedback. Opens a PR; never edits itself or merges.
+- `/feature-flag` — ship new behavior behind a flag that defaults off, with tests for both states. Do not invent a flag system or flip flags in production.
+- `/factory-flag-cleanup` — remove fully rolled-out flags from a list a human provides, one PR per flag, capped per run.
+- `/guardrail-review` — read guard hit logs against the registry and propose retiring unused guards. A human removes hooks.
+- `/pr-before-after` — write short Before and After Mermaid diagrams for the PR description.
+
+Rules and PR checks
+- `corrections-become-checks.mdc` — always apply: when a human corrects you, add a check, and record it in the enforcement table.
+- `pr-description.mdc` and `pr-provenance.mdc` — agent PRs use the template: Summary, Owner, Before, After, Evidence.
+- `.github/workflows/pr-diagram-check.yml` fails agent PRs (the `agent-written` label or a `factory/*` branch) that are missing filled Mermaid diagrams.
+- `.github/workflows/agent-pr-evidence.yml` fails labelled PRs that are missing `Owner:` or `## Evidence`.
+
+Loops, evals and other docs
+- `.github/workflows/outer-loop.yml` runs expensive checks (`make test-deep`) once per ready PR. Cheap checks stay on the inner `stop` hook.
+- `docs/factory/maintenance-loops.md` — weekly, capped maintenance (starting with flag cleanup).
+- `docs/factory/skill-improvement-loop.md` — optional scheduled skill updates through git.
+- `docs/factory/check-loops.md` — inner, outer and meta check loops.
+- `docs/factory/scorecard.md` and `scripts/factory-scorecard.sh` — outcomes (defect rate, time to recovery), not PR counts.
+- `docs/factory/anti-slop-lint.md` and `oxlint.config.example.ts` — pointers to ready-made lint rulesets; add them to `make lint`.
+- `docs/factory/worktrees.md`, `.cursor/worktrees.json` and `worktree-setup.sh` — automatic setup for parallel worktrees. The setup script copies `.env.example`, never the real `.env`.
+- `evals/holdout/` plus `.cursorignore` and `guard-holdout.sh` — acceptance tests agents must not read. Humans write and run them.
+- `docs/factory/guardrails.md` — registry of guards, with a retire condition for each.
+
 ### Headless runs (CLI)
 ```bash
 # plan only, in an isolated worktree
@@ -392,9 +424,9 @@ Notes: `--force`/`--yolo` runs everything not denied; avoid it in CI unless the 
 | # | Stage | Who/what | Cursor mechanism | Gate |
 |---|---|---|---|---|
 | 1 | Spec | Human + agent | `/factory-spec`, Plan Mode questions | HUMAN approves spec (G1) |
-| 2 | Plan | Agent | Plan Mode, save to `docs/factory/plans/` | Human skims plan for scope/protected paths (G2, light) |
+| 2 | Plan | Agent | `/factory-plan` or Plan Mode, save to `docs/factory/plans/` | Human skims plan for scope/protected paths (G2, light) |
 | 3 | Implement | Agent(s), isolated | Worktree or Cloud Agent per spec; Linear/Slack/GitHub trigger optional | Hooks + permissions enforce boundaries (automatic) |
-| 4 | Verify | Agent + CI | tests, Playwright, `stop` hook, `verifier` subagent, cloud agent artifacts/video | CI green required (automatic) |
+| 4 | Verify | Agent + CI | tests, Playwright, `stop` hook, `/factory-verify` (`verifier` + `user-tester`), cloud agent artifacts/video | CI green required (automatic) |
 | 5 | Review | Bugbot + security subagent/Security Review + human | Bugbot check, `.cursor/BUGBOT.md`, CODEOWNERS | HUMAN approval for protected paths and anything above low risk (G3) |
 | 6 | Merge | Human (or auto only for low-risk, after observe period) | Branch protection (required checks + CODEOWNERS) | Merge by human; optional "PR Routing & Approval" for low-risk (G4) |
 | 7 | Release | Human | feature flag flip | HUMAN flips flag (G5) |

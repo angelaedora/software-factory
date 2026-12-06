@@ -1,4 +1,4 @@
-<!-- Paste these two blocks into the PR body of every agent-written PR. -->
+<!-- These blocks are already in `.github/pull_request_template.md`. Keep them in the PR body of every agent-written PR. -->
 
 Owner: @human-handle
 
