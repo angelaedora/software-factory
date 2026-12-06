@@ -4,43 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#fff3f6">
+  <meta name="theme-color" content="#264653">
   <meta name="description" content="How to set up a software factory in Cursor, based on Eric Zakariasson's talk, with a BPMN pipeline and starter files.">
   <title>Software Factory in Cursor</title>
   <style>
 :root {
   color-scheme: light;
-  --bg: #fff3f6;
-  --bg-elev: #fffafc;
-  --bg-frost: rgba(255, 250, 252, 0.82);
-  --bg-glow-pink: rgba(255, 186, 210, 0.55);
-  --bg-glow-cyan: rgba(120, 220, 240, 0.28);
-  --bg-glow-lav: rgba(210, 190, 245, 0.32);
-  --text: #2d1522;
-  --muted: #6a3d52;
-  --border: #f0b8c8;
-  --accent: #b01532;
-  --accent-soft: #ffe4ee;
-  --cyan: #0a7390;
-  --cyan-bright: #3ec4e0;
-  --sakura: #f4a0bc;
-  --lavender: #cbb6ee;
-  --crimson: #c81e3a;
-  --warn-bg: #fff6dd;
-  --warn-border: #e8c97a;
-  --warn-fg: #6b4a00;
-  --ok: #157a40;
-  --danger: #b01532;
-  --code-bg: #f7eef3;
-  --lane-a: #ffeaf1;
-  --lane-b: #e7f7fb;
+  --charcoal-blue: #264653ff;
+  --verdigris: #2a9d8fff;
+  --tuscan-sun: #e9c46aff;
+  --sandy-brown: #f4a261ff;
+  --burnt-peach: #e76f51ff;
+  --verd-dark: #1f756b;
+  --peach-dark: #a14d38;
+  --bg: #fbf6e7;
+  --bg-elev: #ffffff;
+  --text: var(--charcoal-blue);
+  --muted: #3c5864;
+  --border: var(--tuscan-sun);
+  --accent: #195e55;
+  --accent-hover: var(--charcoal-blue);
+  --accent-soft: #bfe2dd;
+  --warn-bg: #fbdac0;
+  --warn-border: var(--burnt-peach);
+  --warn-fg: var(--charcoal-blue);
+  --ok: #ffffff;
+  --ok-bg: var(--verd-dark);
+  --danger: var(--peach-dark);
+  --code-bg: #f9eed5;
+  --lane-a: #fbf3e1;
+  --lane-b: #fdecdf;
+  --section: var(--verdigris);
+  --section-bg: #bfe2dd;
   --toc-w: 13.5rem;
-  --font: ui-rounded, "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --shadow: 0 8px 28px rgba(176, 21, 50, 0.08);
-  --glow: 0 0 0 1px rgba(62, 196, 224, 0.35), 0 0 18px rgba(244, 160, 188, 0.35);
-  --hp: linear-gradient(90deg, #2fbf66 0%, #e8c84a 48%, #f3a0bc 78%, #e45a86 100%);
-  --radius: 1.15rem;
+  --shadow: 0 1px 2px rgba(38, 70, 83, 0.08), 0 4px 12px rgba(38, 70, 83, 0.05);
+  --radius: 0.4rem;
   --radius-pill: 999px;
 }
 * { box-sizing: border-box; }
@@ -49,36 +49,27 @@ body {
   margin: 0;
   font-family: var(--font);
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 8% -8%, var(--bg-glow-pink), transparent 56%),
-    radial-gradient(ellipse 55% 40% at 100% 0%, var(--bg-glow-cyan), transparent 52%),
-    radial-gradient(ellipse 50% 32% at 85% 100%, var(--bg-glow-lav), transparent 55%);
-  background-attachment: fixed;
   color: var(--text);
   line-height: 1.55;
   font-size: 1rem;
 }
-::selection { background: var(--sakura); color: var(--text); }
+::selection { background: var(--tuscan-sun); color: var(--charcoal-blue); }
 
-.hud-progress {
+.read-progress {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 40;
   height: 6px;
-  background: linear-gradient(90deg, #2fbf6659, #e8c84a59, #f3a0bc59, #e45a8659);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--cyan-bright) 35%, transparent);
+  background: color-mix(in srgb, var(--charcoal-blue) 18%, #fff);
   pointer-events: none;
 }
-.hud-progress-fill {
+.read-progress-fill {
   display: block;
   height: 100%;
-  width: 12%;
-  min-width: 2.5rem;
-  background: var(--hp);
-  box-shadow: 0 0 10px rgba(62, 196, 224, 0.55);
-  border-radius: 0 4px 4px 0;
+  width: 0;
+  background: linear-gradient(90deg, var(--verdigris), var(--tuscan-sun), var(--sandy-brown), var(--burnt-peach));
 }
 
 .skip {
@@ -96,23 +87,18 @@ body {
 .site-header {
   position: relative;
   display: block;
-  padding: 1.45rem 1.5rem 1rem;
-  margin-top: 6px;
-  border-bottom: 1px solid transparent;
-  border-image: linear-gradient(90deg, var(--cyan-bright), var(--sakura), var(--lavender)) 1;
-  background: var(--bg-frost);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow), var(--glow);
-  overflow: hidden;
+  padding: 1.6rem 1.5rem 0;
+  border-bottom: 0;
+  background: var(--charcoal-blue);
+  color: #fff;
 }
-.site-header .sparkles {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
+.site-header::after {
+  content: "";
+  display: block;
+  height: 14px;
+  margin: 1.2rem -1.5rem 0;
+  background: linear-gradient(90deg, var(--verdigris) 0%, var(--tuscan-sun) 34%, var(--sandy-brown) 67%, var(--burnt-peach) 100%);
 }
-.sparkles svg { position: absolute; overflow: visible; }
 .header-inner {
   position: relative;
   z-index: 1;
@@ -124,54 +110,38 @@ body {
   width: min(100%, calc(var(--toc-w) + 2rem + 48rem));
   margin: 0 auto;
 }
-.hero-kicker {
-  margin: 0 0 0.3rem;
-  font-size: 0.7rem;
-  font-weight: 750;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  text-shadow: 0 0 10px color-mix(in srgb, var(--cyan-bright) 70%, transparent);
-}
-.hero-kicker::before,
-.hero-kicker::after {
-  content: "✦";
-  margin: 0 0.45em;
-  font-size: 0.75em;
-  color: var(--sakura);
-}
 .site-header h1 {
   font-size: 1.55rem;
-  font-weight: 750;
-  letter-spacing: 0.03em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   margin: 0;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--sakura) 55%, transparent);
+  color: #fff;
 }
 .site-header .lede {
   margin: 0.35rem 0 0;
-  color: var(--muted);
+  color: var(--tuscan-sun);
   font-size: 0.95rem;
   max-width: 46rem;
 }
 .toolbar { display: flex; gap: 0.5rem; align-items: center; }
 button, .copy-btn {
   font: inherit;
-  color: var(--text);
-  background: var(--bg-frost);
-  border: 1px solid color-mix(in srgb, var(--cyan-bright) 45%, var(--border));
-  border-radius: var(--radius-pill);
+  color: #fff;
+  background: var(--verd-dark);
+  border: 2px solid var(--verd-dark);
+  border-radius: var(--radius);
   padding: 0.35rem 0.8rem;
   cursor: pointer;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sakura) 20%, transparent);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 button:hover, .copy-btn:hover {
-  border-color: var(--cyan-bright);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--cyan-bright) 45%, transparent);
+  border-color: var(--charcoal-blue);
+  background: var(--charcoal-blue);
+  color: #fff;
 }
 button:active, .copy-btn:active { transform: translateY(1px); }
 button:focus-visible, .copy-btn:focus-visible, a:focus-visible {
-  outline: 2px solid var(--cyan-bright);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -191,17 +161,14 @@ nav.toc {
   font-size: 0.88rem;
   padding: 0.7rem 0.55rem 0.75rem;
   border-radius: var(--radius);
-  background: var(--bg-frost);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid color-mix(in srgb, var(--cyan-bright) 35%, var(--border));
-  box-shadow: var(--shadow), var(--glow);
+  background: var(--bg-elev);
+  border: 2px solid var(--charcoal-blue);
 }
 nav.toc h2 {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--cyan);
+  color: var(--charcoal-blue);
   margin: 0 0 0.65rem 0.35rem;
   padding-top: 0;
 }
@@ -223,7 +190,7 @@ nav.toc a {
   color: var(--text);
   text-decoration: none;
   padding: 0.28rem 0.65rem 0.28rem 0.28rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   border: 1px solid transparent;
   line-height: 1.25;
 }
@@ -233,53 +200,64 @@ nav.toc a::before {
   width: 1.7rem;
   height: 1.7rem;
   border-radius: 50%;
-  border: 1.5px solid var(--cyan-bright);
-  color: var(--cyan);
-  font-weight: 750;
+  border: 2px solid var(--tuscan-sun);
+  color: var(--charcoal-blue);
+  font-weight: 700;
   font-size: 0.7rem;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--cyan-bright) 40%, transparent);
-  background: color-mix(in srgb, var(--bg-elev) 80%, transparent);
+  background: var(--tuscan-sun);
 }
 nav.toc a:hover {
   background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--sakura) 55%, transparent);
+  border-color: var(--verdigris);
 }
 nav.toc a[aria-current="true"] {
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--crimson) 45%, var(--sakura));
-  box-shadow: 0 0 12px color-mix(in srgb, var(--sakura) 40%, transparent);
+  background: var(--charcoal-blue);
+  color: #fff;
+  border-color: var(--charcoal-blue);
 }
 nav.toc a[aria-current="true"]::before {
-  background: #b01532;
-  color: #fff;
-  border-color: #b01532;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--crimson) 50%, transparent);
+  background: var(--tuscan-sun);
+  color: var(--charcoal-blue);
+  border-color: var(--tuscan-sun);
 }
 
 main { min-width: 0; }
-section { margin: 0 0 2.4rem; }
+section {
+  margin: 0 0 2.4rem;
+  padding-left: 1rem;
+  border-left: 8px solid var(--section);
+}
+#what, #files { --section: var(--verdigris); --section-bg: #bfe2dd; }
+#timeline, #guardrails { --section: var(--tuscan-sun); --section-bg: #f5e4bc; }
+#pipeline, #caveats { --section: var(--sandy-brown); --section-bg: #fbdac0; }
+#setup, #docs { --section: var(--burnt-peach); --section-bg: #f7d1c7; }
 h2 {
   font-size: 1.3rem;
   letter-spacing: 0.01em;
   margin: 0 0 0.85rem;
   padding-top: 0.4rem;
+  color: var(--charcoal-blue);
 }
 h2::after {
   content: "";
   display: block;
-  width: 8.75rem;
+  width: 5.5rem;
   height: 5px;
-  margin-top: 0.45rem;
-  border-radius: var(--radius-pill);
-  background: var(--hp);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--sakura) 40%, transparent);
+  margin-top: 0.5rem;
+  border-radius: 0;
+  background: var(--section);
 }
 h3 { font-size: 1.05rem; margin: 1.25rem 0 0.45rem; }
 p { margin: 0 0 0.75rem; }
-a { color: var(--accent); }
-a:hover { color: var(--crimson); }
+a {
+  color: var(--accent);
+  text-decoration-color: var(--verdigris);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+}
+a:hover { color: var(--charcoal-blue); }
 ul, ol { margin: 0 0 0.85rem; padding-left: 1.25rem; }
 li { margin: 0 0 0.28rem; }
 code, kbd {
@@ -287,33 +265,29 @@ code, kbd {
   font-size: 0.88em;
   background: var(--code-bg);
   padding: 0.1em 0.32em;
-  border-radius: 6px;
+  border-radius: 4px;
   border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
 }
 .callout {
-  background: var(--bg-frost);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid color-mix(in srgb, var(--cyan-bright) 40%, var(--border));
-  border-left: 3px solid var(--cyan-bright);
+  background: var(--section-bg);
+  border: 2px solid var(--section);
+  border-left: 8px solid var(--section);
   border-radius: var(--radius);
   padding: 0.9rem 1.05rem;
   margin: 0 0 1rem;
-  box-shadow: var(--shadow), var(--glow);
 }
 .callout.warn {
   background: var(--warn-bg);
   border-color: var(--warn-border);
-  border-left-color: var(--warn-fg);
+  border-left-color: var(--burnt-peach);
   color: var(--text);
-  box-shadow: var(--shadow);
 }
 .callout .label {
   font-weight: 700;
   display: block;
   margin-bottom: 0.25rem;
   letter-spacing: 0.04em;
-  color: var(--cyan);
+  color: var(--accent);
 }
 .callout.warn .label { color: var(--warn-fg); }
 .meta {
@@ -322,26 +296,22 @@ code, kbd {
   gap: 0.3rem 0.8rem;
   margin: 0 0 1rem;
   font-size: 0.95rem;
-  background: var(--bg-frost);
-  border: 1px solid color-mix(in srgb, var(--sakura) 50%, var(--border));
+  background: var(--section-bg);
+  border: 2px solid var(--section);
   border-radius: var(--radius);
   padding: 0.75rem 1rem;
-  box-shadow: var(--shadow);
 }
 .meta dt { color: var(--muted); margin: 0; font-weight: 650; }
 .meta dd { margin: 0; }
 .steps { list-style: none; padding: 0; margin: 0 0 1rem; counter-reset: step; }
 .steps > li {
   counter-increment: step;
-  background: var(--bg-frost);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid color-mix(in srgb, var(--sakura) 45%, var(--border));
+  background: var(--section-bg);
+  border: 2px solid var(--section);
   border-radius: var(--radius);
   padding: 0.75rem 0.95rem 0.75rem 2.9rem;
   margin: 0 0 0.55rem;
   position: relative;
-  box-shadow: var(--shadow);
 }
 .steps > li::before {
   content: counter(step);
@@ -351,14 +321,13 @@ code, kbd {
   width: 1.65rem;
   height: 1.65rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1.5px solid var(--cyan-bright);
-  font-weight: 750;
+  background: var(--verd-dark);
+  color: #fff;
+  border: 2px solid var(--verd-dark);
+  font-weight: 700;
   font-size: 0.85rem;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--cyan-bright) 40%, transparent);
 }
 .steps > li strong { display: block; margin-bottom: 0.15rem; }
 table {
@@ -366,19 +335,18 @@ table {
   border-collapse: collapse;
   font-size: 0.92rem;
   margin: 0 0 1rem;
-  background: var(--bg-frost);
-  border: 1px solid color-mix(in srgb, var(--cyan-bright) 30%, var(--border));
+  background: var(--section-bg);
+  border: 2px solid var(--section);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: var(--shadow);
 }
 th, td {
   text-align: left;
   vertical-align: top;
   padding: 0.45rem 0.65rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid color-mix(in srgb, var(--section) 55%, #fff);
 }
-th { font-weight: 600; background: var(--accent-soft); }
+th { font-weight: 700; background: var(--charcoal-blue); color: #fff; }
 tr:last-child td { border-bottom: 0; }
 .tag {
   display: inline-block;
@@ -388,21 +356,33 @@ tr:last-child td { border-bottom: 0; }
   border-radius: 999px;
   white-space: nowrap;
 }
-.tag.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--bg-elev)); }
-.tag.warn { color: var(--warn-fg); background: var(--warn-bg); }
+.tag.ok { color: #fff; background: var(--verd-dark); }
+.tag.warn { color: var(--charcoal-blue); background: var(--sandy-brown); }
+.stage-chip {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.15em 0.65em;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.stage-chip.s-char { background: var(--charcoal-blue); color: #fff; }
+.stage-chip.s-verd { background: var(--verd-dark); color: #fff; }
+.stage-chip.s-tuscan { background: var(--tuscan-sun); color: var(--charcoal-blue); }
+.stage-chip.s-sandy { background: var(--sandy-brown); color: var(--charcoal-blue); }
+.stage-chip.s-peach { background: var(--peach-dark); color: #fff; }
 .bpmn-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid color-mix(in srgb, var(--cyan-bright) 45%, var(--border));
+  border: 3px solid var(--sandy-brown);
   border-radius: var(--radius);
-  background: var(--bg-frost);
+  background: #fff;
   padding: 0.6rem;
   margin: 0 0 0.75rem;
-  box-shadow: var(--shadow), var(--glow);
 }
 .bpmn-wrap svg {
   display: block;
-  width: 2360px;
+  width: 2620px;
   max-width: none;
   height: auto;
 }
@@ -421,20 +401,20 @@ tr:last-child td { border-bottom: 0; }
   background: var(--bg-elev);
   border: 1.5px solid var(--text);
 }
-.legend .sym-start { width: 14px; height: 14px; border-radius: 50%; border-color: var(--cyan-bright); }
+.legend .sym-start { width: 14px; height: 14px; border-radius: 50%; border-color: var(--charcoal-blue); }
 .legend .sym-end {
   width: 14px; height: 14px; border-radius: 50%;
   box-shadow: inset 0 0 0 2px var(--bg-elev);
   border-width: 3px;
-  border-color: var(--crimson);
+  border-color: var(--burnt-peach);
 }
-.legend .sym-task { width: 22px; height: 14px; border-radius: 4px; border-color: var(--cyan-bright); }
+.legend .sym-task { width: 22px; height: 14px; border-radius: 4px; border-color: var(--verdigris); background: #bfe2dd; }
 .legend .sym-gw {
   width: 14px; height: 14px;
   transform: rotate(45deg);
   border-radius: 1px;
-  border-color: var(--crimson);
-  background: var(--accent-soft);
+  border-color: var(--charcoal-blue);
+  background: var(--tuscan-sun);
 }
 .legend .sym-seq {
   width: 28px; height: 0;
@@ -450,11 +430,10 @@ tr:last-child td { border-bottom: 0; }
 }
 .code-block {
   margin: 0 0 0.9rem;
-  border: 1px solid color-mix(in srgb, var(--lavender) 40%, var(--border));
+  border: 2px solid var(--charcoal-blue);
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--code-bg);
-  box-shadow: var(--shadow);
 }
 .code-head {
   display: flex;
@@ -462,10 +441,10 @@ tr:last-child td { border-bottom: 0; }
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.55rem;
-  background: var(--bg-elev);
-  border-bottom: 1px solid var(--border);
+  background: var(--charcoal-blue);
+  border-bottom: 0;
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--tuscan-sun);
   font-family: var(--mono);
 }
 .code-block pre {
@@ -481,11 +460,10 @@ tr:last-child td { border-bottom: 0; }
 }
 .code-block pre code { background: none; padding: 0; font-size: inherit; border: 0; }
 details.file {
-  border: 1px solid color-mix(in srgb, var(--sakura) 50%, var(--border));
+  border: 2px solid var(--section);
   border-radius: var(--radius);
   margin: 0 0 0.65rem;
-  background: var(--bg-frost);
-  box-shadow: var(--shadow);
+  background: var(--section-bg);
 }
 details.file > summary {
   cursor: pointer;
@@ -494,7 +472,7 @@ details.file > summary {
   list-style: none;
 }
 details.file > summary::-webkit-details-marker { display: none; }
-details.file > summary::before { content: "▸ "; color: var(--cyan); }
+details.file > summary::before { content: "▸ "; color: var(--muted); }
 details.file[open] > summary::before { content: "▾ "; }
 details.file .code-block { margin: 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none; }
 .note { color: var(--muted); font-size: 0.92rem; }
@@ -502,7 +480,6 @@ details.file .code-block { margin: 0; border: 0; border-top: 1px solid var(--bor
 code, kbd, a { overflow-wrap: anywhere; }
 @media (max-width: 52rem) {
   .layout { display: block; padding: 1rem 1rem 3rem; }
-  .sparkles { display: none; }
   nav.toc {
     position: sticky;
     top: 0;
@@ -511,15 +488,13 @@ code, kbd, a { overflow-wrap: anywhere; }
     max-height: 50px;
     display: flex;
     align-items: center;
-    background: var(--bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: var(--bg-elev);
     border: 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 3px solid var(--charcoal-blue);
     margin: 0 -1rem 1rem;
     padding: 6px 0 0;
     border-radius: 0;
-    box-shadow: 0 6px 16px rgba(176, 21, 50, 0.05);
+    box-shadow: 0 1px 4px rgba(38, 70, 83, 0.08);
     overflow: hidden;
     font-size: 0.75rem;
   }
@@ -546,7 +521,7 @@ code, kbd, a { overflow-wrap: anywhere; }
     gap: 0.28rem;
     white-space: nowrap;
   }
-  nav.toc a::before { width: 1.2rem; height: 1.2rem; font-size: 0.58rem; border-width: 1.25px; }
+  nav.toc a::before { width: 1.2rem; height: 1.2rem; font-size: 0.58rem; border-width: 1px; }
   nav.toc::after {
     content: "";
     position: absolute;
@@ -568,36 +543,36 @@ code, kbd, a { overflow-wrap: anywhere; }
     color-scheme: light;
     --bg: #fff;
     --bg-elev: #fff;
-    --bg-frost: #fff;
-    --bg-glow-pink: transparent;
-    --bg-glow-cyan: transparent;
-    --bg-glow-lav: transparent;
     --text: #000;
     --muted: #333;
     --border: #bbb;
     --accent: #000;
+    --accent-hover: #000;
     --accent-soft: #f2f2f2;
-    --cyan: #000;
-    --cyan-bright: #000;
-    --sakura: #ccc;
-    --lavender: #ccc;
-    --crimson: #000;
     --warn-bg: #fff;
     --warn-border: #888;
     --warn-fg: #000;
     --ok: #000;
+    --ok-bg: #f0f0f0;
+    --section: #000;
+    --section-bg: #fff;
+    --verd-dark: #000;
+    --peach-dark: #000;
     --danger: #000;
     --code-bg: #f7f7f7;
     --lane-a: #fafafa;
     --lane-b: #f0f0f0;
     --shadow: none;
-    --glow: none;
-    --hp: #000;
   }
-  .skip, .toolbar, nav.toc, .copy-btn, .hud-progress, .sparkles, .hero-kicker { display: none !important; }
+  .skip, .toolbar, nav.toc, .copy-btn, .read-progress { display: none !important; }
   .layout { display: block; padding: 0; }
-  .site-header { border: 0; padding: 0 0 0.8rem; margin-top: 0; box-shadow: none; background: #fff; backdrop-filter: none; overflow: visible; }
+  .site-header { border: 0; padding: 0 0 0.8rem; margin-top: 0; box-shadow: none; background: #fff; color: #000; overflow: visible; }
+  .site-header::after { display: none; }
+  .site-header h1, .site-header .lede { color: #000; }
   body { background: #fff; color: #000; font-size: 11pt; }
+  section { border: 0; padding-left: 0; }
+  .stage-chip { border: 1px solid #000; background: #fff !important; color: #000 !important; }
+  th { background: #fff; color: #000; }
   a { color: inherit; text-decoration: underline; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #333; }
   .bpmn-wrap { overflow: visible; border: 1px solid #aaa; break-inside: avoid; box-shadow: none; }
@@ -608,27 +583,30 @@ code, kbd, a { overflow-wrap: anywhere; }
   pre { max-height: none !important; white-space: pre-wrap; }
   h2 { break-after: avoid; }
   h2::after { display: none; }
-  .callout, .steps > li, table, .meta { box-shadow: none; background: #fff; backdrop-filter: none; }
+  .callout, .steps > li, table, .meta { box-shadow: none; background: #fff; }
 }
 
 /* BPMN SVG theming */
-.bpmn-pool { fill: var(--bg-elev); stroke: color-mix(in srgb, var(--cyan-bright) 55%, var(--border)); stroke-width: 1.6; }
-.bpmn-head { fill: var(--accent-soft); }
+.bpmn-pool { fill: var(--bg-elev); stroke: var(--charcoal-blue); stroke-width: 2; }
+.bpmn-head { fill: var(--charcoal-blue); }
+.bpmn-head-label { fill: #fff; font-family: var(--font); }
+.bpmn-head-muted { fill: var(--tuscan-sun); font-family: var(--font); }
 .bpmn-lane-a { fill: var(--lane-a); }
 .bpmn-lane-b { fill: var(--lane-b); }
-.bpmn-lane-line { stroke: color-mix(in srgb, var(--border) 80%, var(--cyan-bright)); stroke-width: 1; }
+.bpmn-lane-line { stroke: color-mix(in srgb, var(--charcoal-blue) 35%, #fff); stroke-width: 1; }
 .bpmn-label { fill: var(--text); font-family: var(--font); }
 .bpmn-muted { fill: var(--muted); font-family: var(--font); }
-.bpmn-task { fill: var(--bg-elev); stroke: var(--cyan-bright); stroke-width: 1.7; }
-.bpmn-task-human { stroke: var(--crimson); }
-.bpmn-event { fill: var(--bg-elev); stroke: var(--cyan-bright); stroke-width: 1.9; }
-.bpmn-event-end { stroke: var(--crimson); stroke-width: 3.4; }
-.bpmn-gw { fill: color-mix(in srgb, var(--sakura) 35%, var(--bg-elev)); stroke: var(--crimson); stroke-width: 1.7; }
-.bpmn-gw-x { stroke: var(--crimson); stroke-width: 1.6; fill: none; }
+.bpmn-task { fill: #bfe2dd; stroke: var(--verdigris); stroke-width: 2; }
+.bpmn-task-human { fill: #f7d1c7; stroke: var(--burnt-peach); }
+.bpmn-task-maintain { fill: #fad0b0; stroke: var(--sandy-brown); }
+.bpmn-event { fill: #fff; stroke: var(--charcoal-blue); stroke-width: 2.2; }
+.bpmn-event-end { stroke: var(--burnt-peach); stroke-width: 3.6; }
+.bpmn-gw { fill: var(--tuscan-sun); stroke: var(--charcoal-blue); stroke-width: 2; }
+.bpmn-gw-x { stroke: var(--charcoal-blue); stroke-width: 1.8; fill: none; }
 .bpmn-seq { fill: none; stroke: var(--text); stroke-width: 1.6; }
 .bpmn-msg { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 6 4; }
-.bpmn-yes { fill: var(--ok); font-family: var(--font); }
-.bpmn-no { fill: var(--danger); font-family: var(--font); }
+.bpmn-yes { fill: var(--verd-dark); font-family: var(--font); }
+.bpmn-no { fill: var(--peach-dark); font-family: var(--font); }
 
 #sf-seq-arrow path { fill: var(--text); }
 #sf-msg-end path, #sf-msg-start circle { stroke: var(--muted); }
@@ -636,25 +614,14 @@ code, kbd, a { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   button, .copy-btn { transition: none; }
-  .sparkle-twinkle { animation: none !important; }
 }
-@keyframes sparkle-twinkle {
-  0%, 100% { opacity: 0.35; transform: scale(0.9); }
-  50% { opacity: 0.9; transform: scale(1.08); }
-}
-.sparkle-twinkle { animation: sparkle-twinkle 3.2s ease-in-out infinite; transform-origin: center; }
-.sparkle-twinkle.d2 { animation-delay: 0.8s; }
-.sparkle-twinkle.d3 { animation-delay: 1.6s; }
-.sparkle-twinkle.d4 { animation-delay: 2.2s; }
 
 /* Sources timeline on the Pages site */
 ol.timeline {
   list-style: none;
   margin: 0.4rem 0 0;
   padding: 0 0 0 1.15rem;
-  border-left: 2px solid transparent;
-  border-image: linear-gradient(180deg, var(--cyan-bright), var(--sakura), var(--lavender)) 1;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cyan-bright) 45%, transparent));
+  border-left: 4px solid var(--tuscan-sun);
 }
 ol.timeline > li {
   position: relative;
@@ -667,22 +634,27 @@ ol.timeline > li::before {
   position: absolute;
   left: -1.15rem;
   top: 0.45rem;
-  width: 0.7rem;
-  height: 0.7rem;
-  margin-left: -0.4rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-left: -0.55rem;
   border-radius: 50%;
-  background: var(--bg-elev);
-  border: 2px solid var(--cyan-bright);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sakura) 45%, transparent), 0 0 10px color-mix(in srgb, var(--cyan-bright) 70%, transparent);
+  background: var(--verdigris);
+  border: 2px solid var(--charcoal-blue);
 }
+ol.timeline > li:nth-child(4n+2)::before { background: var(--tuscan-sun); }
+ol.timeline > li:nth-child(4n+3)::before { background: var(--sandy-brown); }
+ol.timeline > li:nth-child(4n+4)::before { background: var(--burnt-peach); }
 .tl-title {
   display: block;
-  font-weight: 750;
+  font-weight: 700;
   color: var(--accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--verdigris);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
   line-height: 1.35;
 }
-.tl-title:hover { color: var(--crimson); text-decoration: underline; }
+.tl-title:hover { color: var(--charcoal-blue); }
 .tl-who, .tl-when {
   margin: 0.12rem 0 0;
   font-size: 0.92rem;
@@ -692,32 +664,27 @@ ol.timeline > li::before {
 .tl-pr {
   margin-left: 0.2rem;
   font-weight: 650;
-  color: var(--cyan);
-  text-decoration: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--verdigris);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
   white-space: nowrap;
 }
-.tl-pr:hover { color: var(--crimson); text-decoration: underline; }
+.tl-pr:hover { color: var(--charcoal-blue); }
 @media print {
-  ol.timeline { border-image: none; border-left: 2px solid #aaa; filter: none; }
+  ol.timeline { border-left: 2px solid #aaa; }
   ol.timeline > li::before { box-shadow: none; }
 }
 
   </style>
 </head>
 <body>
-  <div class="hud-progress" aria-hidden="true"><span class="hud-progress-fill" id="hp-fill"></span></div>
+  <div class="read-progress" aria-hidden="true"><span class="read-progress-fill" id="read-progress-fill"></span></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="sparkles" aria-hidden="true">
-      <svg class="sparkle-twinkle" width="16" height="16" viewBox="0 0 16 16" style="top:18px;left:16%;" fill="#3ec4e0"><path d="M8 0l1.4 5.2L14.8 6.6 9.4 8.4 8 14l-1.4-5.6L1.2 6.6l5.4-1.4z"/></svg>
-      <svg class="sparkle-twinkle d2" width="13" height="13" viewBox="0 0 16 16" style="top:78px;left:22%;" fill="#f4a0bc"><path d="M8 0l1.4 5.2L14.8 6.6 9.4 8.4 8 14l-1.4-5.6L1.2 6.6l5.4-1.4z"/></svg>
-      <svg class="sparkle-twinkle d3" width="15" height="14" viewBox="0 0 16 16" style="top:20px;left:58%;" fill="#cbb6ee"><path d="M8 1.6c.4 1.2 1.2 2 2.4 2.4-1.2.4-2 1.2-2.4 2.4-.4-1.2-1.2-2-2.4-2.4 1.2-.4 2-1.2 2.4-2.4z"/><path d="M12.5 8.2c.25.7.7 1.15 1.4 1.4-.7.25-1.15.7-1.4 1.4-.25-.7-.7-1.15-1.4-1.4.7-.25 1.15-.7 1.4-1.4z"/></svg>
-      <svg class="sparkle-twinkle d4" width="14" height="13" viewBox="0 0 24 24" style="top:72px;left:72%;" fill="#e45a86"><path d="M12 21s-6.2-4.35-9.15-8.1C1.1 10.7 1.35 7.4 4 5.85 5.7 4.85 7.85 5.2 9.1 6.7L12 10l2.9-3.3C16.15 5.2 18.3 4.85 20 5.85c2.65 1.55 2.9 4.85 1.15 7.05C18.2 16.65 12 21 12 21z"/></svg>
-      <svg class="sparkle-twinkle d2" width="11" height="11" viewBox="0 0 16 16" style="top:28px;left:86%;" fill="#7ee7f5"><path d="M8 0l1.4 5.2L14.8 6.6 9.4 8.4 8 14l-1.4-5.6L1.2 6.6l5.4-1.4z"/></svg>
-    </div>
     <div class="header-inner">
     <div>
-      <p class="hero-kicker" aria-hidden="true">Link Start!</p>
       <h1>Software Factory in Cursor</h1>
       <p class="lede">A practical setup guide mapped from Eric Zakariasson's workshop, with a BPMN pipeline, starter files, and the guardrails that keep humans in charge of important decisions.</p>
     </div>
@@ -873,22 +840,22 @@ ol.timeline > li::before {
   <rect class="bpmn-pool" x="16" y="12" width="2588" height="636" rx="4"/>
   <rect class="bpmn-head" x="16" y="12" width="2588" height="36"/>
   <line class="bpmn-lane-line" x1="16" y1="48" x2="2604" y2="48"/>
-  <text class="bpmn-label" x="30" y="36" font-size="15" font-weight="700">Software factory (Cursor)</text>
-  <text class="bpmn-muted" x="2590" y="36" text-anchor="end" font-size="11">BPMN 2.0-style notation · delivery process</text>
+  <text class="bpmn-head-label" x="30" y="36" font-size="15" font-weight="700">Software factory (Cursor)</text>
+  <text class="bpmn-head-muted" x="2590" y="36" text-anchor="end" font-size="11">BPMN 2.0-style notation · delivery process</text>
   <rect class="bpmn-lane-a" x="16" y="48" width="2588" height="120"/>
-  <text class="bpmn-label" x="26" y="68" font-size="12" font-weight="600">Human / Engineer</text>
+  <text class="bpmn-label" x="70" y="152" font-size="12" font-weight="600">Human / Engineer</text>
   <rect class="bpmn-lane-b" x="16" y="168" width="2588" height="120"/>
   <line class="bpmn-lane-line" x1="16" y1="168" x2="2604" y2="168"/>
-  <text class="bpmn-label" x="26" y="188" font-size="12" font-weight="600">Planner agent</text>
+  <text class="bpmn-label" x="70" y="188" font-size="12" font-weight="600">Planner agent</text>
   <rect class="bpmn-lane-a" x="16" y="288" width="2588" height="120"/>
   <line class="bpmn-lane-line" x1="16" y1="288" x2="2604" y2="288"/>
-  <text class="bpmn-label" x="26" y="308" font-size="12" font-weight="600">Builder agents (worktrees / Cloud Agents)</text>
+  <text class="bpmn-label" x="70" y="308" font-size="12" font-weight="600">Builder agents (worktrees / Cloud Agents)</text>
   <rect class="bpmn-lane-b" x="16" y="408" width="2588" height="120"/>
   <line class="bpmn-lane-line" x1="16" y1="408" x2="2604" y2="408"/>
-  <text class="bpmn-label" x="26" y="428" font-size="12" font-weight="600">Verifier / CI + Bugbot</text>
+  <text class="bpmn-label" x="70" y="428" font-size="12" font-weight="600">Verifier / CI + Bugbot</text>
   <rect class="bpmn-lane-a" x="16" y="528" width="2588" height="120"/>
   <line class="bpmn-lane-line" x1="16" y1="528" x2="2604" y2="528"/>
-  <text class="bpmn-label" x="26" y="548" font-size="12" font-weight="600">Reviewer / Human gate</text>
+  <text class="bpmn-label" x="70" y="548" font-size="12" font-weight="600">Reviewer / Human gate</text>
 
     <g>
       <title>Start event</title>
@@ -908,7 +875,7 @@ ol.timeline > li::before {
       <title>Exclusive gateway: Plan approved?</title>
       <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
       <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
-      <text class="bpmn-label" x="0" y="-42" text-anchor="middle" font-size="11">Plan approved?</text>
+      <text class="bpmn-label" x="-132" y="-18" text-anchor="start" font-size="11">Plan approved?</text>
     </g>
     <g>
       <title>Implement change</title>
@@ -917,8 +884,8 @@ ol.timeline > li::before {
     </g>
     <g>
       <title>Turn correction into a check</title>
-      <rect class="bpmn-task" x="1288" y="319" width="220" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="1398.0" y="348.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1398.0" dy="-7.0">Turn into a check</tspan><tspan x="1398.0" dy="14">/correct or /factory-correct</tspan></text>
+      <rect class="bpmn-task" x="1288" y="319" width="200" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1388.0" y="348.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1388.0" dy="-7.0">Turn into a check</tspan><tspan x="1388.0" dy="14">/correct or /factory-correct</tspan></text>
     </g>
     <g>
       <title>Verifier subagent</title>
@@ -932,14 +899,14 @@ ol.timeline > li::before {
     </g>
     <g>
       <title>Held-out evals guard</title>
-      <rect class="bpmn-task" x="1300" y="439" width="180" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="1390.0" y="468.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1390.0" dy="-7.0">Held-out evals</tspan><tspan x="1390.0" dy="14">guard (stay hidden)</tspan></text>
+      <rect class="bpmn-task" x="1316" y="439" width="180" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1406.0" y="468.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1406.0" dy="-7.0">Held-out evals</tspan><tspan x="1406.0" dy="14">guard (stay hidden)</tspan></text>
     </g>
     <g transform="translate(1548,468)">
       <title>Exclusive gateway: Verification pass?</title>
       <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
       <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
-      <text class="bpmn-label" x="0" y="-52" text-anchor="middle" font-size="11">Pass?</text>
+      <text class="bpmn-label" x="-76" y="-30" text-anchor="start" font-size="11">Pass?</text>
     </g>
     <g>
       <title>Open PR</title>
@@ -965,7 +932,7 @@ ol.timeline > li::before {
       <title>Exclusive gateway: Review approved?</title>
       <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
       <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
-      <text class="bpmn-label" x="46" y="-8" text-anchor="start" font-size="11">Review approved?</text>
+      <text class="bpmn-label" x="40" y="-40" text-anchor="start" font-size="11">Review approved?</text>
     </g>
     <g>
       <title>Merge pull request (squash)</title>
@@ -980,51 +947,49 @@ ol.timeline > li::before {
 
   <!-- Sequence flows (solid) -->
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="84,108 110,108"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="286,108 308,108 308,228 330,228"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="286,108 418,108 418,199"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="506,228 530,228 530,108 552,108"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="608,108 650,108 650,348 680,348"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="580,136 580,228 506,228"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="880,348 986,348 986,439"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="920,348 920,410 1187,410 1187,439"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1072,468 1300,468"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1280,468 1300,468"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1480,468 1520,468"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1576,468 1768,468 1768,377"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1548,440 1548,348 1508,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="580,136 580,272 480,272 480,257"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="880,360 900,360 900,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="880,336 1187,336 1187,439"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="986,497 986,512 1406,512 1406,497"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1280,468 1316,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1496,468 1520,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1576,468 1628,468 1628,348 1660,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1548,440 1548,348 1488,348"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1288,348 1268,348 1268,305 880,305 880,319"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1876,348 1988,348 1988,439"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2086,468 2110,468"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2188,497 2188,559"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2266,588 2292,588"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2320,560 2320,108 2348,108"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2320,616 2320,630 1548,630 1548,348 1508,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2320,616 2320,636 44,636 44,50 1388,50 1388,319"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2524,108 2558,108"/>
-
-  <text class="bpmn-yes" x="616" y="100" font-size="11" font-weight="650">Yes</text>
-  <text class="bpmn-no" x="592" y="220" font-size="11" font-weight="650">No</text>
-  <text class="bpmn-yes" x="1584" y="456" font-size="11" font-weight="650">Yes</text>
-  <text class="bpmn-no" x="1556" y="332" font-size="11" font-weight="650">No</text>
-  <text class="bpmn-yes" x="2332" y="124" font-size="11" font-weight="650">Yes</text>
-  <text class="bpmn-no" x="1860" y="622" font-size="11" font-weight="650">No — correct, then re-implement</text>
-
+  <text class="bpmn-yes" x="618" y="90" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="592" y="200" font-size="11" font-weight="650">No</text>
+  <text class="bpmn-yes" x="1590" y="456" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="1572" y="330" font-size="11" font-weight="650">No</text>
+  <text class="bpmn-yes" x="2332" y="200" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="2340" y="650" font-size="11">No</text>
+  <text class="bpmn-no" x="900" y="74" font-size="11">No — correct, then re-implement</text>
+  <text class="bpmn-muted" x="1187" y="544" text-anchor="middle" font-size="10">vs approved validation contract</text>
   <!-- Message-style handoffs (dashed) -->
   <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="198,137 198,180 360,180 360,199"/>
-  <text class="bpmn-muted" x="280" y="174" text-anchor="middle" font-size="10">spec</text>
-  <text class="bpmn-muted" x="1086.5" y="510" text-anchor="middle" font-size="10">vs approved validation contract</text>
-  <text class="bpmn-muted" x="1084.0" y="296" text-anchor="middle" font-size="11">enforcement table</text>
-  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="1768,381 1768,410 1882,410 1882,439"/>
-  <text class="bpmn-muted" x="1848.0" y="404" text-anchor="middle" font-size="10">PR body</text>
-  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2274,497 2274,559"/>
-  <text class="bpmn-muted" x="2068" y="528" text-anchor="end" font-size="10">comments</text>
-  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2436,137 2436,672 80,672 80,696"/>
-  <text class="bpmn-label" x="900" y="662" text-anchor="middle" font-size="11" font-weight="650">after merge, on a schedule</text>
+  <text class="bpmn-muted" x="280" y="162" text-anchor="middle" font-size="10">spec</text>
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="1768,377 1768,410 1920,410 1920,439"/>
+  <text class="bpmn-muted" x="1844" y="392" text-anchor="middle" font-size="10">PR body</text>
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2230,497 2230,559"/>
+  <text class="bpmn-muted" x="2170" y="528" text-anchor="end" font-size="10">comments</text>
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2500,137 2500,668 80,668 80,696"/>
+  <text class="bpmn-label" x="1600" y="610" text-anchor="middle" font-size="11" font-weight="650">after merge, on a schedule</text>
 
   <!-- Recurring maintenance pool -->
   <rect class="bpmn-pool" x="16" y="696" width="2588" height="208" rx="4"/>
   <rect class="bpmn-head" x="16" y="696" width="2588" height="36"/>
   <line class="bpmn-lane-line" x1="16" y1="732" x2="2604" y2="732"/>
-  <text class="bpmn-label" x="30" y="720" font-size="15" font-weight="700">Maintenance loops (recurring, post-merge)</text>
-  <text class="bpmn-muted" x="2590" y="720" text-anchor="end" font-size="11">Scheduled separately — not a step on every pull request · flag cleanup is weekly; prune may be monthly</text>
+  <text class="bpmn-head-label" x="30" y="720" font-size="15" font-weight="700">Maintenance loops (recurring, post-merge)</text>
+  <text class="bpmn-head-muted" x="2590" y="720" text-anchor="end" font-size="11">Scheduled separately — not a step on every pull request · flag cleanup is weekly; prune may be monthly</text>
   <rect class="bpmn-lane-b" x="16" y="732" width="2588" height="172"/>
     <g>
       <title>Weekly / scheduled start</title>
@@ -1032,32 +997,32 @@ ol.timeline > li::before {
     </g>
     <g>
       <title>Flag cleanup</title>
-      <rect class="bpmn-task" x="240" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="240" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="340.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="340.0" dy="-7.0">Flag cleanup</tspan><tspan x="340.0" dy="14">/factory-flag-cleanup</tspan></text>
     </g>
     <g>
       <title>factory-prune</title>
-      <rect class="bpmn-task" x="460" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="460" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="560.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="560.0" dy="-7.0">factory-prune</tspan><tspan x="560.0" dy="14">e.g. monthly</tspan></text>
     </g>
     <g>
       <title>Skill-improver</title>
-      <rect class="bpmn-task" x="680" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="680" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="780.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="780.0" dy="-7.0">Skill-improver</tspan><tspan x="780.0" dy="14">/factory-skill-improver</tspan></text>
     </g>
     <g>
       <title>Guardrail review</title>
-      <rect class="bpmn-task" x="900" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="900" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="1000.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1000.0" dy="-7.0">Guardrail review</tspan><tspan x="1000.0" dy="14">from the hit log</tspan></text>
     </g>
     <g>
       <title>Outcome scorecard</title>
-      <rect class="bpmn-task" x="1120" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="1120" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="1220.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1220.0" dy="-7.0">Outcome scorecard</tspan><tspan x="1220.0" dy="14">factory-scorecard</tspan></text>
     </g>
     <g>
       <title>Maintain verify skill</title>
-      <rect class="bpmn-task" x="1340" y="768" width="236" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="1340" y="768" width="236" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="1458.0" y="797.0" text-anchor="middle" font-size="11" dominant-baseline="middle"><tspan x="1458.0" dy="-7.0">Maintain verify skill</tspan><tspan x="1458.0" dy="14">/maintain-verification-skill</tspan></text>
     </g>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="94,797 240,797"/>
@@ -1067,7 +1032,7 @@ ol.timeline > li::before {
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1100,797 1120,797"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1320,797 1340,797"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1576,797 1612,797 1612,862 80,862 80,811"/>
-  <text class="bpmn-muted" x="900" y="854" text-anchor="middle" font-size="10">repeat on schedule</text>
+  <text class="bpmn-muted" x="900" y="842" text-anchor="middle" font-size="10">repeat on schedule</text>
 </svg>
   </div>
   <p>The happy path is spec, a saved <code>/factory-plan</code> (human approval), implement in a worktree or Cloud Agent (optionally behind a feature flag), then <code>/factory-verify</code>: the <code>verifier</code> subagent and the black-box <code>user-tester</code> (which uses a project <code>verify-*</code> skill when one exists) both run against the approved validation contract, with the held-out evals guard keeping <code>evals/holdout/</code> hidden. If verification fails, the correction is turned into a check (<code>/correct</code>, or <code>/factory-correct</code> when pstack is not installed), written to the enforcement table, and the work is re-implemented. On pass, open a PR with Summary, Owner, Before/After Mermaid, and Evidence. CI runs the evidence and diagram checks plus the optional outer-loop deep checks; then Bugbot, a human review gate, and a squash merge. A separate scheduled maintenance loop runs after merge — not on every PR.</p>
@@ -1084,16 +1049,16 @@ ol.timeline > li::before {
       <tr><th>Stage</th><th>Who</th><th>Cursor mechanism</th><th>Gate</th></tr>
     </thead>
     <tbody>
-      <tr><td>1 Spec</td><td>Human and agent</td><td><code>/factory-spec</code>, Plan Mode questions</td><td>Human approves the spec</td></tr>
-      <tr><td>2 Plan</td><td>Planner agent</td><td><code>/factory-plan</code> writes a saved plan under <code>docs/factory/plans/</code> and stops; small tasks can skip a plan</td><td>Human approves the plan (scope and protected paths)</td></tr>
-      <tr><td>3 Implement</td><td>Builder agents, isolated</td><td>Worktree or Cloud Agent; optionally <code>/feature-flag</code> (defaults off) when the repo has a flag system</td><td>Hooks and permissions enforce boundaries, including the stop hook that requires <code>make test</code></td></tr>
-      <tr><td>4 Verify</td><td>Verifier and user-tester; holdout hook</td><td><code>/factory-verify</code>: <code>verifier</code> (tests and code vs criteria) and black-box <code>user-tester</code> (uses <code>verify-*</code> when present), both against the approved validation contract; <code>guard-holdout</code> blocks reads of <code>evals/holdout/</code></td><td>A criterion passes only if every named validator passes it</td></tr>
-      <tr><td>5 Correct (on fail)</td><td>Builder, with the corrections loop</td><td><code>/correct</code> if pstack is installed, otherwise <code>/factory-correct</code>; record the check in <code>docs/factory/enforcement-table.md</code></td><td>Then re-implement; do not edit the contract to make it pass</td></tr>
-      <tr><td>6 Pull request</td><td>Builder agent</td><td>PR template: Summary, Owner, Before/After Mermaid, Evidence. <code>/pr-before-after</code> helps with the diagrams</td><td>Template sections filled in</td></tr>
-      <tr><td>7 CI</td><td>GitHub Actions</td><td><code>pr-diagram-check</code> and <code>agent-pr-evidence</code> (Owner and Evidence on <code>agent-written</code> PRs); <code>outer-loop</code> runs <code>make test-deep</code> when that target exists</td><td>Required checks green</td></tr>
-      <tr><td>8 Review</td><td>Bugbot, security subagent, human</td><td>Bugbot check, <code>BUGBOT.md</code>, optional <code>security-auditor</code>, CODEOWNERS</td><td>Human approval for protected paths and anything above low risk</td></tr>
-      <tr><td>9 Merge</td><td>Human</td><td>Squash merge; branch protection with required checks and CODEOWNERS</td><td>Human merges. Optionally a human also flips a feature flag after merge.</td></tr>
-      <tr><td>10 Maintenance</td><td>Scheduled agent, human reviews the diffs</td><td>Separate loop: <code>/factory-flag-cleanup</code> (weekly), <code>/factory-prune</code> (for example monthly), <code>/factory-skill-improver</code>, <code>/guardrail-review</code> (hit log), the outcome scorecard, and <code>/maintain-verification-skill</code> when a <code>verify-*</code> skill exists</td><td>Human reviews each maintenance PR; cap the number of diffs per run</td></tr>
+      <tr><td><span class="stage-chip s-peach">1 Spec</span></td><td>Human and agent</td><td><code>/factory-spec</code>, Plan Mode questions</td><td>Human approves the spec</td></tr>
+      <tr><td><span class="stage-chip s-tuscan">2 Plan</span></td><td>Planner agent</td><td><code>/factory-plan</code> writes a saved plan under <code>docs/factory/plans/</code> and stops; small tasks can skip a plan</td><td>Human approves the plan (scope and protected paths)</td></tr>
+      <tr><td><span class="stage-chip s-verd">3 Implement</span></td><td>Builder agents, isolated</td><td>Worktree or Cloud Agent; optionally <code>/feature-flag</code> (defaults off) when the repo has a flag system</td><td>Hooks and permissions enforce boundaries, including the stop hook that requires <code>make test</code></td></tr>
+      <tr><td><span class="stage-chip s-verd">4 Verify</span></td><td>Verifier and user-tester; holdout hook</td><td><code>/factory-verify</code>: <code>verifier</code> (tests and code vs criteria) and black-box <code>user-tester</code> (uses <code>verify-*</code> when present), both against the approved validation contract; <code>guard-holdout</code> blocks reads of <code>evals/holdout/</code></td><td>A criterion passes only if every named validator passes it</td></tr>
+      <tr><td><span class="stage-chip s-sandy">5 Correct (on fail)</span></td><td>Builder, with the corrections loop</td><td><code>/correct</code> if pstack is installed, otherwise <code>/factory-correct</code>; record the check in <code>docs/factory/enforcement-table.md</code></td><td>Then re-implement; do not edit the contract to make it pass</td></tr>
+      <tr><td><span class="stage-chip s-tuscan">6 Pull request</span></td><td>Builder agent</td><td>PR template: Summary, Owner, Before/After Mermaid, Evidence. <code>/pr-before-after</code> helps with the diagrams</td><td>Template sections filled in</td></tr>
+      <tr><td><span class="stage-chip s-sandy">7 CI</span></td><td>GitHub Actions</td><td><code>pr-diagram-check</code> and <code>agent-pr-evidence</code> (Owner and Evidence on <code>agent-written</code> PRs); <code>outer-loop</code> runs <code>make test-deep</code> when that target exists</td><td>Required checks green</td></tr>
+      <tr><td><span class="stage-chip s-peach">8 Review</span></td><td>Bugbot, security subagent, human</td><td>Bugbot check, <code>BUGBOT.md</code>, optional <code>security-auditor</code>, CODEOWNERS</td><td>Human approval for protected paths and anything above low risk</td></tr>
+      <tr><td><span class="stage-chip s-char">9 Merge</span></td><td>Human</td><td>Squash merge; branch protection with required checks and CODEOWNERS</td><td>Human merges. Optionally a human also flips a feature flag after merge.</td></tr>
+      <tr><td><span class="stage-chip s-sandy">10 Maintenance</span></td><td>Scheduled agent, human reviews the diffs</td><td>Separate loop: <code>/factory-flag-cleanup</code> (weekly), <code>/factory-prune</code> (for example monthly), <code>/factory-skill-improver</code>, <code>/guardrail-review</code> (hit log), the outcome scorecard, and <code>/maintain-verification-skill</code> when a <code>verify-*</code> skill exists</td><td>Human reviews each maintenance PR; cap the number of diffs per run</td></tr>
     </tbody>
   </table>
 </section>
@@ -1544,16 +1509,16 @@ agent -p --sandbox enabled -w feat-123 --output-format json "/factory-implement 
   window.addEventListener("scroll", updateToc, { passive: true });
   updateToc();
 
-  var hp = document.getElementById("hp-fill");
-  function updateHp() {
-    if (!hp) return;
+  var bar = document.getElementById("read-progress-fill");
+  function updateProgress() {
+    if (!bar) return;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-    hp.style.width = Math.max(12, p * 100) + "%";
+    bar.style.width = (p * 100) + "%";
   }
-  window.addEventListener("scroll", updateHp, { passive: true });
-  window.addEventListener("resize", updateHp);
-  updateHp();
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
 
 
   var openState = [];
