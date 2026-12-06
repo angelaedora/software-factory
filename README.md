@@ -29,6 +29,8 @@ These items are marked unverified in the guide:
 ## Timeline
 
 > ● **[Building your own software factory](https://www.youtube.com/watch?v=rnDm57Py54A)**<br>Eric Zakariasson, Cursor<br>April 2026
+>
+> ● **[Why Software Factories Fail](https://www.youtube.com/watch?v=Ib5GBkD555M)**<br>Dex Horthy, Human Layer<br>July 2026 · [PR #14](https://github.com/angelaedora/software-factory/pull/14)
 
 Add a source by adding a file under `docs/timeline/`; see [TIMELINE.md](TIMELINE.md).
 <!-- timeline:end -->
