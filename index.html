@@ -402,7 +402,7 @@ tr:last-child td { border-bottom: 0; }
 }
 .bpmn-wrap svg {
   display: block;
-  width: 1600px;
+  width: 2360px;
   max-width: none;
   height: auto;
 }
@@ -853,12 +853,12 @@ ol.timeline > li::before {
 
 <section id="pipeline">
   <h2>The pipeline, in BPMN</h2>
-  <p>The happy path is spec, plan, implement, test and verify, review, then merge. Human gates sit on the plan, the review, and the merge (and a lighter skim of the spec and plan). Failed tests or review send the work back to implement; a rejected plan goes back to the planner. This diagram is a BPMN-style inline SVG.</p>
+  <p>The current factory pipeline, as implemented in the starter files. This diagram is a BPMN-style inline SVG.</p>
   <p class="note">The diagram is drawn at a readable size. Scroll sideways if it does not fit the window.</p>
   <div class="bpmn-wrap" tabindex="0" aria-label="Scrollable BPMN diagram of the software factory pipeline">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 680" role="img" aria-labelledby="bpmn-title bpmn-desc">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2620 920" role="img" aria-labelledby="bpmn-title bpmn-desc">
   <title id="bpmn-title">Software factory pipeline in BPMN notation</title>
-  <desc id="bpmn-desc">A BPMN-style process with five swimlanes: Human or Engineer, Planner agent, Builder agents, Verifier or CI plus Bugbot, and Reviewer. Work starts with a spec, then a plan that a human must approve, then implementation, tests, Bugbot and human review, and merge. Failed plan, tests, or review loop back.</desc>
+  <desc id="bpmn-desc">A BPMN-style process with five swimlanes: Human or Engineer, Planner agent, Builder agents, Verifier or CI plus Bugbot, and Reviewer, plus a separate recurring maintenance pool. Work starts with a spec, then a saved factory-plan a human must approve, then implementation (optionally behind a feature flag). Verification splits into a verifier subagent and a black-box user-tester against the approved validation contract, plus a held-out evals guard. Failures go through turning the correction into a check and the enforcement table, then re-implement. On pass, a PR is opened with Summary, Owner, Before and After Mermaid, and Evidence; CI evidence and outer-loop checks, Bugbot, and a human review gate precede a squash merge. A separate scheduled maintenance loop runs after merge.</desc>
   <defs>
     <marker id="sf-seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
@@ -870,144 +870,230 @@ ol.timeline > li::before {
       <circle cx="5" cy="5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
     </marker>
   </defs>
-  <rect class="bpmn-pool" x="16" y="12" width="1768" height="636" rx="4"/>
-  <rect class="bpmn-head" x="16" y="12" width="1768" height="36"/>
-  <line class="bpmn-lane-line" x1="16" y1="48" x2="1784" y2="48"/>
+  <rect class="bpmn-pool" x="16" y="12" width="2588" height="636" rx="4"/>
+  <rect class="bpmn-head" x="16" y="12" width="2588" height="36"/>
+  <line class="bpmn-lane-line" x1="16" y1="48" x2="2604" y2="48"/>
   <text class="bpmn-label" x="30" y="36" font-size="15" font-weight="700">Software factory (Cursor)</text>
-  <text class="bpmn-muted" x="1770" y="36" text-anchor="end" font-size="11">BPMN 2.0-style notation · one process pool</text>
-  <rect class="bpmn-lane-a" x="16" y="48" width="1768" height="120"/><text class="bpmn-label" x="26" y="68" font-size="12" font-weight="600">Human / Engineer</text><rect class="bpmn-lane-b" x="16" y="168" width="1768" height="120"/><line class="bpmn-lane-line" x1="16" y1="168" x2="1784" y2="168"/><text class="bpmn-label" x="26" y="188" font-size="12" font-weight="600">Planner agent</text><rect class="bpmn-lane-a" x="16" y="288" width="1768" height="120"/><line class="bpmn-lane-line" x1="16" y1="288" x2="1784" y2="288"/><text class="bpmn-label" x="26" y="308" font-size="12" font-weight="600">Builder agents (worktrees / Cloud Agents)</text><rect class="bpmn-lane-b" x="16" y="408" width="1768" height="120"/><line class="bpmn-lane-line" x1="16" y1="408" x2="1784" y2="408"/><text class="bpmn-label" x="26" y="428" font-size="12" font-weight="600">Verifier / CI + Bugbot</text><rect class="bpmn-lane-a" x="16" y="528" width="1768" height="120"/><line class="bpmn-lane-line" x1="16" y1="528" x2="1784" y2="528"/><text class="bpmn-label" x="26" y="548" font-size="12" font-weight="600">Reviewer / Human gate</text>
-  
+  <text class="bpmn-muted" x="2590" y="36" text-anchor="end" font-size="11">BPMN 2.0-style notation · delivery process</text>
+  <rect class="bpmn-lane-a" x="16" y="48" width="2588" height="120"/>
+  <text class="bpmn-label" x="26" y="68" font-size="12" font-weight="600">Human / Engineer</text>
+  <rect class="bpmn-lane-b" x="16" y="168" width="2588" height="120"/>
+  <line class="bpmn-lane-line" x1="16" y1="168" x2="2604" y2="168"/>
+  <text class="bpmn-label" x="26" y="188" font-size="12" font-weight="600">Planner agent</text>
+  <rect class="bpmn-lane-a" x="16" y="288" width="2588" height="120"/>
+  <line class="bpmn-lane-line" x1="16" y1="288" x2="2604" y2="288"/>
+  <text class="bpmn-label" x="26" y="308" font-size="12" font-weight="600">Builder agents (worktrees / Cloud Agents)</text>
+  <rect class="bpmn-lane-b" x="16" y="408" width="2588" height="120"/>
+  <line class="bpmn-lane-line" x1="16" y1="408" x2="2604" y2="408"/>
+  <text class="bpmn-label" x="26" y="428" font-size="12" font-weight="600">Verifier / CI + Bugbot</text>
+  <rect class="bpmn-lane-a" x="16" y="528" width="2588" height="120"/>
+  <line class="bpmn-lane-line" x1="16" y1="528" x2="2604" y2="528"/>
+  <text class="bpmn-label" x="26" y="548" font-size="12" font-weight="600">Reviewer / Human gate</text>
+
     <g>
       <title>Start event</title>
-      <circle class="bpmn-event" cx="64" cy="108" r="14"/>
-      
+      <circle class="bpmn-event" cx="70" cy="108" r="14"/>
     </g>
-  
     <g>
       <title>Write and approve spec</title>
       <rect class="bpmn-task bpmn-task-human" x="110" y="79" width="176" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="198.0" y="101.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="198.0" dy="0">Write and</tspan><tspan x="198.0" dy="14">approve spec</tspan></text>
+      <text class="bpmn-label" x="198.0" y="108.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="198.0" dy="-7.0">Write and</tspan><tspan x="198.0" dy="14">approve spec</tspan></text>
     </g>
-  
     <g>
-      <title>Draft plan (Plan Mode)</title>
+      <title>Draft plan (/factory-plan)</title>
       <rect class="bpmn-task" x="330" y="199" width="176" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="418.0" y="221.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="418.0" dy="0">Draft plan</tspan><tspan x="418.0" dy="14">(Plan Mode)</tspan></text>
+      <text class="bpmn-label" x="418.0" y="228.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="418.0" dy="-7.0">Draft plan</tspan><tspan x="418.0" dy="14">(/factory-plan)</tspan></text>
     </g>
-  
     <g transform="translate(580,108)">
       <title>Exclusive gateway: Plan approved?</title>
       <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
       <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
       <text class="bpmn-label" x="0" y="-42" text-anchor="middle" font-size="11">Plan approved?</text>
     </g>
-  
     <g>
       <title>Implement change</title>
-      <rect class="bpmn-task" x="680" y="319" width="176" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="768.0" y="341.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="768.0" dy="0">Implement</tspan><tspan x="768.0" dy="14">change</tspan></text>
+      <rect class="bpmn-task" x="680" y="319" width="200" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="780.0" y="348.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="780.0" dy="-7.0">Implement change</tspan><tspan x="780.0" dy="14">optional feature flag</tspan></text>
     </g>
-  
     <g>
-      <title>Run tests and verify</title>
-      <rect class="bpmn-task" x="900" y="439" width="176" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="988.0" y="461.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="988.0" dy="0">Run tests</tspan><tspan x="988.0" dy="14">and verify</tspan></text>
+      <title>Turn correction into a check</title>
+      <rect class="bpmn-task" x="1288" y="319" width="220" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1398.0" y="348.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1398.0" dy="-7.0">Turn into a check</tspan><tspan x="1398.0" dy="14">/correct or /factory-correct</tspan></text>
     </g>
-  
-    <g transform="translate(1148,468)">
-      <title>Exclusive gateway: Tests / verification pass?</title>
+    <g>
+      <title>Verifier subagent</title>
+      <rect class="bpmn-task" x="900" y="439" width="172" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="986.0" y="468.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="986.0" dy="-7.0">Verifier subagent</tspan><tspan x="986.0" dy="14">tests vs criteria</tspan></text>
+    </g>
+    <g>
+      <title>User-tester</title>
+      <rect class="bpmn-task" x="1094" y="439" width="186" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1187.0" y="468.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1187.0" dy="-7.0">User-tester (black-box)</tspan><tspan x="1187.0" dy="14">verify-* if present</tspan></text>
+    </g>
+    <g>
+      <title>Held-out evals guard</title>
+      <rect class="bpmn-task" x="1300" y="439" width="180" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1390.0" y="468.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1390.0" dy="-7.0">Held-out evals</tspan><tspan x="1390.0" dy="14">guard (stay hidden)</tspan></text>
+    </g>
+    <g transform="translate(1548,468)">
+      <title>Exclusive gateway: Verification pass?</title>
       <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
       <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
-      <text class="bpmn-label" x="0" y="-46" text-anchor="middle" font-size="11">Tests / verification pass?</text>
+      <text class="bpmn-label" x="0" y="-52" text-anchor="middle" font-size="11">Pass?</text>
     </g>
-  
+    <g>
+      <title>Open PR</title>
+      <rect class="bpmn-task" x="1660" y="319" width="216" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1768.0" y="348.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1768.0" dy="-7.0">Open PR</tspan><tspan x="1768.0" dy="14">Owner, diagrams, Evidence</tspan></text>
+    </g>
+    <g>
+      <title>CI evidence and outer-loop</title>
+      <rect class="bpmn-task" x="1890" y="439" width="196" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1988.0" y="468.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1988.0" dy="-7.0">CI evidence checks</tspan><tspan x="1988.0" dy="14">diagrams + outer-loop</tspan></text>
+    </g>
     <g>
       <title>Bugbot review</title>
-      <rect class="bpmn-task" x="1236" y="439" width="168" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="1320.0" y="461.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1320.0" dy="0">Bugbot</tspan><tspan x="1320.0" dy="14">review</tspan></text>
+      <rect class="bpmn-task" x="2110" y="439" width="156" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="2188.0" y="468.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="2188.0" dy="-7.0">Bugbot</tspan><tspan x="2188.0" dy="14">review</tspan></text>
     </g>
-  
     <g>
       <title>Human review</title>
-      <rect class="bpmn-task bpmn-task-human" x="1236" y="559" width="168" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="1320.0" y="581.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1320.0" dy="0">Human</tspan><tspan x="1320.0" dy="14">review</tspan></text>
+      <rect class="bpmn-task bpmn-task-human" x="2110" y="559" width="156" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="2188.0" y="588.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="2188.0" dy="-7.0">Human</tspan><tspan x="2188.0" dy="14">review</tspan></text>
     </g>
-  
-    <g transform="translate(1480,588)">
+    <g transform="translate(2320,588)">
       <title>Exclusive gateway: Review approved?</title>
       <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
       <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
-      <text class="bpmn-label" x="0" y="-42" text-anchor="middle" font-size="11">Review approved?</text>
+      <text class="bpmn-label" x="46" y="-8" text-anchor="start" font-size="11">Review approved?</text>
     </g>
-  
     <g>
-      <title>Merge pull request</title>
-      <rect class="bpmn-task bpmn-task-human" x="1560" y="79" width="156" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="1638.0" y="101.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1638.0" dy="0">Merge pull</tspan><tspan x="1638.0" dy="14">request</tspan></text>
+      <title>Merge pull request (squash)</title>
+      <rect class="bpmn-task bpmn-task-human" x="2348" y="79" width="176" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="2436.0" y="108.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="2436.0" dy="-7.0">Merge pull request</tspan><tspan x="2436.0" dy="14">(squash)</tspan></text>
     </g>
-  
     <g>
       <title>End event</title>
-      <circle class="bpmn-event bpmn-event-end" cx="1760" cy="108" r="14"/>
-      <circle class="bpmn-event" cx="1760" cy="108" r="10"/>
+      <circle class="bpmn-event bpmn-event-end" cx="2572" cy="108" r="14"/>
+      <circle class="bpmn-event" cx="2572" cy="108" r="10"/>
     </g>
 
   <!-- Sequence flows (solid) -->
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="78,108 110,108"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="84,108 110,108"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="286,108 308,108 308,228 330,228"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="506,228 530,228 530,108 552,108"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="608,108 650,108 650,348 680,348"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="856,348 878,348 878,468 900,468"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1076,468 1120,468"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1176,468 1236,468"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1320,497 1320,559"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1404,588 1452,588"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1480,560 1480,108 1560,108"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1716,108 1746,108"/>
-
-  <!-- Loop-backs on No -->
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="580,136 580,228 506,228"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1148,440 1148,348 856,348"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1480,616 1480,636 768,636 768,377"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="880,348 986,348 986,439"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="920,348 920,410 1187,410 1187,439"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1072,468 1300,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1280,468 1300,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1480,468 1520,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1576,468 1768,468 1768,377"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1548,440 1548,348 1508,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1288,348 1268,348 1268,305 880,305 880,319"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1876,348 1988,348 1988,439"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2086,468 2110,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2188,497 2188,559"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2266,588 2292,588"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2320,560 2320,108 2348,108"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2320,616 2320,630 1548,630 1548,348 1508,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2524,108 2558,108"/>
 
-  <text class="bpmn-yes" x="624" y="100" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-yes" x="616" y="100" font-size="11" font-weight="650">Yes</text>
   <text class="bpmn-no" x="592" y="220" font-size="11" font-weight="650">No</text>
-  <text class="bpmn-yes" x="1188" y="460" font-size="11" font-weight="650">Yes</text>
-  <text class="bpmn-no" x="1160" y="340" font-size="11" font-weight="650">No</text>
-  <text class="bpmn-yes" x="1492" y="124" font-size="11" font-weight="650">Yes</text>
-  <text class="bpmn-no" x="1496" y="630" font-size="11" font-weight="650">No — back to implement</text>
+  <text class="bpmn-yes" x="1584" y="456" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="1556" y="332" font-size="11" font-weight="650">No</text>
+  <text class="bpmn-yes" x="2332" y="124" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="1860" y="622" font-size="11" font-weight="650">No — correct, then re-implement</text>
 
-  <!-- Message-style handoffs (dashed), offset from sequence flows -->
-  
-    <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="198,137 198,180 360,180 360,199"/>
-    <text class="bpmn-muted" x="280" y="174" text-anchor="middle" font-size="10">spec</text>
-  
-    <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="800,377 800,400 980,400 980,439"/>
-    <text class="bpmn-muted" x="890" y="394" text-anchor="middle" font-size="10">diff / PR</text>
-  
-    <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="1378,497 1378,559"/>
-    <text class="bpmn-muted" x="1418" y="528.0" text-anchor="middle" font-size="10">comments</text>
+  <!-- Message-style handoffs (dashed) -->
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="198,137 198,180 360,180 360,199"/>
+  <text class="bpmn-muted" x="280" y="174" text-anchor="middle" font-size="10">spec</text>
+  <text class="bpmn-muted" x="1086.5" y="510" text-anchor="middle" font-size="10">vs approved validation contract</text>
+  <text class="bpmn-muted" x="1084.0" y="296" text-anchor="middle" font-size="11">enforcement table</text>
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="1768,381 1768,410 1882,410 1882,439"/>
+  <text class="bpmn-muted" x="1848.0" y="404" text-anchor="middle" font-size="10">PR body</text>
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2274,497 2274,559"/>
+  <text class="bpmn-muted" x="2068" y="528" text-anchor="end" font-size="10">comments</text>
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2436,137 2436,672 80,672 80,696"/>
+  <text class="bpmn-label" x="900" y="662" text-anchor="middle" font-size="11" font-weight="650">after merge, on a schedule</text>
+
+  <!-- Recurring maintenance pool -->
+  <rect class="bpmn-pool" x="16" y="696" width="2588" height="208" rx="4"/>
+  <rect class="bpmn-head" x="16" y="696" width="2588" height="36"/>
+  <line class="bpmn-lane-line" x1="16" y1="732" x2="2604" y2="732"/>
+  <text class="bpmn-label" x="30" y="720" font-size="15" font-weight="700">Maintenance loops (recurring, post-merge)</text>
+  <text class="bpmn-muted" x="2590" y="720" text-anchor="end" font-size="11">Scheduled separately — not a step on every pull request · flag cleanup is weekly; prune may be monthly</text>
+  <rect class="bpmn-lane-b" x="16" y="732" width="2588" height="172"/>
+    <g>
+      <title>Weekly / scheduled start</title>
+      <circle class="bpmn-event" cx="80" cy="797.0" r="14"/>
+    </g>
+    <g>
+      <title>Flag cleanup</title>
+      <rect class="bpmn-task" x="240" y="768" width="200" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="340.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="340.0" dy="-7.0">Flag cleanup</tspan><tspan x="340.0" dy="14">/factory-flag-cleanup</tspan></text>
+    </g>
+    <g>
+      <title>factory-prune</title>
+      <rect class="bpmn-task" x="460" y="768" width="200" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="560.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="560.0" dy="-7.0">factory-prune</tspan><tspan x="560.0" dy="14">e.g. monthly</tspan></text>
+    </g>
+    <g>
+      <title>Skill-improver</title>
+      <rect class="bpmn-task" x="680" y="768" width="200" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="780.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="780.0" dy="-7.0">Skill-improver</tspan><tspan x="780.0" dy="14">/factory-skill-improver</tspan></text>
+    </g>
+    <g>
+      <title>Guardrail review</title>
+      <rect class="bpmn-task" x="900" y="768" width="200" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1000.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1000.0" dy="-7.0">Guardrail review</tspan><tspan x="1000.0" dy="14">from the hit log</tspan></text>
+    </g>
+    <g>
+      <title>Outcome scorecard</title>
+      <rect class="bpmn-task" x="1120" y="768" width="200" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1220.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1220.0" dy="-7.0">Outcome scorecard</tspan><tspan x="1220.0" dy="14">factory-scorecard</tspan></text>
+    </g>
+    <g>
+      <title>Maintain verify skill</title>
+      <rect class="bpmn-task" x="1340" y="768" width="236" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1458.0" y="797.0" text-anchor="middle" font-size="11" dominant-baseline="middle"><tspan x="1458.0" dy="-7.0">Maintain verify skill</tspan><tspan x="1458.0" dy="14">/maintain-verification-skill</tspan></text>
+    </g>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="94,797 240,797"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="440,797 460,797"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="660,797 680,797"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="880,797 900,797"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1100,797 1120,797"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1320,797 1340,797"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1576,797 1612,797 1612,862 80,862 80,811"/>
+  <text class="bpmn-muted" x="900" y="854" text-anchor="middle" font-size="10">repeat on schedule</text>
 </svg>
   </div>
+  <p>The happy path is spec, a saved <code>/factory-plan</code> (human approval), implement in a worktree or Cloud Agent (optionally behind a feature flag), then <code>/factory-verify</code>: the <code>verifier</code> subagent and the black-box <code>user-tester</code> (which uses a project <code>verify-*</code> skill when one exists) both run against the approved validation contract, with the held-out evals guard keeping <code>evals/holdout/</code> hidden. If verification fails, the correction is turned into a check (<code>/correct</code>, or <code>/factory-correct</code> when pstack is not installed), written to the enforcement table, and the work is re-implemented. On pass, open a PR with Summary, Owner, Before/After Mermaid, and Evidence. CI runs the evidence and diagram checks plus the optional outer-loop deep checks; then Bugbot, a human review gate, and a squash merge. A separate scheduled maintenance loop runs after merge — not on every PR.</p>
   <p class="legend" role="list">
     <span role="listitem"><i class="sym-start"></i> Start event</span>
     <span role="listitem"><i class="sym-end"></i> End event (thick circle)</span>
     <span role="listitem"><i class="sym-task"></i> Task (rounded rectangle)</span>
     <span role="listitem"><i class="sym-gw"></i> Exclusive gateway (diamond with an X): one path is chosen, Yes or No</span>
     <span role="listitem"><i class="sym-seq"></i> Sequence flow: the order of work, including loops</span>
-    <span role="listitem"><i class="sym-msg"></i> Message-style handoff (dashed): an artifact passed between roles, such as a spec, a diff, or review comments. In a single-pool BPMN process the official control flow is still the solid sequence arrows.</span>
+    <span role="listitem"><i class="sym-msg"></i> Message-style handoff (dashed): an artifact passed between roles, such as a spec, a PR body, or review comments. In a single-pool BPMN process the official control flow is still the solid sequence arrows. The lower pool is a separate scheduled process.</span>
   </p>
   <table>
     <thead>
       <tr><th>Stage</th><th>Who</th><th>Cursor mechanism</th><th>Gate</th></tr>
     </thead>
     <tbody>
-      <tr><td>1 Spec</td><td>Human and agent</td><td>factory-spec skill, Plan Mode questions</td><td>Human approves the spec</td></tr>
-      <tr><td>2 Plan</td><td>Planner agent</td><td>Plan Mode, saved to <code>docs/factory/plans/</code></td><td>Human skims for scope and protected paths</td></tr>
-      <tr><td>3 Implement</td><td>Builder agents, isolated</td><td>Worktree or Cloud Agent per spec; Linear, Slack or GitHub trigger optional</td><td>Hooks and permissions enforce boundaries</td></tr>
-      <tr><td>4 Test / verify</td><td>Verifier, CI, Bugbot later in review</td><td>Tests, Playwright, <code>stop</code> hook, verifier subagent, cloud agent artifacts</td><td>CI green is required</td></tr>
-      <tr><td>5 Review</td><td>Bugbot, security subagent, human</td><td>Bugbot check, <code>BUGBOT.md</code>, CODEOWNERS</td><td>Human approval for protected paths and anything above low risk</td></tr>
-      <tr><td>6 Merge</td><td>Human; auto only for low risk after an observe period</td><td>Branch protection with required checks and CODEOWNERS; optional PR Routing &amp; Approval</td><td>Human merges. Optionally a human also flips a feature flag after merge.</td></tr>
+      <tr><td>1 Spec</td><td>Human and agent</td><td><code>/factory-spec</code>, Plan Mode questions</td><td>Human approves the spec</td></tr>
+      <tr><td>2 Plan</td><td>Planner agent</td><td><code>/factory-plan</code> writes a saved plan under <code>docs/factory/plans/</code> and stops; small tasks can skip a plan</td><td>Human approves the plan (scope and protected paths)</td></tr>
+      <tr><td>3 Implement</td><td>Builder agents, isolated</td><td>Worktree or Cloud Agent; optionally <code>/feature-flag</code> (defaults off) when the repo has a flag system</td><td>Hooks and permissions enforce boundaries, including the stop hook that requires <code>make test</code></td></tr>
+      <tr><td>4 Verify</td><td>Verifier and user-tester; holdout hook</td><td><code>/factory-verify</code>: <code>verifier</code> (tests and code vs criteria) and black-box <code>user-tester</code> (uses <code>verify-*</code> when present), both against the approved validation contract; <code>guard-holdout</code> blocks reads of <code>evals/holdout/</code></td><td>A criterion passes only if every named validator passes it</td></tr>
+      <tr><td>5 Correct (on fail)</td><td>Builder, with the corrections loop</td><td><code>/correct</code> if pstack is installed, otherwise <code>/factory-correct</code>; record the check in <code>docs/factory/enforcement-table.md</code></td><td>Then re-implement; do not edit the contract to make it pass</td></tr>
+      <tr><td>6 Pull request</td><td>Builder agent</td><td>PR template: Summary, Owner, Before/After Mermaid, Evidence. <code>/pr-before-after</code> helps with the diagrams</td><td>Template sections filled in</td></tr>
+      <tr><td>7 CI</td><td>GitHub Actions</td><td><code>pr-diagram-check</code> and <code>agent-pr-evidence</code> (Owner and Evidence on <code>agent-written</code> PRs); <code>outer-loop</code> runs <code>make test-deep</code> when that target exists</td><td>Required checks green</td></tr>
+      <tr><td>8 Review</td><td>Bugbot, security subagent, human</td><td>Bugbot check, <code>BUGBOT.md</code>, optional <code>security-auditor</code>, CODEOWNERS</td><td>Human approval for protected paths and anything above low risk</td></tr>
+      <tr><td>9 Merge</td><td>Human</td><td>Squash merge; branch protection with required checks and CODEOWNERS</td><td>Human merges. Optionally a human also flips a feature flag after merge.</td></tr>
+      <tr><td>10 Maintenance</td><td>Scheduled agent, human reviews the diffs</td><td>Separate loop: <code>/factory-flag-cleanup</code> (weekly), <code>/factory-prune</code> (for example monthly), <code>/factory-skill-improver</code>, <code>/guardrail-review</code> (hit log), the outcome scorecard, and <code>/maintain-verification-skill</code> when a <code>verify-*</code> skill exists</td><td>Human reviews each maintenance PR; cap the number of diffs per run</td></tr>
     </tbody>
   </table>
 </section>
