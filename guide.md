@@ -139,8 +139,8 @@ Sources: https://github.com/cursor/plugins/blob/main/pstack/README.md and https:
 - Strong: Cloud Agents (isolated VM each). Configure the environment (`.cursor/environment.json` + install script, secrets as Runtime Secrets, restrict outbound domains). Review changes to environment.json like CI config (docs say so).
 - Your own hardware / private network: `agent worker start` (add `--computer-use` if you want UI verification). Worker needs outbound HTTPS only.
 
-### Step 6 - Wire the pipeline (spec -> plan -> implement -> verify -> review -> merge)
-See section 5. Start by running it manually in the IDE/CLI for 1-2 weeks, then automate stages one at a time.
+### Step 6 - Wire the pipeline (spec -> plan -> implement -> verify -> PR -> review -> merge)
+See section 5 (and the BPMN diagram in `index.html`). Start by running it manually in the IDE/CLI for 1-2 weeks, then automate stages one at a time. Maintenance loops are a separate scheduled process after merge.
 
 ### Step 7 - Review layer
 1. Turn on Bugbot for the repo; commit `.cursor/BUGBOT.md` (rules like the talk's "no foreign keys" example, plus your crypto rules) and optionally `.cursor/config/bugbot.yaml`.
@@ -432,13 +432,15 @@ Notes: `--force`/`--yolo` runs everything not denied; avoid it in CI unless the 
 | # | Stage | Who/what | Cursor mechanism | Gate |
 |---|---|---|---|---|
 | 1 | Spec | Human + agent | `/factory-spec`, Plan Mode questions | HUMAN approves spec (G1) |
-| 2 | Plan | Agent | `/factory-plan` or Plan Mode, save to `docs/factory/plans/` | Human skims plan for scope/protected paths (G2, light) |
-| 3 | Implement | Agent(s), isolated | Worktree or Cloud Agent per spec; Linear/Slack/GitHub trigger optional | Hooks + permissions enforce boundaries (automatic) |
-| 4 | Verify | Agent + CI | tests, Playwright, `stop` hook, `/factory-verify` (`verifier` + `user-tester`), cloud agent artifacts/video | CI green required (automatic) |
-| 5 | Review | Bugbot + security subagent/Security Review + human | Bugbot check, `.cursor/BUGBOT.md`, CODEOWNERS | HUMAN approval for protected paths and anything above low risk (G3) |
-| 6 | Merge | Human (or auto only for low-risk, after observe period) | Branch protection (required checks + CODEOWNERS) | Merge by human; optional "PR Routing & Approval" for low-risk (G4) |
-| 7 | Release | Human | feature flag flip | HUMAN flips flag (G5) |
-| 8 | Learn | Agent proposes, human approves | transcript mining, Bugbot learned rules, `/create-rule` | Rule changes go through PR (G6) |
+| 2 | Plan | Planner agent | `/factory-plan` writes a saved plan to `docs/factory/plans/` and stops; small tasks can skip a plan | Human approves the plan for scope/protected paths (G2) |
+| 3 | Implement | Agent(s), isolated | Worktree or Cloud Agent per spec; optionally `/feature-flag` (defaults off) when the repo has a flag system | Hooks + permissions enforce boundaries, including the `stop` hook that requires `make test` (automatic) |
+| 4 | Verify | `verifier` + black-box `user-tester`; holdout hook | `/factory-verify`: verifier (tests and code vs criteria) and user-tester (uses a project `verify-*` skill when present), both against the approved validation contract; `guard-holdout` keeps `evals/holdout/` hidden | A criterion passes only if every named validator passes it |
+| 5 | Correct (on fail) | Builder, corrections loop | `/correct` if pstack is installed, otherwise `/factory-correct`; write the check to `docs/factory/enforcement-table.md`, then re-implement | Do not edit the contract to make it pass |
+| 6 | Pull request | Builder agent | PR template: Summary, Owner, Before/After Mermaid, Evidence (`/pr-before-after` for the diagrams) | Template sections filled in |
+| 7 | CI | GitHub Actions | `pr-diagram-check`, `agent-pr-evidence` (Owner and Evidence on `agent-written` PRs), `outer-loop` (`make test-deep` when defined) | Required checks green (automatic) |
+| 8 | Review | Bugbot + security subagent/Security Review + human | Bugbot check, `.cursor/BUGBOT.md`, CODEOWNERS | HUMAN approval for protected paths and anything above low risk (G3) |
+| 9 | Merge | Human | Squash merge; branch protection (required checks + CODEOWNERS) | Merge by human (G4). Optionally a human also flips a feature flag after merge (G5). |
+| 10 | Maintenance | Scheduled agent; human reviews diffs | Separate recurring loop, not a step on every PR: `/factory-flag-cleanup` (weekly), `/factory-prune` (for example monthly), `/factory-skill-improver`, `/guardrail-review` (hit log), the outcome scorecard, and `/maintain-verification-skill` when a `verify-*` skill exists | Human reviews each maintenance PR; cap the number of diffs per run (G6) |
 
 Suggested rollout (my recommendation, not from the talk): run approvals/automations in observe-only mode first, on one repo, with a spend limit (cloud agents prompt you to set one).
 

@@ -8,7 +8,7 @@ The guide is published at [https://angelaedora.github.io/software-factory/](http
 
 ## What's in this repo
 
-- `index.html` — a single, self-contained page with a BPMN-style swimlane diagram. This is the site home page.
+- `index.html` — a single, self-contained page with a BPMN-style swimlane diagram of the current factory pipeline (spec, saved plan, implement, verify, correct-on-fail, PR, CI, review, squash merge, plus a separate scheduled maintenance pool). This is the site home page.
 - `guide.md` — the markdown version of the guide.
 - `starter/` — example factory files to copy into a project and adapt. The pack includes:
   - **Skills:** `/factory-spec`, `/factory-plan`, `/factory-implement`, `/factory-verify`, `/factory-promises`, `/factory-readiness`, `/factory-correct` (fallback if pstack is not installed; use `/correct` when it is), `/factory-prune`, `/factory-skill-improver`, `/feature-flag`, `/factory-flag-cleanup`, `/guardrail-review`, and `/pr-before-after`.
