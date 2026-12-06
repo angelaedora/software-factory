@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#fdfaf3">
+  <meta name="theme-color" content="#264653">
   <meta name="description" content="How to set up a software factory in Cursor, based on Eric Zakariasson's talk, with a BPMN pipeline and starter files.">
   <title>Software Factory in Cursor</title>
   <style>
@@ -15,28 +15,32 @@
   --tuscan-sun: #e9c46aff;
   --sandy-brown: #f4a261ff;
   --burnt-peach: #e76f51ff;
-  --bg: #fdfaf3;
+  --verd-dark: #1f756b;
+  --peach-dark: #a14d38;
+  --bg: #fbf6e7;
   --bg-elev: #ffffff;
   --text: var(--charcoal-blue);
-  --muted: #516b75;
-  --border: #f5e4bc;
-  --accent: #1f756b;
+  --muted: #3c5864;
+  --border: var(--tuscan-sun);
+  --accent: #195e55;
   --accent-hover: var(--charcoal-blue);
-  --accent-soft: #e5f3f2;
-  --warn-bg: #fdf0e6;
-  --warn-border: var(--sandy-brown);
+  --accent-soft: #bfe2dd;
+  --warn-bg: #fbdac0;
+  --warn-border: var(--burnt-peach);
   --warn-fg: var(--charcoal-blue);
-  --ok: #1f756b;
-  --ok-bg: #eaf5f4;
-  --danger: #a14d38;
-  --code-bg: #fcf8ed;
-  --lane-a: #fcf7ea;
-  --lane-b: #fef8f2;
+  --ok: #ffffff;
+  --ok-bg: var(--verd-dark);
+  --danger: var(--peach-dark);
+  --code-bg: #f9eed5;
+  --lane-a: #fbf3e1;
+  --lane-b: #fdecdf;
+  --section: var(--verdigris);
+  --section-bg: #bfe2dd;
   --toc-w: 13.5rem;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --shadow: 0 1px 2px rgba(38, 70, 83, 0.08), 0 4px 12px rgba(38, 70, 83, 0.05);
-  --radius: 0.55rem;
+  --radius: 0.4rem;
   --radius-pill: 999px;
 }
 * { box-sizing: border-box; }
@@ -49,7 +53,7 @@ body {
   line-height: 1.55;
   font-size: 1rem;
 }
-::selection { background: var(--accent-soft); color: var(--text); }
+::selection { background: var(--tuscan-sun); color: var(--charcoal-blue); }
 
 .read-progress {
   position: fixed;
@@ -57,15 +61,15 @@ body {
   left: 0;
   right: 0;
   z-index: 40;
-  height: 3px;
-  background: var(--border);
+  height: 6px;
+  background: color-mix(in srgb, var(--charcoal-blue) 18%, #fff);
   pointer-events: none;
 }
 .read-progress-fill {
   display: block;
   height: 100%;
   width: 0;
-  background: var(--sandy-brown);
+  background: linear-gradient(90deg, var(--verdigris), var(--tuscan-sun), var(--sandy-brown), var(--burnt-peach));
 }
 
 .skip {
@@ -83,9 +87,17 @@ body {
 .site-header {
   position: relative;
   display: block;
-  padding: 1.45rem 1.5rem 1rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-elev);
+  padding: 1.6rem 1.5rem 0;
+  border-bottom: 0;
+  background: var(--charcoal-blue);
+  color: #fff;
+}
+.site-header::after {
+  content: "";
+  display: block;
+  height: 14px;
+  margin: 1.2rem -1.5rem 0;
+  background: linear-gradient(90deg, var(--verdigris) 0%, var(--tuscan-sun) 34%, var(--sandy-brown) 67%, var(--burnt-peach) 100%);
 }
 .header-inner {
   position: relative;
@@ -103,20 +115,20 @@ body {
   font-weight: 700;
   letter-spacing: 0.01em;
   margin: 0;
-  color: var(--text);
+  color: #fff;
 }
 .site-header .lede {
   margin: 0.35rem 0 0;
-  color: var(--muted);
+  color: var(--tuscan-sun);
   font-size: 0.95rem;
   max-width: 46rem;
 }
 .toolbar { display: flex; gap: 0.5rem; align-items: center; }
 button, .copy-btn {
   font: inherit;
-  color: var(--text);
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
+  color: #fff;
+  background: var(--verd-dark);
+  border: 2px solid var(--verd-dark);
   border-radius: var(--radius);
   padding: 0.35rem 0.8rem;
   cursor: pointer;
@@ -124,7 +136,8 @@ button, .copy-btn {
 }
 button:hover, .copy-btn:hover {
   border-color: var(--charcoal-blue);
-  background: var(--accent-soft);
+  background: var(--charcoal-blue);
+  color: #fff;
 }
 button:active, .copy-btn:active { transform: translateY(1px); }
 button:focus-visible, .copy-btn:focus-visible, a:focus-visible {
@@ -149,13 +162,13 @@ nav.toc {
   padding: 0.7rem 0.55rem 0.75rem;
   border-radius: var(--radius);
   background: var(--bg-elev);
-  border: 1px solid var(--border);
+  border: 2px solid var(--charcoal-blue);
 }
 nav.toc h2 {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--muted);
+  color: var(--charcoal-blue);
   margin: 0 0 0.65rem 0.35rem;
   padding-top: 0;
 }
@@ -187,43 +200,54 @@ nav.toc a::before {
   width: 1.7rem;
   height: 1.7rem;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  color: var(--muted);
+  border: 2px solid var(--tuscan-sun);
+  color: var(--charcoal-blue);
   font-weight: 700;
   font-size: 0.7rem;
   display: grid;
   place-items: center;
-  background: var(--bg);
+  background: var(--tuscan-sun);
 }
 nav.toc a:hover {
   background: var(--accent-soft);
   border-color: var(--verdigris);
 }
 nav.toc a[aria-current="true"] {
-  background: var(--accent-soft);
-  border-color: var(--verdigris);
-}
-nav.toc a[aria-current="true"]::before {
   background: var(--charcoal-blue);
   color: #fff;
   border-color: var(--charcoal-blue);
 }
+nav.toc a[aria-current="true"]::before {
+  background: var(--tuscan-sun);
+  color: var(--charcoal-blue);
+  border-color: var(--tuscan-sun);
+}
 
 main { min-width: 0; }
-section { margin: 0 0 2.4rem; }
+section {
+  margin: 0 0 2.4rem;
+  padding-left: 1rem;
+  border-left: 8px solid var(--section);
+}
+#what, #files { --section: var(--verdigris); --section-bg: #bfe2dd; }
+#timeline, #guardrails { --section: var(--tuscan-sun); --section-bg: #f5e4bc; }
+#pipeline, #caveats { --section: var(--sandy-brown); --section-bg: #fbdac0; }
+#setup, #docs { --section: var(--burnt-peach); --section-bg: #f7d1c7; }
 h2 {
   font-size: 1.3rem;
   letter-spacing: 0.01em;
   margin: 0 0 0.85rem;
   padding-top: 0.4rem;
+  color: var(--charcoal-blue);
 }
 h2::after {
   content: "";
   display: block;
-  width: 3.5rem;
-  height: 2px;
-  margin-top: 0.45rem;
-  background: var(--verdigris);
+  width: 5.5rem;
+  height: 5px;
+  margin-top: 0.5rem;
+  border-radius: 0;
+  background: var(--section);
 }
 h3 { font-size: 1.05rem; margin: 1.25rem 0 0.45rem; }
 p { margin: 0 0 0.75rem; }
@@ -245,9 +269,9 @@ code, kbd {
   border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
 }
 .callout {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--verdigris);
+  background: var(--section-bg);
+  border: 2px solid var(--section);
+  border-left: 8px solid var(--section);
   border-radius: var(--radius);
   padding: 0.9rem 1.05rem;
   margin: 0 0 1rem;
@@ -272,8 +296,8 @@ code, kbd {
   gap: 0.3rem 0.8rem;
   margin: 0 0 1rem;
   font-size: 0.95rem;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
+  background: var(--section-bg);
+  border: 2px solid var(--section);
   border-radius: var(--radius);
   padding: 0.75rem 1rem;
 }
@@ -282,8 +306,8 @@ code, kbd {
 .steps { list-style: none; padding: 0; margin: 0 0 1rem; counter-reset: step; }
 .steps > li {
   counter-increment: step;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
+  background: var(--section-bg);
+  border: 2px solid var(--section);
   border-radius: var(--radius);
   padding: 0.75rem 0.95rem 0.75rem 2.9rem;
   margin: 0 0 0.55rem;
@@ -297,9 +321,9 @@ code, kbd {
   width: 1.65rem;
   height: 1.65rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--verdigris);
+  background: var(--verd-dark);
+  color: #fff;
+  border: 2px solid var(--verd-dark);
   font-weight: 700;
   font-size: 0.85rem;
   display: grid;
@@ -311,8 +335,8 @@ table {
   border-collapse: collapse;
   font-size: 0.92rem;
   margin: 0 0 1rem;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
+  background: var(--section-bg);
+  border: 2px solid var(--section);
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -320,9 +344,9 @@ th, td {
   text-align: left;
   vertical-align: top;
   padding: 0.45rem 0.65rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid color-mix(in srgb, var(--section) 55%, #fff);
 }
-th { font-weight: 600; background: var(--accent-soft); }
+th { font-weight: 700; background: var(--charcoal-blue); color: #fff; }
 tr:last-child td { border-bottom: 0; }
 .tag {
   display: inline-block;
@@ -332,14 +356,27 @@ tr:last-child td { border-bottom: 0; }
   border-radius: 999px;
   white-space: nowrap;
 }
-.tag.ok { color: var(--ok); background: var(--ok-bg); }
-.tag.warn { color: var(--warn-fg); background: var(--warn-bg); }
+.tag.ok { color: #fff; background: var(--verd-dark); }
+.tag.warn { color: var(--charcoal-blue); background: var(--sandy-brown); }
+.stage-chip {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.15em 0.65em;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.stage-chip.s-char { background: var(--charcoal-blue); color: #fff; }
+.stage-chip.s-verd { background: var(--verd-dark); color: #fff; }
+.stage-chip.s-tuscan { background: var(--tuscan-sun); color: var(--charcoal-blue); }
+.stage-chip.s-sandy { background: var(--sandy-brown); color: var(--charcoal-blue); }
+.stage-chip.s-peach { background: var(--peach-dark); color: #fff; }
 .bpmn-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--border);
+  border: 3px solid var(--sandy-brown);
   border-radius: var(--radius);
-  background: var(--bg-elev);
+  background: #fff;
   padding: 0.6rem;
   margin: 0 0 0.75rem;
 }
@@ -371,13 +408,13 @@ tr:last-child td { border-bottom: 0; }
   border-width: 3px;
   border-color: var(--burnt-peach);
 }
-.legend .sym-task { width: 22px; height: 14px; border-radius: 4px; border-color: var(--charcoal-blue); }
+.legend .sym-task { width: 22px; height: 14px; border-radius: 4px; border-color: var(--verdigris); background: #bfe2dd; }
 .legend .sym-gw {
   width: 14px; height: 14px;
   transform: rotate(45deg);
   border-radius: 1px;
-  border-color: var(--sandy-brown);
-  background: color-mix(in srgb, var(--tuscan-sun) 28%, var(--bg-elev));
+  border-color: var(--charcoal-blue);
+  background: var(--tuscan-sun);
 }
 .legend .sym-seq {
   width: 28px; height: 0;
@@ -393,7 +430,7 @@ tr:last-child td { border-bottom: 0; }
 }
 .code-block {
   margin: 0 0 0.9rem;
-  border: 1px solid var(--border);
+  border: 2px solid var(--charcoal-blue);
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--code-bg);
@@ -404,10 +441,10 @@ tr:last-child td { border-bottom: 0; }
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.55rem;
-  background: var(--bg-elev);
-  border-bottom: 1px solid var(--border);
+  background: var(--charcoal-blue);
+  border-bottom: 0;
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--tuscan-sun);
   font-family: var(--mono);
 }
 .code-block pre {
@@ -423,10 +460,10 @@ tr:last-child td { border-bottom: 0; }
 }
 .code-block pre code { background: none; padding: 0; font-size: inherit; border: 0; }
 details.file {
-  border: 1px solid var(--border);
+  border: 2px solid var(--section);
   border-radius: var(--radius);
   margin: 0 0 0.65rem;
-  background: var(--bg-elev);
+  background: var(--section-bg);
 }
 details.file > summary {
   cursor: pointer;
@@ -451,13 +488,13 @@ code, kbd, a { overflow-wrap: anywhere; }
     max-height: 50px;
     display: flex;
     align-items: center;
-    background: var(--bg);
+    background: var(--bg-elev);
     border: 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 3px solid var(--charcoal-blue);
     margin: 0 -1rem 1rem;
     padding: 6px 0 0;
     border-radius: 0;
-    box-shadow: 0 1px 4px rgba(38, 70, 83, 0.06);
+    box-shadow: 0 1px 4px rgba(38, 70, 83, 0.08);
     overflow: hidden;
     font-size: 0.75rem;
   }
@@ -517,6 +554,10 @@ code, kbd, a { overflow-wrap: anywhere; }
     --warn-fg: #000;
     --ok: #000;
     --ok-bg: #f0f0f0;
+    --section: #000;
+    --section-bg: #fff;
+    --verd-dark: #000;
+    --peach-dark: #000;
     --danger: #000;
     --code-bg: #f7f7f7;
     --lane-a: #fafafa;
@@ -525,8 +566,13 @@ code, kbd, a { overflow-wrap: anywhere; }
   }
   .skip, .toolbar, nav.toc, .copy-btn, .read-progress { display: none !important; }
   .layout { display: block; padding: 0; }
-  .site-header { border: 0; padding: 0 0 0.8rem; margin-top: 0; box-shadow: none; background: #fff; overflow: visible; }
+  .site-header { border: 0; padding: 0 0 0.8rem; margin-top: 0; box-shadow: none; background: #fff; color: #000; overflow: visible; }
+  .site-header::after { display: none; }
+  .site-header h1, .site-header .lede { color: #000; }
   body { background: #fff; color: #000; font-size: 11pt; }
+  section { border: 0; padding-left: 0; }
+  .stage-chip { border: 1px solid #000; background: #fff !important; color: #000 !important; }
+  th { background: #fff; color: #000; }
   a { color: inherit; text-decoration: underline; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #333; }
   .bpmn-wrap { overflow: visible; border: 1px solid #aaa; break-inside: avoid; box-shadow: none; }
@@ -541,23 +587,26 @@ code, kbd, a { overflow-wrap: anywhere; }
 }
 
 /* BPMN SVG theming */
-.bpmn-pool { fill: var(--bg-elev); stroke: var(--border); stroke-width: 1.6; }
-.bpmn-head { fill: var(--accent-soft); }
+.bpmn-pool { fill: var(--bg-elev); stroke: var(--charcoal-blue); stroke-width: 2; }
+.bpmn-head { fill: var(--charcoal-blue); }
+.bpmn-head-label { fill: #fff; font-family: var(--font); }
+.bpmn-head-muted { fill: var(--tuscan-sun); font-family: var(--font); }
 .bpmn-lane-a { fill: var(--lane-a); }
 .bpmn-lane-b { fill: var(--lane-b); }
-.bpmn-lane-line { stroke: var(--border); stroke-width: 1; }
+.bpmn-lane-line { stroke: color-mix(in srgb, var(--charcoal-blue) 35%, #fff); stroke-width: 1; }
 .bpmn-label { fill: var(--text); font-family: var(--font); }
 .bpmn-muted { fill: var(--muted); font-family: var(--font); }
-.bpmn-task { fill: var(--bg-elev); stroke: var(--charcoal-blue); stroke-width: 1.7; }
-.bpmn-task-human { stroke: var(--burnt-peach); }
-.bpmn-event { fill: var(--bg-elev); stroke: var(--charcoal-blue); stroke-width: 1.9; }
-.bpmn-event-end { stroke: var(--burnt-peach); stroke-width: 3.4; }
-.bpmn-gw { fill: color-mix(in srgb, var(--tuscan-sun) 28%, var(--bg-elev)); stroke: var(--sandy-brown); stroke-width: 1.7; }
-.bpmn-gw-x { stroke: var(--sandy-brown); stroke-width: 1.6; fill: none; }
+.bpmn-task { fill: #bfe2dd; stroke: var(--verdigris); stroke-width: 2; }
+.bpmn-task-human { fill: #f7d1c7; stroke: var(--burnt-peach); }
+.bpmn-task-maintain { fill: #fad0b0; stroke: var(--sandy-brown); }
+.bpmn-event { fill: #fff; stroke: var(--charcoal-blue); stroke-width: 2.2; }
+.bpmn-event-end { stroke: var(--burnt-peach); stroke-width: 3.6; }
+.bpmn-gw { fill: var(--tuscan-sun); stroke: var(--charcoal-blue); stroke-width: 2; }
+.bpmn-gw-x { stroke: var(--charcoal-blue); stroke-width: 1.8; fill: none; }
 .bpmn-seq { fill: none; stroke: var(--text); stroke-width: 1.6; }
 .bpmn-msg { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 6 4; }
-.bpmn-yes { fill: var(--ok); font-family: var(--font); }
-.bpmn-no { fill: var(--danger); font-family: var(--font); }
+.bpmn-yes { fill: var(--verd-dark); font-family: var(--font); }
+.bpmn-no { fill: var(--peach-dark); font-family: var(--font); }
 
 #sf-seq-arrow path { fill: var(--text); }
 #sf-msg-end path, #sf-msg-start circle { stroke: var(--muted); }
@@ -572,7 +621,7 @@ ol.timeline {
   list-style: none;
   margin: 0.4rem 0 0;
   padding: 0 0 0 1.15rem;
-  border-left: 2px solid var(--sandy-brown);
+  border-left: 4px solid var(--tuscan-sun);
 }
 ol.timeline > li {
   position: relative;
@@ -585,13 +634,16 @@ ol.timeline > li::before {
   position: absolute;
   left: -1.15rem;
   top: 0.45rem;
-  width: 0.7rem;
-  height: 0.7rem;
-  margin-left: -0.4rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-left: -0.55rem;
   border-radius: 50%;
-  background: var(--bg-elev);
+  background: var(--verdigris);
   border: 2px solid var(--charcoal-blue);
 }
+ol.timeline > li:nth-child(4n+2)::before { background: var(--tuscan-sun); }
+ol.timeline > li:nth-child(4n+3)::before { background: var(--sandy-brown); }
+ol.timeline > li:nth-child(4n+4)::before { background: var(--burnt-peach); }
 .tl-title {
   display: block;
   font-weight: 700;
@@ -788,8 +840,8 @@ ol.timeline > li::before {
   <rect class="bpmn-pool" x="16" y="12" width="2588" height="636" rx="4"/>
   <rect class="bpmn-head" x="16" y="12" width="2588" height="36"/>
   <line class="bpmn-lane-line" x1="16" y1="48" x2="2604" y2="48"/>
-  <text class="bpmn-label" x="30" y="36" font-size="15" font-weight="700">Software factory (Cursor)</text>
-  <text class="bpmn-muted" x="2590" y="36" text-anchor="end" font-size="11">BPMN 2.0-style notation · delivery process</text>
+  <text class="bpmn-head-label" x="30" y="36" font-size="15" font-weight="700">Software factory (Cursor)</text>
+  <text class="bpmn-head-muted" x="2590" y="36" text-anchor="end" font-size="11">BPMN 2.0-style notation · delivery process</text>
   <rect class="bpmn-lane-a" x="16" y="48" width="2588" height="120"/>
   <text class="bpmn-label" x="26" y="68" font-size="12" font-weight="600">Human / Engineer</text>
   <rect class="bpmn-lane-b" x="16" y="168" width="2588" height="120"/>
@@ -938,8 +990,8 @@ ol.timeline > li::before {
   <rect class="bpmn-pool" x="16" y="696" width="2588" height="208" rx="4"/>
   <rect class="bpmn-head" x="16" y="696" width="2588" height="36"/>
   <line class="bpmn-lane-line" x1="16" y1="732" x2="2604" y2="732"/>
-  <text class="bpmn-label" x="30" y="720" font-size="15" font-weight="700">Maintenance loops (recurring, post-merge)</text>
-  <text class="bpmn-muted" x="2590" y="720" text-anchor="end" font-size="11">Scheduled separately — not a step on every pull request · flag cleanup is weekly; prune may be monthly</text>
+  <text class="bpmn-head-label" x="30" y="720" font-size="15" font-weight="700">Maintenance loops (recurring, post-merge)</text>
+  <text class="bpmn-head-muted" x="2590" y="720" text-anchor="end" font-size="11">Scheduled separately — not a step on every pull request · flag cleanup is weekly; prune may be monthly</text>
   <rect class="bpmn-lane-b" x="16" y="732" width="2588" height="172"/>
     <g>
       <title>Weekly / scheduled start</title>
@@ -947,32 +999,32 @@ ol.timeline > li::before {
     </g>
     <g>
       <title>Flag cleanup</title>
-      <rect class="bpmn-task" x="240" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="240" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="340.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="340.0" dy="-7.0">Flag cleanup</tspan><tspan x="340.0" dy="14">/factory-flag-cleanup</tspan></text>
     </g>
     <g>
       <title>factory-prune</title>
-      <rect class="bpmn-task" x="460" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="460" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="560.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="560.0" dy="-7.0">factory-prune</tspan><tspan x="560.0" dy="14">e.g. monthly</tspan></text>
     </g>
     <g>
       <title>Skill-improver</title>
-      <rect class="bpmn-task" x="680" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="680" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="780.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="780.0" dy="-7.0">Skill-improver</tspan><tspan x="780.0" dy="14">/factory-skill-improver</tspan></text>
     </g>
     <g>
       <title>Guardrail review</title>
-      <rect class="bpmn-task" x="900" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="900" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="1000.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1000.0" dy="-7.0">Guardrail review</tspan><tspan x="1000.0" dy="14">from the hit log</tspan></text>
     </g>
     <g>
       <title>Outcome scorecard</title>
-      <rect class="bpmn-task" x="1120" y="768" width="200" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="1120" y="768" width="200" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="1220.0" y="797.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1220.0" dy="-7.0">Outcome scorecard</tspan><tspan x="1220.0" dy="14">factory-scorecard</tspan></text>
     </g>
     <g>
       <title>Maintain verify skill</title>
-      <rect class="bpmn-task" x="1340" y="768" width="236" height="58" rx="10" ry="10"/>
+      <rect class="bpmn-task bpmn-task-maintain" x="1340" y="768" width="236" height="58" rx="10" ry="10"/>
       <text class="bpmn-label" x="1458.0" y="797.0" text-anchor="middle" font-size="11" dominant-baseline="middle"><tspan x="1458.0" dy="-7.0">Maintain verify skill</tspan><tspan x="1458.0" dy="14">/maintain-verification-skill</tspan></text>
     </g>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="94,797 240,797"/>
@@ -999,16 +1051,16 @@ ol.timeline > li::before {
       <tr><th>Stage</th><th>Who</th><th>Cursor mechanism</th><th>Gate</th></tr>
     </thead>
     <tbody>
-      <tr><td>1 Spec</td><td>Human and agent</td><td><code>/factory-spec</code>, Plan Mode questions</td><td>Human approves the spec</td></tr>
-      <tr><td>2 Plan</td><td>Planner agent</td><td><code>/factory-plan</code> writes a saved plan under <code>docs/factory/plans/</code> and stops; small tasks can skip a plan</td><td>Human approves the plan (scope and protected paths)</td></tr>
-      <tr><td>3 Implement</td><td>Builder agents, isolated</td><td>Worktree or Cloud Agent; optionally <code>/feature-flag</code> (defaults off) when the repo has a flag system</td><td>Hooks and permissions enforce boundaries, including the stop hook that requires <code>make test</code></td></tr>
-      <tr><td>4 Verify</td><td>Verifier and user-tester; holdout hook</td><td><code>/factory-verify</code>: <code>verifier</code> (tests and code vs criteria) and black-box <code>user-tester</code> (uses <code>verify-*</code> when present), both against the approved validation contract; <code>guard-holdout</code> blocks reads of <code>evals/holdout/</code></td><td>A criterion passes only if every named validator passes it</td></tr>
-      <tr><td>5 Correct (on fail)</td><td>Builder, with the corrections loop</td><td><code>/correct</code> if pstack is installed, otherwise <code>/factory-correct</code>; record the check in <code>docs/factory/enforcement-table.md</code></td><td>Then re-implement; do not edit the contract to make it pass</td></tr>
-      <tr><td>6 Pull request</td><td>Builder agent</td><td>PR template: Summary, Owner, Before/After Mermaid, Evidence. <code>/pr-before-after</code> helps with the diagrams</td><td>Template sections filled in</td></tr>
-      <tr><td>7 CI</td><td>GitHub Actions</td><td><code>pr-diagram-check</code> and <code>agent-pr-evidence</code> (Owner and Evidence on <code>agent-written</code> PRs); <code>outer-loop</code> runs <code>make test-deep</code> when that target exists</td><td>Required checks green</td></tr>
-      <tr><td>8 Review</td><td>Bugbot, security subagent, human</td><td>Bugbot check, <code>BUGBOT.md</code>, optional <code>security-auditor</code>, CODEOWNERS</td><td>Human approval for protected paths and anything above low risk</td></tr>
-      <tr><td>9 Merge</td><td>Human</td><td>Squash merge; branch protection with required checks and CODEOWNERS</td><td>Human merges. Optionally a human also flips a feature flag after merge.</td></tr>
-      <tr><td>10 Maintenance</td><td>Scheduled agent, human reviews the diffs</td><td>Separate loop: <code>/factory-flag-cleanup</code> (weekly), <code>/factory-prune</code> (for example monthly), <code>/factory-skill-improver</code>, <code>/guardrail-review</code> (hit log), the outcome scorecard, and <code>/maintain-verification-skill</code> when a <code>verify-*</code> skill exists</td><td>Human reviews each maintenance PR; cap the number of diffs per run</td></tr>
+      <tr><td><span class="stage-chip s-peach">1 Spec</span></td><td>Human and agent</td><td><code>/factory-spec</code>, Plan Mode questions</td><td>Human approves the spec</td></tr>
+      <tr><td><span class="stage-chip s-tuscan">2 Plan</span></td><td>Planner agent</td><td><code>/factory-plan</code> writes a saved plan under <code>docs/factory/plans/</code> and stops; small tasks can skip a plan</td><td>Human approves the plan (scope and protected paths)</td></tr>
+      <tr><td><span class="stage-chip s-verd">3 Implement</span></td><td>Builder agents, isolated</td><td>Worktree or Cloud Agent; optionally <code>/feature-flag</code> (defaults off) when the repo has a flag system</td><td>Hooks and permissions enforce boundaries, including the stop hook that requires <code>make test</code></td></tr>
+      <tr><td><span class="stage-chip s-verd">4 Verify</span></td><td>Verifier and user-tester; holdout hook</td><td><code>/factory-verify</code>: <code>verifier</code> (tests and code vs criteria) and black-box <code>user-tester</code> (uses <code>verify-*</code> when present), both against the approved validation contract; <code>guard-holdout</code> blocks reads of <code>evals/holdout/</code></td><td>A criterion passes only if every named validator passes it</td></tr>
+      <tr><td><span class="stage-chip s-sandy">5 Correct (on fail)</span></td><td>Builder, with the corrections loop</td><td><code>/correct</code> if pstack is installed, otherwise <code>/factory-correct</code>; record the check in <code>docs/factory/enforcement-table.md</code></td><td>Then re-implement; do not edit the contract to make it pass</td></tr>
+      <tr><td><span class="stage-chip s-tuscan">6 Pull request</span></td><td>Builder agent</td><td>PR template: Summary, Owner, Before/After Mermaid, Evidence. <code>/pr-before-after</code> helps with the diagrams</td><td>Template sections filled in</td></tr>
+      <tr><td><span class="stage-chip s-sandy">7 CI</span></td><td>GitHub Actions</td><td><code>pr-diagram-check</code> and <code>agent-pr-evidence</code> (Owner and Evidence on <code>agent-written</code> PRs); <code>outer-loop</code> runs <code>make test-deep</code> when that target exists</td><td>Required checks green</td></tr>
+      <tr><td><span class="stage-chip s-peach">8 Review</span></td><td>Bugbot, security subagent, human</td><td>Bugbot check, <code>BUGBOT.md</code>, optional <code>security-auditor</code>, CODEOWNERS</td><td>Human approval for protected paths and anything above low risk</td></tr>
+      <tr><td><span class="stage-chip s-char">9 Merge</span></td><td>Human</td><td>Squash merge; branch protection with required checks and CODEOWNERS</td><td>Human merges. Optionally a human also flips a feature flag after merge.</td></tr>
+      <tr><td><span class="stage-chip s-sandy">10 Maintenance</span></td><td>Scheduled agent, human reviews the diffs</td><td>Separate loop: <code>/factory-flag-cleanup</code> (weekly), <code>/factory-prune</code> (for example monthly), <code>/factory-skill-improver</code>, <code>/guardrail-review</code> (hit log), the outcome scorecard, and <code>/maintain-verification-skill</code> when a <code>verify-*</code> skill exists</td><td>Human reviews each maintenance PR; cap the number of diffs per run</td></tr>
     </tbody>
   </table>
 </section>
