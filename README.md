@@ -40,6 +40,8 @@ These items are marked unverified in the guide:
 >
 > ● **[12 Rules for a Software Factory That Doesn't Ship Slop](https://www.youtube.com/watch?v=-NFMsM2y0Vk)**<br>Dex Horthy, Factory<br>November 2026 · [PR #3](https://github.com/angelaedora/software-factory/pull/3)
 >
+> ● **[Software Factories: Escape from Trash Mountain](https://www.youtube.com/watch?v=SRhXgeNluIk)**<br>Steve Yegge<br>November 2026 · [PR #2](https://github.com/angelaedora/software-factory/pull/2)
+>
 > ● **[Stop Building Software Factories](https://www.youtube.com/watch?v=1S4hx3wgvBE)**<br>Justin McCarthy, Diffusion<br>November 2026 · [PR #1](https://github.com/angelaedora/software-factory/pull/1)
 
 Add a source by adding a file under `docs/timeline/`; see [TIMELINE.md](TIMELINE.md).
