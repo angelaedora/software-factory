@@ -1,0 +1,29 @@
+name: outer-loop
+on:
+  pull_request:
+    types: [ready_for_review, opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: outer-loop-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  deep-checks:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run make test-deep if the project defines it
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f Makefile ] && make -n test-deep >/dev/null 2>&1; then
+            make test-deep
+          else
+            echo "No 'test-deep' Makefile target; outer loop has nothing to run. See docs/factory/check-loops.md."
+          fi
+      # Mutation testing example (pick the tool for your language and uncomment):
+      # - name: Mutation testing
+      #   run: npx stryker run        # JS/TS
+      #   run: mutmut run              # Python
