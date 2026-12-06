@@ -1,0 +1,11 @@
+version: 1
+triggers:
+  drafts: false
+  frequency: everyPush
+review:
+  effort: high
+prSummary:
+  mode: comment
+  riskScore: true
+autofix:
+  mode: newBranch   # can lower, never raise, the dashboard setting

@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to set up a software factory in Cursor, based on Eric Zakariasson's talk, with a BPMN pipeline and starter files.">
+  <title>Software Factory in Cursor</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #f5f3ee;
+  --bg-elev: #ffffff;
+  --text: #1c1b18;
+  --muted: #5c5852;
+  --border: #d6d1c6;
+  --accent: #215ea6;
+  --accent-soft: #e7f0fa;
+  --warn-bg: #fbf3e0;
+  --warn-border: #e6d3a1;
+  --warn-fg: #6b4e00;
+  --ok: #1d6a3e;
+  --danger: #9b1c2c;
+  --code-bg: #f1efe8;
+  --lane-a: #f8f6f1;
+  --lane-b: #eef3f8;
+  --toc-w: 13.5rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --shadow: 0 1px 2px rgba(28, 27, 24, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151413;
+    --bg-elev: #1e1d1b;
+    --text: #eceae4;
+    --muted: #b1ada4;
+    --border: #3c3934;
+    --accent: #82b4ec;
+    --accent-soft: #1b2b3d;
+    --warn-bg: #2a2315;
+    --warn-border: #5c4a20;
+    --warn-fg: #f0c96a;
+    --ok: #86d5a8;
+    --danger: #f0a3aa;
+    --code-bg: #121110;
+    --lane-a: #1a1917;
+    --lane-b: #182028;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151413;
+  --bg-elev: #1e1d1b;
+  --text: #eceae4;
+  --muted: #b1ada4;
+  --border: #3c3934;
+  --accent: #82b4ec;
+  --accent-soft: #1b2b3d;
+  --warn-bg: #2a2315;
+  --warn-border: #5c4a20;
+  --warn-fg: #f0c96a;
+  --ok: #86d5a8;
+  --danger: #f0a3aa;
+  --code-bg: #121110;
+  --lane-a: #1a1917;
+  --lane-b: #182028;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 1rem;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--bg-elev);
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  z-index: 20;
+}
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 1.25rem 1.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+.site-header h1 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.site-header .lede {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 46rem;
+}
+.toolbar { display: flex; gap: 0.5rem; align-items: center; }
+button, .copy-btn {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+}
+button:hover, .copy-btn:hover { border-color: var(--accent); }
+button:focus-visible, .copy-btn:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: var(--toc-w) minmax(0, 48rem);
+  gap: 2rem;
+  justify-content: center;
+  padding: 1.25rem 1.5rem 4rem;
+}
+nav.toc {
+  position: sticky;
+  top: 0.75rem;
+  align-self: start;
+  max-height: calc(100vh - 1.5rem);
+  overflow: auto;
+  font-size: 0.9rem;
+}
+nav.toc h2 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+nav.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav.toc a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.22rem 0.4rem;
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+}
+nav.toc a:hover { background: var(--accent-soft); }
+nav.toc a[aria-current="true"] {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+main { min-width: 0; }
+section { margin: 0 0 2.4rem; }
+h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.7rem;
+  padding-top: 0.4rem;
+}
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.45rem; }
+p { margin: 0 0 0.75rem; }
+a { color: var(--accent); }
+ul, ol { margin: 0 0 0.85rem; padding-left: 1.25rem; }
+li { margin: 0 0 0.28rem; }
+code, kbd {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.1em 0.32em;
+  border-radius: 4px;
+}
+.callout {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin: 0 0 1rem;
+  box-shadow: var(--shadow);
+}
+.callout.warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--text);
+}
+.callout .label {
+  font-weight: 650;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.callout.warn .label { color: var(--warn-fg); }
+.meta {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.3rem 0.8rem;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+.meta dt { color: var(--muted); margin: 0; }
+.meta dd { margin: 0; }
+.steps { list-style: none; padding: 0; margin: 0 0 1rem; counter-reset: step; }
+.steps > li {
+  counter-increment: step;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem 0.7rem 2.8rem;
+  margin: 0 0 0.55rem;
+  position: relative;
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0.7rem;
+  top: 0.7rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+}
+.steps > li strong { display: block; margin-bottom: 0.15rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+th { font-weight: 600; background: var(--accent-soft); }
+tr:last-child td { border-bottom: 0; }
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 650;
+  padding: 0.1em 0.45em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tag.ok { color: var(--ok); background: var(--accent-soft); }
+.tag.warn { color: var(--warn-fg); background: var(--warn-bg); }
+.bpmn-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  padding: 0.5rem;
+  margin: 0 0 0.75rem;
+}
+.bpmn-wrap svg {
+  display: block;
+  width: 1600px;
+  max-width: none;
+  height: auto;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 0.85rem;
+}
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend i {
+  display: inline-block;
+  flex: 0 0 auto;
+  background: var(--bg-elev);
+  border: 1.5px solid var(--text);
+}
+.legend .sym-start { width: 14px; height: 14px; border-radius: 50%; }
+.legend .sym-end {
+  width: 14px; height: 14px; border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--bg-elev);
+  border-width: 3px;
+}
+.legend .sym-task { width: 22px; height: 14px; border-radius: 4px; }
+.legend .sym-gw {
+  width: 14px; height: 14px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+.legend .sym-seq {
+  width: 28px; height: 0;
+  border: 0;
+  border-top: 2px solid var(--text);
+  background: none;
+}
+.legend .sym-msg {
+  width: 28px; height: 0;
+  border: 0;
+  border-top: 2px dashed var(--muted);
+  background: none;
+}
+.code-block {
+  margin: 0 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--code-bg);
+}
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.code-block pre {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  overflow: auto;
+  max-height: 26rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  tab-size: 2;
+}
+.code-block pre code { background: none; padding: 0; font-size: inherit; }
+details.file {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 0 0 0.65rem;
+  background: var(--bg-elev);
+}
+details.file > summary {
+  cursor: pointer;
+  padding: 0.55rem 0.8rem;
+  font-weight: 600;
+  list-style: none;
+}
+details.file > summary::-webkit-details-marker { display: none; }
+details.file > summary::before { content: "▸ "; color: var(--muted); }
+details.file[open] > summary::before { content: "▾ "; }
+details.file .code-block { margin: 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.note { color: var(--muted); font-size: 0.92rem; }
+.doc-list { columns: 2; gap: 1.25rem; padding-left: 1.2rem; margin: 0 0 1rem; }
+@media (max-width: 52rem) {
+  .layout { display: block; padding: 1rem 1rem 3rem; }
+  nav.toc {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    background: var(--bg);
+    max-height: none;
+    border-bottom: 1px solid var(--border);
+    margin: 0 -1rem 1.25rem;
+    padding: 0.4rem 1rem 0.6rem;
+  }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 0.15rem 0.2rem; }
+  nav.toc a { padding: 0.15rem 0.4rem; }
+  .doc-list { columns: 1; }
+  .meta { grid-template-columns: 1fr; }
+}
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #fff;
+    --bg-elev: #fff;
+    --text: #000;
+    --muted: #333;
+    --border: #bbb;
+    --accent: #000;
+    --accent-soft: #f2f2f2;
+    --warn-bg: #fff;
+    --warn-border: #888;
+    --warn-fg: #000;
+    --ok: #000;
+    --danger: #000;
+    --code-bg: #f7f7f7;
+    --lane-a: #fafafa;
+    --lane-b: #f0f0f0;
+    --shadow: none;
+  }
+  .skip, .toolbar, nav.toc, .copy-btn { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .site-header { border: 0; padding: 0 0 0.8rem; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  a { color: inherit; text-decoration: underline; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #333; }
+  .bpmn-wrap { overflow: visible; border: 1px solid #aaa; break-inside: avoid; }
+  .bpmn-wrap svg { width: 100% !important; max-width: 100%; height: auto; }
+  .code-block, details.file { break-inside: avoid; }
+  details.file { border: 1px solid #aaa; }
+  details.file > summary::before { content: none; }
+  pre { max-height: none !important; white-space: pre-wrap; }
+  h2 { break-after: avoid; }
+  .callout, .steps > li, table { box-shadow: none; }
+}
+
+/* BPMN SVG theming */
+.bpmn-pool { fill: var(--bg-elev); stroke: var(--border); stroke-width: 1.5; }
+.bpmn-head { fill: var(--accent-soft); }
+.bpmn-lane-a { fill: var(--lane-a); }
+.bpmn-lane-b { fill: var(--lane-b); }
+.bpmn-lane-line { stroke: var(--border); stroke-width: 1; }
+.bpmn-label { fill: var(--text); font-family: var(--font); }
+.bpmn-muted { fill: var(--muted); font-family: var(--font); }
+.bpmn-task { fill: var(--bg-elev); stroke: var(--accent); stroke-width: 1.6; }
+.bpmn-task-human { stroke: var(--text); }
+.bpmn-event { fill: var(--bg-elev); stroke: var(--text); stroke-width: 1.8; }
+.bpmn-event-end { stroke-width: 3.4; }
+.bpmn-gw { fill: var(--bg-elev); stroke: var(--text); stroke-width: 1.6; }
+.bpmn-gw-x { stroke: var(--text); stroke-width: 1.6; fill: none; }
+.bpmn-seq { fill: none; stroke: var(--text); stroke-width: 1.6; }
+.bpmn-msg { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 6 4; }
+.bpmn-yes { fill: var(--ok); font-family: var(--font); }
+.bpmn-no { fill: var(--danger); font-family: var(--font); }
+
+#sf-seq-arrow path { fill: var(--text); }
+#sf-msg-end path, #sf-msg-start circle { stroke: var(--muted); }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div>
+      <h1>Software Factory in Cursor</h1>
+      <p class="lede">A practical setup guide mapped from Eric Zakariasson's workshop, with a BPMN pipeline, starter files, and the guardrails that keep humans in charge of important decisions.</p>
+    </div>
+    <div class="toolbar">
+      <button type="button" id="theme-toggle" aria-pressed="false">Theme: system</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#what">What it is</a></li>
+        <li><a href="#pipeline">Pipeline (BPMN)</a></li>
+        <li><a href="#setup">Cursor setup</a></li>
+        <li><a href="#files">Starter files</a></li>
+        <li><a href="#guardrails">Guardrails</a></li>
+        <li><a href="#caveats">Caveats</a></li>
+        <li><a href="#docs">Cursor docs</a></li>
+      </ol>
+    </nav>
+    <main id="main">
+
+<section id="what">
+  <h2>What a software factory is</h2>
+  <dl class="meta">
+    <dt>Talk</dt><dd>Building your own software factory</dd>
+    <dt>Speaker</dt><dd>Eric Zakariasson, Cursor (developer experience and product)</dd>
+    <dt>Event</dt><dd>AI Engineer workshop, posted 28 April 2026, about 83 minutes (roughly 50 of them Q&amp;A)</dd>
+    <dt>Video</dt><dd><a href="https://www.youtube.com/watch?v=rnDm57Py54A">https://www.youtube.com/watch?v=rnDm57Py54A</a></dd>
+    <dt>Basis</dt><dd>YouTube auto-captions, so wording is approximate. Cursor features below were checked against cursor.com/docs on 28 November 2026, unless marked unverified.</dd>
+  </dl>
+  <div class="callout">
+    <span class="label">Thesis</span>
+    Most people pair-program with one agent. A software factory is the far end of Dan Shapiro's autonomy ladder: agents plan, write, test, review and ship, and the human supplies intent, goals and accountability. Eric says Cursor is not there yet; parts of the product and company run fairly autonomously. He compares it to a hardware factory: assembly lines, management and observability.
+  </div>
+  <p>You would build one for throughput (agents can run around the clock), more consistent output from those assembly lines, and more leverage for human taste. If agents feel random, he reads that as a sign you need more guardrails, not more freedom.</p>
+  <p>What the factory is made of, in his terms: a codebase agents can copy patterns from; guardrails (rules that emerge when agents go off the rails, plus hooks and tests); enablers (skills, MCP, an environment the agent can start itself); and verification so agents can check their own work. Your job shifts from doing the work to scoping it, isolating it (he prefers a VM per agent), and watching traces.</p>
+  <p>This how-to is a mapping from that talk onto current Cursor features, not a recipe Eric walked through on stage. Starter files are untested against a live repo.</p>
+</section>
+
+<section id="pipeline">
+  <h2>The pipeline, in BPMN</h2>
+  <p>The happy path is spec, plan, implement, test and verify, review, then merge. Human gates sit on the plan, the review, and the merge (and a lighter skim of the spec and plan). Failed tests or review send the work back to implement; a rejected plan goes back to the planner. This diagram is a BPMN-style inline SVG, not a <code>.bpmn</code> file. A matching BPMN 2.0 XML export sits beside this page as <code>software-factory.bpmn</code>.</p>
+  <p class="note">The diagram is drawn at a readable size. Scroll sideways if it does not fit the window.</p>
+  <div class="bpmn-wrap" tabindex="0" aria-label="Scrollable BPMN diagram of the software factory pipeline">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 680" role="img" aria-labelledby="bpmn-title bpmn-desc">
+  <title id="bpmn-title">Software factory pipeline in BPMN notation</title>
+  <desc id="bpmn-desc">A BPMN-style process with five swimlanes: Human or Engineer, Planner agent, Builder agents, Verifier or CI plus Bugbot, and Reviewer. Work starts with a spec, then a plan that a human must approve, then implementation, tests, Bugbot and human review, and merge. Failed plan, tests, or review loop back. This is an inline SVG, not a .bpmn file.</desc>
+  <defs>
+    <marker id="sf-seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+    </marker>
+    <marker id="sf-msg-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </marker>
+    <marker id="sf-msg-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <circle cx="5" cy="5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect class="bpmn-pool" x="16" y="12" width="1768" height="636" rx="4"/>
+  <rect class="bpmn-head" x="16" y="12" width="1768" height="36"/>
+  <line class="bpmn-lane-line" x1="16" y1="48" x2="1784" y2="48"/>
+  <text class="bpmn-label" x="30" y="36" font-size="15" font-weight="700">Software factory (Cursor)</text>
+  <text class="bpmn-muted" x="1770" y="36" text-anchor="end" font-size="11">BPMN 2.0-style notation · one process pool</text>
+  <rect class="bpmn-lane-a" x="16" y="48" width="1768" height="120"/><text class="bpmn-label" x="26" y="68" font-size="12" font-weight="600">Human / Engineer</text><rect class="bpmn-lane-b" x="16" y="168" width="1768" height="120"/><line class="bpmn-lane-line" x1="16" y1="168" x2="1784" y2="168"/><text class="bpmn-label" x="26" y="188" font-size="12" font-weight="600">Planner agent</text><rect class="bpmn-lane-a" x="16" y="288" width="1768" height="120"/><line class="bpmn-lane-line" x1="16" y1="288" x2="1784" y2="288"/><text class="bpmn-label" x="26" y="308" font-size="12" font-weight="600">Builder agents (worktrees / Cloud Agents)</text><rect class="bpmn-lane-b" x="16" y="408" width="1768" height="120"/><line class="bpmn-lane-line" x1="16" y1="408" x2="1784" y2="408"/><text class="bpmn-label" x="26" y="428" font-size="12" font-weight="600">Verifier / CI + Bugbot</text><rect class="bpmn-lane-a" x="16" y="528" width="1768" height="120"/><line class="bpmn-lane-line" x1="16" y1="528" x2="1784" y2="528"/><text class="bpmn-label" x="26" y="548" font-size="12" font-weight="600">Reviewer / Human gate</text>
+  
+    <g>
+      <title>Start event</title>
+      <circle class="bpmn-event" cx="64" cy="108" r="14"/>
+      
+    </g>
+  
+    <g>
+      <title>Write and approve spec</title>
+      <rect class="bpmn-task bpmn-task-human" x="110" y="79" width="176" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="198.0" y="101.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="198.0" dy="0">Write and</tspan><tspan x="198.0" dy="14">approve spec</tspan></text>
+    </g>
+  
+    <g>
+      <title>Draft plan (Plan Mode)</title>
+      <rect class="bpmn-task" x="330" y="199" width="176" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="418.0" y="221.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="418.0" dy="0">Draft plan</tspan><tspan x="418.0" dy="14">(Plan Mode)</tspan></text>
+    </g>
+  
+    <g transform="translate(580,108)">
+      <title>Exclusive gateway: Plan approved?</title>
+      <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
+      <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
+      <text class="bpmn-label" x="0" y="-42" text-anchor="middle" font-size="11">Plan approved?</text>
+    </g>
+  
+    <g>
+      <title>Implement change</title>
+      <rect class="bpmn-task" x="680" y="319" width="176" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="768.0" y="341.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="768.0" dy="0">Implement</tspan><tspan x="768.0" dy="14">change</tspan></text>
+    </g>
+  
+    <g>
+      <title>Run tests and verify</title>
+      <rect class="bpmn-task" x="900" y="439" width="176" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="988.0" y="461.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="988.0" dy="0">Run tests</tspan><tspan x="988.0" dy="14">and verify</tspan></text>
+    </g>
+  
+    <g transform="translate(1148,468)">
+      <title>Exclusive gateway: Tests / verification pass?</title>
+      <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
+      <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
+      <text class="bpmn-label" x="0" y="-46" text-anchor="middle" font-size="11">Tests / verification pass?</text>
+    </g>
+  
+    <g>
+      <title>Bugbot review</title>
+      <rect class="bpmn-task" x="1236" y="439" width="168" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1320.0" y="461.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1320.0" dy="0">Bugbot</tspan><tspan x="1320.0" dy="14">review</tspan></text>
+    </g>
+  
+    <g>
+      <title>Human review</title>
+      <rect class="bpmn-task bpmn-task-human" x="1236" y="559" width="168" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1320.0" y="581.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1320.0" dy="0">Human</tspan><tspan x="1320.0" dy="14">review</tspan></text>
+    </g>
+  
+    <g transform="translate(1480,588)">
+      <title>Exclusive gateway: Review approved?</title>
+      <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
+      <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
+      <text class="bpmn-label" x="0" y="-42" text-anchor="middle" font-size="11">Review approved?</text>
+    </g>
+  
+    <g>
+      <title>Merge pull request</title>
+      <rect class="bpmn-task bpmn-task-human" x="1560" y="79" width="156" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1638.0" y="101.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1638.0" dy="0">Merge pull</tspan><tspan x="1638.0" dy="14">request</tspan></text>
+    </g>
+  
+    <g>
+      <title>End event</title>
+      <circle class="bpmn-event bpmn-event-end" cx="1760" cy="108" r="14"/>
+      <circle class="bpmn-event" cx="1760" cy="108" r="10"/>
+    </g>
+
+  <!-- Sequence flows (solid) -->
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="78,108 110,108"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="286,108 308,108 308,228 330,228"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="506,228 530,228 530,108 552,108"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="608,108 650,108 650,348 680,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="856,348 878,348 878,468 900,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1076,468 1120,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1176,468 1236,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1320,497 1320,559"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1404,588 1452,588"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1480,560 1480,108 1560,108"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1716,108 1746,108"/>
+
+  <!-- Loop-backs on No -->
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="580,136 580,228 506,228"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1148,440 1148,348 856,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1480,616 1480,636 768,636 768,377"/>
+
+  <text class="bpmn-yes" x="624" y="100" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="592" y="220" font-size="11" font-weight="650">No</text>
+  <text class="bpmn-yes" x="1188" y="460" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="1160" y="340" font-size="11" font-weight="650">No</text>
+  <text class="bpmn-yes" x="1492" y="124" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="1496" y="630" font-size="11" font-weight="650">No — back to implement</text>
+
+  <!-- Message-style handoffs (dashed), offset from sequence flows -->
+  
+    <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="198,137 198,180 360,180 360,199"/>
+    <text class="bpmn-muted" x="280" y="174" text-anchor="middle" font-size="10">spec</text>
+  
+    <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="800,377 800,400 980,400 980,439"/>
+    <text class="bpmn-muted" x="890" y="394" text-anchor="middle" font-size="10">diff / PR</text>
+  
+    <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="1378,497 1378,559"/>
+    <text class="bpmn-muted" x="1418" y="528.0" text-anchor="middle" font-size="10">comments</text>
+</svg>
+  </div>
+  <p class="legend" role="list">
+    <span role="listitem"><i class="sym-start"></i> Start event</span>
+    <span role="listitem"><i class="sym-end"></i> End event (thick circle)</span>
+    <span role="listitem"><i class="sym-task"></i> Task (rounded rectangle)</span>
+    <span role="listitem"><i class="sym-gw"></i> Exclusive gateway (diamond with an X): one path is chosen, Yes or No</span>
+    <span role="listitem"><i class="sym-seq"></i> Sequence flow: the order of work, including loops</span>
+    <span role="listitem"><i class="sym-msg"></i> Message-style handoff (dashed): an artifact passed between roles, such as a spec, a diff, or review comments. In a single-pool BPMN process the official control flow is still the solid sequence arrows.</span>
+  </p>
+  <table>
+    <thead>
+      <tr><th>Stage</th><th>Who</th><th>Cursor mechanism</th><th>Gate</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1 Spec</td><td>Human and agent</td><td>factory-spec skill, Plan Mode questions</td><td>Human approves the spec</td></tr>
+      <tr><td>2 Plan</td><td>Planner agent</td><td>Plan Mode, saved to <code>docs/factory/plans/</code></td><td>Human skims for scope and protected paths</td></tr>
+      <tr><td>3 Implement</td><td>Builder agents, isolated</td><td>Worktree or Cloud Agent per spec; Linear, Slack or GitHub trigger optional</td><td>Hooks and permissions enforce boundaries</td></tr>
+      <tr><td>4 Test / verify</td><td>Verifier, CI, Bugbot later in review</td><td>Tests, Playwright, <code>stop</code> hook, verifier subagent, cloud agent artifacts</td><td>CI green is required</td></tr>
+      <tr><td>5 Review</td><td>Bugbot, security subagent, human</td><td>Bugbot check, <code>BUGBOT.md</code>, CODEOWNERS</td><td>Human approval for protected paths and anything above low risk</td></tr>
+      <tr><td>6 Merge</td><td>Human; auto only for low risk after an observe period</td><td>Branch protection with required checks and CODEOWNERS; optional PR Routing &amp; Approval</td><td>Human merges. Optionally a human also flips a feature flag after merge.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="setup">
+  <h2>Step-by-step Cursor setup</h2>
+  <p>Build in layers and let rules come from agent failures. Do not start with dozens of rules. Cloud Agents need Premium or higher, Teams, or Enterprise; Free and Plus do not include them.</p>
+  <ol class="steps">
+    <li><strong>Decide the target and the blast radius.</strong> Aim for level 3 to 4: agents write most of the code, you review PRs and traces. This is not a dark factory. Write down protected zones: crypto and FIPS-boundary code, auth, key handling, CI config, and <code>.cursor/</code>. The talk's rule: humans decide security, auth, databases and payments.</li>
+    <li><strong>Make the repo agent-friendly.</strong> Add <code>AGENTS.md</code> at the root (how to build, test, lint and run; where things live; do and don't), plus nested files in sub-areas. Make start, test and lint one-liners with standard names so agents can find them. Keep reference implementations. Add <code>docs/factory/</code> for specs, plans and a short factory README with owners.</li>
+    <li><strong>Make work verifiable.</strong> One command each for unit tests, integration tests, lint and typecheck, documented in <code>AGENTS.md</code>. For UI, a Playwright suite the agent can run. Add a <code>stop</code> hook that blocks “done” until tests pass, with <code>loop_limit</code> so it cannot spin forever. Keep acceptance tests and graders outside the agent's write scope.</li>
+    <li><strong>Put guardrails in before you scale.</strong> <code>.cursor/hooks.json</code> with <code>failClosed: true</code> for protected-path writes, secret file reads and risky shell commands. CLI permissions in <code>.cursor/cli.json</code> (deny beats allow). <code>.cursorignore</code> for files the agent should never see. Server side: branch protection plus CODEOWNERS on <code>.cursor/**</code>, <code>.github/**</code>, protected code and <code>evals/</code>.</li>
+    <li><strong>Add skills, subagents and context.</strong> Skills in <code>.cursor/skills/</code>, with <code>disable-model-invocation: true</code> so they run when you invoke them. Examples below cover <code>factory-spec</code> and <code>factory-implement</code>. A read-only <code>verifier</code> subagent, plus tests and the <code>stop</code> hook, covers verification. Also add a read-only <code>security-auditor</code> subagent in <code>.cursor/agents/</code>. MCP for Linear, Notion, Datadog or Slack via <code>.cursor/mcp.json</code> or Customize; prefer HTTP MCP for cloud agents so credentials never sit in the VM. Optional feature-flag skill, as in the talk, if you use flags.</li>
+    <li><strong>Choose isolation for parallel agents.</strong> Cheap: worktrees (<code>agent -w &lt;name&gt;</code> or <code>/worktree</code>, setup in <code>.cursor/worktrees.json</code>). The talk's caveat: shared databases, caches and services leak side effects. Strong: Cloud Agents, one VM each, with <code>.cursor/environment.json</code>, Runtime Secrets, and restricted outbound domains. Review changes to <code>environment.json</code> like CI config (the docs say so). Your own hardware: <code>agent worker start</code> (add <code>--computer-use</code> if you want UI checks). Computer use on self-hosted workers at general availability is unverified; it was early access in the talk.</li>
+    <li><strong>Run the pipeline by hand, then add review and automations.</strong> Use the stages above in the IDE or CLI for a week or two, then automate one stage at a time. Turn on Bugbot, commit <code>.cursor/BUGBOT.md</code> and optionally <code>.cursor/config/bugbot.yaml</code>. Require the <code>Cursor Bugbot</code> GitHub check in branch protection. Findings default to a <code>neutral</code> conclusion, so requiring the check does not block merges on findings unless fail-on-unresolved is enabled for your organization. Optional: Security Review on sensitive paths; PR Routing &amp; Approval only after an observe period, and never on protected paths. Start automations with low-risk, read-mostly jobs (daily summary, stale flag cleanup, Slack triage) using <code>/automate</code>.</li>
+    <li><strong>Close the learning loop, then scale only as review keeps up.</strong> Weekly, have an agent mine transcripts and merged-PR comments for repeated corrections and propose rules or skills (<code>/create-rule</code>, <code>/create-skill</code>). Humans approve those changes in a PR. Track runs that touch no files, loops, CI failures, reverts and review comments per PR. Move from 3 to 5 to 10 agents only while verification and review keep up.</li>
+  </ol>
+  <h3>Talk idea to Cursor feature</h3>
+  <table>
+    <thead><tr><th>Talk idea</th><th>Cursor feature</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Rules that emerge</td><td>Project rules in <code>.cursor/rules/*.mdc</code> (description, globs, alwaysApply); <code>AGENTS.md</code>, including nested files</td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Enablers and procedures</td><td>Skills in <code>.cursor/skills/&lt;name&gt;/SKILL.md</code> (name, description, paths, disable-model-invocation); also <code>.agents/skills/</code></td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Custom commands</td><td>Docs steer slash commands to skills via <code>/migrate-to-skills</code>. The <code>.cursor/commands/</code> path was not on any page fetched in November 2026</td><td><span class="tag warn">Unverified</span></td></tr>
+      <tr><td>Guardrail hooks</td><td><code>.cursor/hooks.json</code>: beforeShellExecution, beforeReadFile, preToolUse, afterFileEdit, subagentStart, stop; failClosed, matcher, loop_limit; exit code 2 denies</td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Verifier and reviewer roles</td><td>Subagents in <code>.cursor/agents/*.md</code> (name, description, model, readonly, is_background)</td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Plan before build</td><td>Plan Mode (Shift+Tab; save plan to workspace); CLI <code>--plan</code> or <code>--mode plan</code></td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Isolation, light</td><td>Worktrees: Agents Window, <code>/worktree</code>, <code>/best-of-n</code>, <code>.cursor/worktrees.json</code>, CLI <code>-w</code></td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Isolation, strong</td><td>Cloud Agents: VM per agent, <code>.cursor/environment.json</code>, secrets, outbound domain restriction, computer use, artifacts</td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Run on your own machine</td><td><code>agent worker start</code> (Self-Hosted Machines); <code>--pool</code>, <code>--computer-use</code>, <code>--worker-dir</code></td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Headless and CI</td><td><code>agent -p</code>, <code>--output-format</code>, <code>--force</code>, <code>--sandbox</code>, <code>--trust</code>; permissions in <code>.cursor/cli.json</code></td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Automated review</td><td>Bugbot: <code>.cursor/BUGBOT.md</code>, <code>.cursor/config/bugbot.yaml</code>, <code>cursor review</code> / <code>bugbot run</code>, Cursor Bugbot check, Autofix, learned rules</td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Risk-based approval</td><td>Automations: PR Routing &amp; Approval (routes, can approve low-risk changes); Security Review</td><td><span class="tag ok">Verified</span> (existence)</td></tr>
+      <tr><td>Event-driven automations</td><td>Automations: cron, PR opened/pushed/merged, Slack, Linear, webhooks; <code>/automate</code> skill</td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Ticket to agent</td><td>Linear (assign issue to Cursor or @Cursor), Slack @cursor, GitHub @cursor on a PR or issue</td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Agent waits on CI and reviews</td><td>Cloud agent subscriptions (<code>/subscribe</code>); auto-fix CI failures (GitHub Actions, Teams and Enterprise)</td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>External context</td><td>MCP via <code>.cursor/mcp.json</code> or <code>~/.cursor/mcp.json</code>; HTTP MCP recommended for cloud agents</td><td><span class="tag ok">Verified</span></td></tr>
+      <tr><td>Continual learning</td><td>The talk mentions a marketplace plugin; its name and behavior are unverified. Bugbot's Automatically Learn Rules switch is in the docs</td><td><span class="tag warn">Plugin unverified</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="files">
+  <h2>Starter repo layout and files</h2>
+  <p class="note">Starter files are untested: they are examples to copy into a repo and have not been run against a live Cursor workspace. Hooks need <code>jq</code> and should be marked executable. Hooks fail open on crash or timeout unless <code>failClosed</code> is true; set that on every security hook. Exit code 2 denies.</p>
+  <details class="file" open><summary>Repo layout</summary>
+<div class="code-block">
+  <div class="code-head"><span>docs/factory layout</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>.
+├── AGENTS.md
+├── CODEOWNERS                       # (or .github/CODEOWNERS) protect factory + evals
+├── docs/factory/
+│   ├── README.md                    # map of the factory, owners, how to change it
+│   ├── specs/                       # one spec per unit of work (human-approved)
+│   └── plans/                       # saved Plan Mode output
+├── evals/                           # acceptance tests / graders (agent-read-only by policy)
+├── .cursorignore
+└── .cursor/
+    ├── hooks.json
+    ├── hooks/
+    │   ├── guard-shell.sh
+    │   ├── guard-read.sh
+    │   ├── guard-write.sh
+    │   └── require-tests.sh
+    ├── rules/
+    │   ├── factory-core.mdc
+    │   └── crypto-boundary.mdc
+    ├── skills/
+    │   ├── factory-spec/SKILL.md
+    │   ├── factory-implement/SKILL.md
+    │   └── factory-verify/SKILL.md
+    ├── agents/
+    │   ├── verifier.md
+    │   └── security-auditor.md
+    ├── BUGBOT.md
+    ├── config/bugbot.yaml
+    ├── cli.json                     # CLI permissions (project)
+    ├── environment.json             # cloud agent env (optional)
+    └── worktrees.json               # worktree setup
+</code></pre>
+</div></details>
+<details class="file" open><summary>AGENTS.md</summary>
+<div class="code-block">
+  <div class="code-head"><span>AGENTS.md</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code># Project agent guide
+## Commands
+- Build: `make build`   Test: `make test`   Lint: `make lint`   Run: `make dev`
+## Rules of the road
+- Work from the spec in docs/factory/specs/. If no spec, stop and ask.
+- One task = one branch = one PR. Keep PRs small.
+- Never edit: evals/, .cursor/, .github/, CODEOWNERS, anything under crypto/ or auth/ (humans only).
+- Never mark work done until `make test` and `make lint` pass; paste the output summary in the PR.
+- Prefer existing patterns: see src/example/ for the reference implementation.
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/rules/factory-core.mdc</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/rules/factory-core.mdc</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>---
+description: Core workflow rules for agent work in this repo
+alwaysApply: true
+---
+- Follow spec -&gt; plan -&gt; implement -&gt; verify -&gt; PR. Do not skip verify.
+- Put new behavior behind a feature flag when the repo has a flag system.
+- If you are blocked by a protected path, stop and report; do not work around the guard.
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/rules/crypto-boundary.mdc</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/rules/crypto-boundary.mdc</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>---
+description: Rules for code in the crypto/FIPS boundary
+globs: crypto/**, fips/**, **/*openssl*
+alwaysApply: false
+---
+- Agents may propose changes as a patch description only; humans write or review every line here.
+- Do not change algorithm selection, key handling, entropy, or self-test code.
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/hooks.json</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/hooks.json</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      { "command": ".cursor/hooks/guard-shell.sh", "failClosed": true, "timeout": 10 }
+    ],
+    "beforeReadFile": [
+      { "command": ".cursor/hooks/guard-read.sh", "failClosed": true, "timeout": 10 }
+    ],
+    "preToolUse": [
+      { "command": ".cursor/hooks/guard-write.sh", "matcher": "Write", "failClosed": true, "timeout": 10 }
+    ],
+    "stop": [
+      { "command": ".cursor/hooks/require-tests.sh", "loop_limit": 3 }
+    ]
+  }
+}
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/hooks/guard-shell.sh</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/hooks/guard-shell.sh</span><span>Needs jq. Input has command; output permission allow|deny|ask.</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>#!/bin/bash
+input=$(cat)
+cmd=$(printf '%s' "$input" | jq -r '.command // ""')
+if printf '%s' "$cmd" | grep -Eq '(^|[;&amp;| ])(rm -rf|git push --force|git push -f|curl .*\| *(sh|bash)|chmod -R 777)'; then
+  echo '{"permission":"deny","user_message":"Blocked risky command","agent_message":"This command is blocked by factory policy. Propose it to a human instead."}'
+  exit 0
+fi
+echo '{"permission":"allow"}'
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/hooks/guard-read.sh</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/hooks/guard-read.sh</span><span>Input has file_path.</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>#!/bin/bash
+input=$(cat)
+p=$(printf '%s' "$input" | jq -r '.file_path // ""')
+case "$p" in
+  *.env|*.env.*|*.pem|*id_rsa*|*credentials*) echo '{"permission":"deny","user_message":"Secret file blocked"}' ;;
+  *) echo '{"permission":"allow"}' ;;
+esac
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/hooks/guard-write.sh</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/hooks/guard-write.sh</span><span>Unverified: exact Write tool tool_input shape. This scans raw JSON for protected paths, so it over-blocks rather than under-blocks.</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>#!/bin/bash
+input=$(cat)
+if printf '%s' "$input" | grep -Eq '(/|"|^)(evals/|\.cursor/|\.github/|crypto/|auth/|CODEOWNERS)'; then
+  echo '{"permission":"deny","user_message":"Protected path","agent_message":"Edits to protected paths are human-only. Describe the change you need in the PR instead."}'
+  exit 0
+fi
+echo '{"permission":"allow"}'
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/hooks/require-tests.sh</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/hooks/require-tests.sh</span><span>stop hook: followup_message re-prompts the agent, capped by loop_limit.</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>#!/bin/bash
+cat &gt;/dev/null
+if ! make test &gt;/tmp/factory-test.log 2&gt;&amp;1; then
+  echo '{"followup_message":"Tests are failing (see /tmp/factory-test.log). Fix them before finishing."}'
+else
+  echo '{}'
+fi
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/skills/factory-spec/SKILL.md</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/skills/factory-spec/SKILL.md</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>---
+name: factory-spec
+description: Turn a request or ticket into a reviewable spec in docs/factory/specs/. Use before any implementation.
+disable-model-invocation: true
+---
+# Write a spec
+1. Restate the intent in 3 sentences. List non-goals.
+2. List acceptance criteria as testable statements (these become tests in evals/ or tests/).
+3. List touched areas and any protected paths involved. If protected paths are involved, mark "HUMAN REQUIRED".
+4. Save to docs/factory/specs/&lt;yyyy-mm-dd&gt;-&lt;slug&gt;.md and stop for human approval.
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/skills/factory-implement/SKILL.md</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/skills/factory-implement/SKILL.md</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>---
+name: factory-implement
+description: Implement an approved spec on a branch with tests, then open a PR.
+disable-model-invocation: true
+---
+# Implement
+1. Read the approved spec and the saved plan. Do not expand scope.
+2. Write/adjust tests first for each acceptance criterion.
+3. Implement in small commits. Run `make test` and `make lint`.
+4. Open a PR using the template; include test output and any risks.
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/agents/verifier.md</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/agents/verifier.md</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>---
+name: verifier
+description: Independent verifier. Use after implementation to check the work against the spec and run tests.
+model: inherit
+readonly: true
+---
+You verify completed work. Read the spec in docs/factory/specs/. Run the tests. Report PASS/FAIL per acceptance criterion,
+what you could not verify, and any scope creep. Do not edit files.
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/agents/security-auditor.md</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/agents/security-auditor.md</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>---
+name: security-auditor
+description: Security reviewer for auth, crypto, secrets, input handling. Use on PRs touching sensitive areas.
+model: inherit
+readonly: true
+---
+Review the diff for injection, authz bypass, secret exposure, unsafe crypto use, and changes to protected paths.
+Report findings by severity. Do not edit files.
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/BUGBOT.md</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/BUGBOT.md</span><span></span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>- Flag any change under crypto/, fips/, auth/ unless the PR description says "HUMAN-REVIEWED".
+- Flag edits to evals/, .cursor/, .github/ made in the same PR as feature code.
+- Flag disabled/weakened tests or removed assertions.
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/config/bugbot.yaml</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/config/bugbot.yaml</span><span>Bugbot reads this from the PR base branch, so a PR cannot change how it is reviewed.</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>version: 1
+triggers:
+  drafts: false
+  frequency: everyPush
+review:
+  effort: high
+prSummary:
+  mode: comment
+  riskScore: true
+autofix:
+  mode: newBranch   # can lower, never raise, the dashboard setting
+</code></pre>
+</div></details>
+<details class="file"><summary>.cursor/cli.json</summary>
+<div class="code-block">
+  <div class="code-head"><span>.cursor/cli.json</span><span>Project CLI permissions; deny wins.</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>{
+  "permissions": {
+    "allow": ["Shell(make)", "Shell(git)", "Read(**/*.md)"],
+    "deny": ["Read(.env*)", "Write(**/*.pem)", "Write(evals/**)", "Write(.cursor/**)", "Shell(rm)"]
+  }
+}
+</code></pre>
+</div></details>
+<details class="file"><summary>Headless CLI examples</summary>
+<div class="code-block">
+  <div class="code-head"><span>cli</span><span>Whether a slash skill expands inside agent -p is unverified; the example points at the skill file instead. Avoid --force in CI unless the environment is disposable.</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code># plan only, in an isolated worktree
+agent -p --plan -w feat-123 "Plan docs/factory/specs/2026-11-28-foo.md"
+# implement; print mode rejects anything needing approval unless --force
+agent -p --sandbox enabled -w feat-123 --output-format json "/factory-implement docs/factory/specs/2026-11-28-foo.md"
+</code></pre>
+</div></details>
+</section>
+
+<section id="guardrails">
+  <h2>Guardrails</h2>
+  <h3>Separation of duties</h3>
+  <ul>
+    <li>The agent that writes code must not control its own hooks, tests and evals, CI config, review config or permissions.</li>
+    <li>Enforce that with both client-side hooks and deny rules (best effort) and server-side branch protection plus CODEOWNERS (the real boundary). Branch protection and CODEOWNERS are Git hosting features, not Cursor's.</li>
+    <li>Bugbot reads <code>.cursor/config/bugbot.yaml</code> from the PR base branch, so a PR cannot loosen its own review. Use CODEOWNERS on that file.</li>
+    <li>Changes to <code>.cursor/environment.json</code> can add repos to every agent's git credentials; review them like CI config (stated in the docs).</li>
+  </ul>
+  <h3>Least privilege</h3>
+  <ul>
+    <li>CLI permissions cover Shell, Read, Write, WebFetch and Mcp; deny beats allow. Print mode without <code>--force</code> rejects actions that need approval. Use <code>--sandbox enabled</code> for command execution.</li>
+    <li>Cloud agents: restrict outbound domains, use Runtime Secrets (redacted from tool output, transcripts and commits), prefer HTTP MCP (credentials stay out of the VM), and prefer OIDC short-lived tokens over long-lived keys.</li>
+    <li>Automations on a service account: dedicated account, minimal repo scope. The automation audit log is Enterprise only.</li>
+  </ul>
+  <h3>Approval gates and fail-closed</h3>
+  <ul>
+    <li>Set <code>failClosed: true</code> on every security hook. Exit code 2 denies.</li>
+    <li>Cursor's docs call run modes and auto-review best-effort guardrails, not a hard security boundary. Treat them as seatbelts.</li>
+    <li>The “Disable CLI headless mode” setting is a usage policy, not a security boundary, per the docs.</li>
+  </ul>
+  <h3>Audit and evidence</h3>
+  <ul>
+    <li>Cloud agents sign commits (HSM-backed Ed25519, Verified on GitHub), author as Cursor Agent, and add a Co-authored-by trailer when the starter is known.</li>
+    <li>Artifacts (video, screenshots, logs) and transcripts are evidence of verification. <code>CURSOR_TRANSCRIPT_PATH</code> is available to hooks when transcripts are enabled.</li>
+    <li>Design recommendation, not a Cursor feature: keep the audit log append-only and outside the agent's write scope, for example shipped to a remote log.</li>
+    <li>Cloud agents skip hooks during read-only exploratory turns and cannot use user-level <code>~/.cursor/hooks.json</code>, so keep policy in the repo's <code>.cursor/hooks.json</code> and in server-side controls.</li>
+    <li>Same lessons as in the Google self-improving-harness paper: gate one factory change at a time, keep graders read-only, treat agent-written memory and rules as untrusted, and never let the factory raise its own permissions.</li>
+  </ul>
+</section>
+
+<section id="caveats">
+  <h2>Caveats and unverified items</h2>
+  <ul>
+    <li>The talk is a vendor view with few measured numbers; most figures are Eric's estimates. He says Cursor is not a full factory yet.</li>
+    <li>Cost: cloud agents, computer use and always-on automations use plan usage. Set a spend limit. Cloud Agents need Premium or higher, Teams or Enterprise.</li>
+    <li>Cursor UI names move fast (Cursor 3, Agents Window; docs mention 3.5). Recheck UI paths before relying on them.</li>
+    <li>Architecture quality over time was unsolved in the Q&amp;A. Plan for human architectural review and refactor agents.</li>
+    <li>Team consistency is a culture problem more than a tooling one.</li>
+    <li>Hooks run on the client. Back them with server-side controls.</li>
+    <li>Bugbot findings default to <code>neutral</code> checks and do not block merges by default.</li>
+    <li>The talk does not cover FIPS or other regulated environments. For crypto-boundary work, keep the boundary human-written and use agents for tests, docs and the harness around it.</li>
+  </ul>
+  <div class="callout warn">
+    <span class="label">Unverified, check before relying on it</span>
+    The <code>.cursor/commands/</code> path; the marketplace continual-learning plugin's name and behavior; the Write tool's <code>tool_input</code> shape for hooks; skill slash-invocation inside <code>agent -p</code>; computer use on self-hosted workers at general availability; real cost per run.
+  </div>
+</section>
+
+<section id="docs">
+  <h2>Cursor docs checked on 28 November 2026</h2>
+  <ul class="doc-list">
+    <li><a href="https://cursor.com/docs/context/rules">Rules</a></li>
+    <li><a href="https://cursor.com/docs/hooks">Hooks</a></li>
+    <li><a href="https://cursor.com/docs/skills">Skills</a></li>
+    <li><a href="https://cursor.com/docs/subagents">Subagents</a></li>
+    <li><a href="https://cursor.com/docs/cli/headless">CLI headless mode</a></li>
+    <li><a href="https://cursor.com/docs/cli/reference/parameters">CLI parameters</a></li>
+    <li><a href="https://cursor.com/docs/cli/reference/permissions">CLI permissions</a></li>
+    <li><a href="https://cursor.com/docs/configuration/worktrees">Worktrees</a></li>
+    <li><a href="https://cursor.com/docs/cloud-agent">Cloud Agents</a></li>
+    <li><a href="https://cursor.com/docs/cloud-agent/setup">Cloud environment setup</a></li>
+    <li><a href="https://cursor.com/docs/cloud-agent/capabilities">Cloud agent capabilities</a></li>
+    <li><a href="https://cursor.com/docs/cloud-agent/security-network">Cloud agent secrets and network</a></li>
+    <li><a href="https://cursor.com/docs/cloud-agent/automations">Automations</a></li>
+    <li><a href="https://cursor.com/docs/cloud-agent/self-hosted">Self-Hosted Machines</a></li>
+    <li><a href="https://cursor.com/docs/bugbot">Bugbot</a></li>
+    <li><a href="https://cursor.com/docs/integrations/linear">Linear integration</a></li>
+    <li><a href="https://cursor.com/docs/mcp">MCP</a></li>
+    <li><a href="https://cursor.com/docs/agent/security">Agent security</a></li>
+    <li><a href="https://cursor.com/docs/agent/planning">Plan Mode</a></li>
+    <li><a href="https://www.youtube.com/watch?v=rnDm57Py54A">The talk on YouTube</a></li>
+  </ul>
+</section>
+
+    </main>
+  </div>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme-toggle");
+  var key = "sf-theme";
+  function label(mode) {
+    if (mode === "light") return "Theme: light";
+    if (mode === "dark") return "Theme: dark";
+    return "Theme: system";
+  }
+  function apply(mode) {
+    if (mode === "light" || mode === "dark") {
+      root.setAttribute("data-theme", mode);
+      btn.setAttribute("aria-pressed", "true");
+    } else {
+      root.removeAttribute("data-theme");
+      btn.setAttribute("aria-pressed", "false");
+      mode = "system";
+    }
+    btn.textContent = label(mode);
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(saved);
+  btn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || "system";
+    var next = cur === "system" ? "light" : cur === "light" ? "dark" : "system";
+    apply(next);
+    try {
+      if (next === "system") localStorage.removeItem(key);
+      else localStorage.setItem(key, next);
+    } catch (e) {}
+  });
+
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var block = btn.closest(".code-block");
+      var code = block.querySelector("code").textContent;
+      function done() {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var r = document.createRange();
+        r.selectNodeContents(block.querySelector("code"));
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        try { document.execCommand("copy"); } catch (e) {}
+        s.removeAllRanges();
+        done();
+      }
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var sections = links.map(function (a) {
+    return document.getElementById(a.getAttribute("href").slice(1));
+  }).filter(Boolean);
+  function updateToc() {
+    var current = sections[0];
+    var y = window.scrollY + 80;
+    sections.forEach(function (sec) {
+      if (sec.offsetTop <= y) current = sec;
+    });
+    links.forEach(function (a) {
+      var on = current && a.getAttribute("href") === "#" + current.id;
+      if (on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", updateToc, { passive: true });
+  updateToc();
+
+  var openState = [];
+  window.addEventListener("beforeprint", function () {
+    openState = [];
+    document.querySelectorAll("details.file").forEach(function (d) {
+      openState.push(d.open);
+      d.open = true;
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    document.querySelectorAll("details.file").forEach(function (d, i) {
+      if (openState[i] === false) d.open = false;
+    });
+  });
+})();
+  </script>
+</body>
+</html>

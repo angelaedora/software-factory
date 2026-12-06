@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Shell(make)", "Shell(git)", "Read(**/*.md)"],
+    "deny": ["Read(.env*)", "Write(**/*.pem)", "Write(evals/**)", "Write(.cursor/**)", "Shell(rm)"]
+  }
+}

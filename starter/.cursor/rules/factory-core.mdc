@@ -1,0 +1,7 @@
+---
+description: Core workflow rules for agent work in this repo
+alwaysApply: true
+---
+- Follow spec -> plan -> implement -> verify -> PR. Do not skip verify.
+- Put new behavior behind a feature flag when the repo has a flag system.
+- If you are blocked by a protected path, stop and report; do not work around the guard.

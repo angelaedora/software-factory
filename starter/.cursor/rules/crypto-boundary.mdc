@@ -1,0 +1,7 @@
+---
+description: Rules for code in the crypto/FIPS boundary
+globs: crypto/**, fips/**, **/*openssl*
+alwaysApply: false
+---
+- Agents may propose changes as a patch description only; humans write or review every line here.
+- Do not change algorithm selection, key handling, entropy, or self-test code.
