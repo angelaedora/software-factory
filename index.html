@@ -382,7 +382,7 @@ tr:last-child td { border-bottom: 0; }
 }
 .bpmn-wrap svg {
   display: block;
-  width: 2360px;
+  width: 2620px;
   max-width: none;
   height: auto;
 }
@@ -843,19 +843,19 @@ ol.timeline > li:nth-child(4n+4)::before { background: var(--burnt-peach); }
   <text class="bpmn-head-label" x="30" y="36" font-size="15" font-weight="700">Software factory (Cursor)</text>
   <text class="bpmn-head-muted" x="2590" y="36" text-anchor="end" font-size="11">BPMN 2.0-style notation · delivery process</text>
   <rect class="bpmn-lane-a" x="16" y="48" width="2588" height="120"/>
-  <text class="bpmn-label" x="26" y="68" font-size="12" font-weight="600">Human / Engineer</text>
+  <text class="bpmn-label" x="70" y="152" font-size="12" font-weight="600">Human / Engineer</text>
   <rect class="bpmn-lane-b" x="16" y="168" width="2588" height="120"/>
   <line class="bpmn-lane-line" x1="16" y1="168" x2="2604" y2="168"/>
-  <text class="bpmn-label" x="26" y="188" font-size="12" font-weight="600">Planner agent</text>
+  <text class="bpmn-label" x="70" y="188" font-size="12" font-weight="600">Planner agent</text>
   <rect class="bpmn-lane-a" x="16" y="288" width="2588" height="120"/>
   <line class="bpmn-lane-line" x1="16" y1="288" x2="2604" y2="288"/>
-  <text class="bpmn-label" x="26" y="308" font-size="12" font-weight="600">Builder agents (worktrees / Cloud Agents)</text>
+  <text class="bpmn-label" x="70" y="308" font-size="12" font-weight="600">Builder agents (worktrees / Cloud Agents)</text>
   <rect class="bpmn-lane-b" x="16" y="408" width="2588" height="120"/>
   <line class="bpmn-lane-line" x1="16" y1="408" x2="2604" y2="408"/>
-  <text class="bpmn-label" x="26" y="428" font-size="12" font-weight="600">Verifier / CI + Bugbot</text>
+  <text class="bpmn-label" x="70" y="428" font-size="12" font-weight="600">Verifier / CI + Bugbot</text>
   <rect class="bpmn-lane-a" x="16" y="528" width="2588" height="120"/>
   <line class="bpmn-lane-line" x1="16" y1="528" x2="2604" y2="528"/>
-  <text class="bpmn-label" x="26" y="548" font-size="12" font-weight="600">Reviewer / Human gate</text>
+  <text class="bpmn-label" x="70" y="548" font-size="12" font-weight="600">Reviewer / Human gate</text>
 
     <g>
       <title>Start event</title>
@@ -875,7 +875,7 @@ ol.timeline > li:nth-child(4n+4)::before { background: var(--burnt-peach); }
       <title>Exclusive gateway: Plan approved?</title>
       <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
       <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
-      <text class="bpmn-label" x="0" y="-42" text-anchor="middle" font-size="11">Plan approved?</text>
+      <text class="bpmn-label" x="-132" y="-18" text-anchor="start" font-size="11">Plan approved?</text>
     </g>
     <g>
       <title>Implement change</title>
@@ -884,8 +884,8 @@ ol.timeline > li:nth-child(4n+4)::before { background: var(--burnt-peach); }
     </g>
     <g>
       <title>Turn correction into a check</title>
-      <rect class="bpmn-task" x="1288" y="319" width="220" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="1398.0" y="348.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1398.0" dy="-7.0">Turn into a check</tspan><tspan x="1398.0" dy="14">/correct or /factory-correct</tspan></text>
+      <rect class="bpmn-task" x="1288" y="319" width="200" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1388.0" y="348.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1388.0" dy="-7.0">Turn into a check</tspan><tspan x="1388.0" dy="14">/correct or /factory-correct</tspan></text>
     </g>
     <g>
       <title>Verifier subagent</title>
@@ -899,14 +899,14 @@ ol.timeline > li:nth-child(4n+4)::before { background: var(--burnt-peach); }
     </g>
     <g>
       <title>Held-out evals guard</title>
-      <rect class="bpmn-task" x="1300" y="439" width="180" height="58" rx="10" ry="10"/>
-      <text class="bpmn-label" x="1390.0" y="468.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1390.0" dy="-7.0">Held-out evals</tspan><tspan x="1390.0" dy="14">guard (stay hidden)</tspan></text>
+      <rect class="bpmn-task" x="1316" y="439" width="180" height="58" rx="10" ry="10"/>
+      <text class="bpmn-label" x="1406.0" y="468.0" text-anchor="middle" font-size="12" dominant-baseline="middle"><tspan x="1406.0" dy="-7.0">Held-out evals</tspan><tspan x="1406.0" dy="14">guard (stay hidden)</tspan></text>
     </g>
     <g transform="translate(1548,468)">
       <title>Exclusive gateway: Verification pass?</title>
       <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
       <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
-      <text class="bpmn-label" x="0" y="-52" text-anchor="middle" font-size="11">Pass?</text>
+      <text class="bpmn-label" x="-76" y="-30" text-anchor="start" font-size="11">Pass?</text>
     </g>
     <g>
       <title>Open PR</title>
@@ -932,7 +932,7 @@ ol.timeline > li:nth-child(4n+4)::before { background: var(--burnt-peach); }
       <title>Exclusive gateway: Review approved?</title>
       <path class="bpmn-gw" d="M0,-28 L28,0 L0,28 L-28,0 Z"/>
       <path class="bpmn-gw-x" d="M-9,-9 L9,9 M9,-9 L-9,9"/>
-      <text class="bpmn-label" x="46" y="-8" text-anchor="start" font-size="11">Review approved?</text>
+      <text class="bpmn-label" x="40" y="-40" text-anchor="start" font-size="11">Review approved?</text>
     </g>
     <g>
       <title>Merge pull request (squash)</title>
@@ -947,44 +947,42 @@ ol.timeline > li:nth-child(4n+4)::before { background: var(--burnt-peach); }
 
   <!-- Sequence flows (solid) -->
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="84,108 110,108"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="286,108 308,108 308,228 330,228"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="286,108 418,108 418,199"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="506,228 530,228 530,108 552,108"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="608,108 650,108 650,348 680,348"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="580,136 580,228 506,228"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="880,348 986,348 986,439"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="920,348 920,410 1187,410 1187,439"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1072,468 1300,468"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1280,468 1300,468"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1480,468 1520,468"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1576,468 1768,468 1768,377"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1548,440 1548,348 1508,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="580,136 580,272 480,272 480,257"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="880,360 900,360 900,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="880,336 1187,336 1187,439"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="986,497 986,512 1406,512 1406,497"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1280,468 1316,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1496,468 1520,468"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1576,468 1628,468 1628,348 1660,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1548,440 1548,348 1488,348"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1288,348 1268,348 1268,305 880,305 880,319"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1876,348 1988,348 1988,439"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2086,468 2110,468"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2188,497 2188,559"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2266,588 2292,588"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2320,560 2320,108 2348,108"/>
-  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2320,616 2320,630 1548,630 1548,348 1508,348"/>
+  <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2320,616 2320,636 44,636 44,50 1388,50 1388,319"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="2524,108 2558,108"/>
-
-  <text class="bpmn-yes" x="616" y="100" font-size="11" font-weight="650">Yes</text>
-  <text class="bpmn-no" x="592" y="220" font-size="11" font-weight="650">No</text>
-  <text class="bpmn-yes" x="1584" y="456" font-size="11" font-weight="650">Yes</text>
-  <text class="bpmn-no" x="1556" y="332" font-size="11" font-weight="650">No</text>
-  <text class="bpmn-yes" x="2332" y="124" font-size="11" font-weight="650">Yes</text>
-  <text class="bpmn-no" x="1860" y="622" font-size="11" font-weight="650">No — correct, then re-implement</text>
-
+  <text class="bpmn-yes" x="618" y="90" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="592" y="200" font-size="11" font-weight="650">No</text>
+  <text class="bpmn-yes" x="1590" y="456" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="1572" y="330" font-size="11" font-weight="650">No</text>
+  <text class="bpmn-yes" x="2332" y="200" font-size="11" font-weight="650">Yes</text>
+  <text class="bpmn-no" x="2340" y="650" font-size="11">No</text>
+  <text class="bpmn-no" x="900" y="74" font-size="11">No — correct, then re-implement</text>
+  <text class="bpmn-muted" x="1187" y="544" text-anchor="middle" font-size="10">vs approved validation contract</text>
   <!-- Message-style handoffs (dashed) -->
   <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="198,137 198,180 360,180 360,199"/>
-  <text class="bpmn-muted" x="280" y="174" text-anchor="middle" font-size="10">spec</text>
-  <text class="bpmn-muted" x="1086.5" y="510" text-anchor="middle" font-size="10">vs approved validation contract</text>
-  <text class="bpmn-muted" x="1084.0" y="296" text-anchor="middle" font-size="11">enforcement table</text>
-  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="1768,381 1768,410 1882,410 1882,439"/>
-  <text class="bpmn-muted" x="1848.0" y="404" text-anchor="middle" font-size="10">PR body</text>
-  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2274,497 2274,559"/>
-  <text class="bpmn-muted" x="2068" y="528" text-anchor="end" font-size="10">comments</text>
-  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2436,137 2436,672 80,672 80,696"/>
-  <text class="bpmn-label" x="900" y="662" text-anchor="middle" font-size="11" font-weight="650">after merge, on a schedule</text>
+  <text class="bpmn-muted" x="280" y="162" text-anchor="middle" font-size="10">spec</text>
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="1768,377 1768,410 1920,410 1920,439"/>
+  <text class="bpmn-muted" x="1844" y="392" text-anchor="middle" font-size="10">PR body</text>
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2230,497 2230,559"/>
+  <text class="bpmn-muted" x="2170" y="528" text-anchor="end" font-size="10">comments</text>
+  <polyline class="bpmn-msg" marker-start="url(#sf-msg-start)" marker-end="url(#sf-msg-end)" points="2500,137 2500,668 80,668 80,696"/>
+  <text class="bpmn-label" x="1600" y="610" text-anchor="middle" font-size="11" font-weight="650">after merge, on a schedule</text>
 
   <!-- Recurring maintenance pool -->
   <rect class="bpmn-pool" x="16" y="696" width="2588" height="208" rx="4"/>
@@ -1034,7 +1032,7 @@ ol.timeline > li:nth-child(4n+4)::before { background: var(--burnt-peach); }
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1100,797 1120,797"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1320,797 1340,797"/>
   <polyline class="bpmn-seq" marker-end="url(#sf-seq-arrow)" points="1576,797 1612,797 1612,862 80,862 80,811"/>
-  <text class="bpmn-muted" x="900" y="854" text-anchor="middle" font-size="10">repeat on schedule</text>
+  <text class="bpmn-muted" x="900" y="842" text-anchor="middle" font-size="10">repeat on schedule</text>
 </svg>
   </div>
   <p>The happy path is spec, a saved <code>/factory-plan</code> (human approval), implement in a worktree or Cloud Agent (optionally behind a feature flag), then <code>/factory-verify</code>: the <code>verifier</code> subagent and the black-box <code>user-tester</code> (which uses a project <code>verify-*</code> skill when one exists) both run against the approved validation contract, with the held-out evals guard keeping <code>evals/holdout/</code> hidden. If verification fails, the correction is turned into a check (<code>/correct</code>, or <code>/factory-correct</code> when pstack is not installed), written to the enforcement table, and the work is re-implemented. On pass, open a PR with Summary, Owner, Before/After Mermaid, and Evidence. CI runs the evidence and diagram checks plus the optional outer-loop deep checks; then Bugbot, a human review gate, and a squash merge. A separate scheduled maintenance loop runs after merge — not on every PR.</p>
