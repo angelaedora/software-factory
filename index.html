@@ -4,38 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#fbf8f6">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="How to set up a software factory in Cursor, based on Eric Zakariasson's talk, with a BPMN pipeline and starter files.">
   <title>Software Factory in Cursor</title>
   <style>
 :root {
   color-scheme: light;
-  --ash-grey: #aeb4a9ff;
-  --almond-silk: #e0c1b3ff;
-  --rosy-taupe: #d89a9eff;
-  --old-rose: #c37d92ff;
-  --smoky-rose: #846267ff;
-  --bg: #fbf8f6;
-  --bg-elev: #fdfcfb;
-  --text: #694e52;
-  --muted: var(--smoky-rose);
-  --border: #c4baae;
-  --accent: #8e5b6a;
-  --accent-hover: #754b57;
-  --accent-soft: #f6e9ea;
-  --warn-bg: #f8f1ee;
-  --warn-border: var(--rosy-taupe);
-  --warn-fg: #694e52;
-  --ok: #575a54;
-  --ok-bg: #edeeec;
-  --danger: #754b57;
-  --code-bg: #f2f3f1;
-  --lane-a: #f6eeea;
-  --lane-b: #edeeec;
+  --black: #000000ff;
+  --prussian-blue: #14213dff;
+  --orange: #fca311ff;
+  --alabaster-grey: #e5e5e5ff;
+  --white: #ffffffff;
+  --bg: #f7f7f7;
+  --bg-elev: var(--white);
+  --text: var(--prussian-blue);
+  --muted: #4f586e;
+  --border: var(--alabaster-grey);
+  --accent: var(--prussian-blue);
+  --accent-hover: var(--black);
+  --accent-soft: #fff6e7;
+  --warn-bg: #fff0d9;
+  --warn-border: var(--orange);
+  --warn-fg: var(--prussian-blue);
+  --ok: var(--prussian-blue);
+  --ok-bg: #f5f5f5;
+  --danger: var(--black);
+  --code-bg: #f2f2f2;
+  --lane-a: #fff8ec;
+  --lane-b: #f2f2f2;
   --toc-w: 13.5rem;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --shadow: 0 1px 2px rgba(132, 98, 103, 0.08), 0 4px 12px rgba(132, 98, 103, 0.05);
+  --shadow: 0 1px 2px rgba(20, 33, 61, 0.08), 0 4px 12px rgba(20, 33, 61, 0.05);
   --radius: 0.55rem;
   --radius-pill: 999px;
 }
@@ -58,14 +58,14 @@ body {
   right: 0;
   z-index: 40;
   height: 3px;
-  background: color-mix(in srgb, var(--ash-grey) 45%, var(--bg));
+  background: var(--alabaster-grey);
   pointer-events: none;
 }
 .read-progress-fill {
   display: block;
   height: 100%;
   width: 0;
-  background: var(--old-rose);
+  background: var(--orange);
 }
 
 .skip {
@@ -123,7 +123,7 @@ button, .copy-btn {
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 button:hover, .copy-btn:hover {
-  border-color: var(--smoky-rose);
+  border-color: var(--prussian-blue);
   background: var(--accent-soft);
 }
 button:active, .copy-btn:active { transform: translateY(1px); }
@@ -197,16 +197,16 @@ nav.toc a::before {
 }
 nav.toc a:hover {
   background: var(--accent-soft);
-  border-color: var(--rosy-taupe);
+  border-color: var(--orange);
 }
 nav.toc a[aria-current="true"] {
   background: var(--accent-soft);
-  border-color: var(--old-rose);
+  border-color: var(--orange);
 }
 nav.toc a[aria-current="true"]::before {
-  background: var(--smoky-rose);
+  background: var(--prussian-blue);
   color: #fff;
-  border-color: var(--smoky-rose);
+  border-color: var(--prussian-blue);
 }
 
 main { min-width: 0; }
@@ -223,12 +223,17 @@ h2::after {
   width: 3.5rem;
   height: 2px;
   margin-top: 0.45rem;
-  background: var(--old-rose);
+  background: var(--orange);
 }
 h3 { font-size: 1.05rem; margin: 1.25rem 0 0.45rem; }
 p { margin: 0 0 0.75rem; }
-a { color: var(--accent); }
-a:hover { color: var(--accent-hover); }
+a {
+  color: var(--prussian-blue);
+  text-decoration-color: var(--orange);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+}
+a:hover { color: var(--black); }
 ul, ol { margin: 0 0 0.85rem; padding-left: 1.25rem; }
 li { margin: 0 0 0.28rem; }
 code, kbd {
@@ -242,7 +247,7 @@ code, kbd {
 .callout {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--old-rose);
+  border-left: 3px solid var(--orange);
   border-radius: var(--radius);
   padding: 0.9rem 1.05rem;
   margin: 0 0 1rem;
@@ -250,7 +255,7 @@ code, kbd {
 .callout.warn {
   background: var(--warn-bg);
   border-color: var(--warn-border);
-  border-left-color: var(--old-rose);
+  border-left-color: var(--orange);
   color: var(--text);
 }
 .callout .label {
@@ -294,7 +299,7 @@ code, kbd {
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid var(--old-rose);
+  border: 1px solid var(--orange);
   font-weight: 700;
   font-size: 0.85rem;
   display: grid;
@@ -359,19 +364,19 @@ tr:last-child td { border-bottom: 0; }
   background: var(--bg-elev);
   border: 1.5px solid var(--text);
 }
-.legend .sym-start { width: 14px; height: 14px; border-radius: 50%; border-color: var(--smoky-rose); }
+.legend .sym-start { width: 14px; height: 14px; border-radius: 50%; border-color: var(--prussian-blue); }
 .legend .sym-end {
   width: 14px; height: 14px; border-radius: 50%;
   box-shadow: inset 0 0 0 2px var(--bg-elev);
   border-width: 3px;
-  border-color: var(--old-rose);
+  border-color: var(--orange);
 }
-.legend .sym-task { width: 22px; height: 14px; border-radius: 4px; border-color: var(--smoky-rose); }
+.legend .sym-task { width: 22px; height: 14px; border-radius: 4px; border-color: var(--prussian-blue); }
 .legend .sym-gw {
   width: 14px; height: 14px;
   transform: rotate(45deg);
   border-radius: 1px;
-  border-color: var(--old-rose);
+  border-color: var(--orange);
   background: var(--accent-soft);
 }
 .legend .sym-seq {
@@ -452,7 +457,7 @@ code, kbd, a { overflow-wrap: anywhere; }
     margin: 0 -1rem 1rem;
     padding: 6px 0 0;
     border-radius: 0;
-    box-shadow: 0 1px 4px rgba(132, 98, 103, 0.06);
+    box-shadow: 0 1px 4px rgba(20, 33, 61, 0.06);
     overflow: hidden;
     font-size: 0.75rem;
   }
@@ -543,12 +548,12 @@ code, kbd, a { overflow-wrap: anywhere; }
 .bpmn-lane-line { stroke: var(--border); stroke-width: 1; }
 .bpmn-label { fill: var(--text); font-family: var(--font); }
 .bpmn-muted { fill: var(--muted); font-family: var(--font); }
-.bpmn-task { fill: var(--bg-elev); stroke: var(--smoky-rose); stroke-width: 1.7; }
-.bpmn-task-human { stroke: var(--old-rose); }
-.bpmn-event { fill: var(--bg-elev); stroke: var(--smoky-rose); stroke-width: 1.9; }
-.bpmn-event-end { stroke: var(--old-rose); stroke-width: 3.4; }
-.bpmn-gw { fill: var(--accent-soft); stroke: var(--old-rose); stroke-width: 1.7; }
-.bpmn-gw-x { stroke: var(--old-rose); stroke-width: 1.6; fill: none; }
+.bpmn-task { fill: var(--bg-elev); stroke: var(--prussian-blue); stroke-width: 1.7; }
+.bpmn-task-human { stroke: var(--orange); }
+.bpmn-event { fill: var(--bg-elev); stroke: var(--prussian-blue); stroke-width: 1.9; }
+.bpmn-event-end { stroke: var(--orange); stroke-width: 3.4; }
+.bpmn-gw { fill: var(--accent-soft); stroke: var(--orange); stroke-width: 1.7; }
+.bpmn-gw-x { stroke: var(--orange); stroke-width: 1.6; fill: none; }
 .bpmn-seq { fill: none; stroke: var(--text); stroke-width: 1.6; }
 .bpmn-msg { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 6 4; }
 .bpmn-yes { fill: var(--ok); font-family: var(--font); }
@@ -567,7 +572,7 @@ ol.timeline {
   list-style: none;
   margin: 0.4rem 0 0;
   padding: 0 0 0 1.15rem;
-  border-left: 2px solid var(--old-rose);
+  border-left: 2px solid var(--orange);
 }
 ol.timeline > li {
   position: relative;
@@ -585,16 +590,19 @@ ol.timeline > li::before {
   margin-left: -0.4rem;
   border-radius: 50%;
   background: var(--bg-elev);
-  border: 2px solid var(--smoky-rose);
+  border: 2px solid var(--prussian-blue);
 }
 .tl-title {
   display: block;
   font-weight: 700;
-  color: var(--accent);
-  text-decoration: none;
+  color: var(--prussian-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
   line-height: 1.35;
 }
-.tl-title:hover { color: var(--accent-hover); text-decoration: underline; }
+.tl-title:hover { color: var(--black); }
 .tl-who, .tl-when {
   margin: 0.12rem 0 0;
   font-size: 0.92rem;
@@ -604,11 +612,14 @@ ol.timeline > li::before {
 .tl-pr {
   margin-left: 0.2rem;
   font-weight: 650;
-  color: var(--accent);
-  text-decoration: none;
+  color: var(--prussian-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
   white-space: nowrap;
 }
-.tl-pr:hover { color: var(--accent-hover); text-decoration: underline; }
+.tl-pr:hover { color: var(--black); }
 @media print {
   ol.timeline { border-left: 2px solid #aaa; }
   ol.timeline > li::before { box-shadow: none; }
