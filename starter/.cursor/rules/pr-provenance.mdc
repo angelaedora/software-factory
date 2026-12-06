@@ -1,0 +1,8 @@
+---
+description: When opening a pull request as an agent
+alwaysApply: false
+---
+- Open the PR with the `agent-written` label: `gh pr create --label agent-written ...`.
+- Name the human who owns the change on an `Owner: @handle` line. The owner answers for it after merge.
+- Add an `## Evidence` section: test and lint output, and screenshots or a video for any UI change. Copy the blocks from `docs/factory/pr-sections/evidence.md`.
+- The `agent-pr-evidence` workflow fails labelled PRs without both.
