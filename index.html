@@ -4,38 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fdfaf3">
   <meta name="description" content="How to set up a software factory in Cursor, based on Eric Zakariasson's talk, with a BPMN pipeline and starter files.">
   <title>Software Factory in Cursor</title>
   <style>
 :root {
   color-scheme: light;
-  --black: #000000ff;
-  --prussian-blue: #14213dff;
-  --orange: #fca311ff;
-  --alabaster-grey: #e5e5e5ff;
-  --white: #ffffffff;
-  --bg: #f7f7f7;
-  --bg-elev: var(--white);
-  --text: var(--prussian-blue);
-  --muted: #4f586e;
-  --border: var(--alabaster-grey);
-  --accent: var(--prussian-blue);
-  --accent-hover: var(--black);
-  --accent-soft: #fff6e7;
-  --warn-bg: #fff0d9;
-  --warn-border: var(--orange);
-  --warn-fg: var(--prussian-blue);
-  --ok: var(--prussian-blue);
-  --ok-bg: #f5f5f5;
-  --danger: var(--black);
-  --code-bg: #f2f2f2;
-  --lane-a: #fff8ec;
-  --lane-b: #f2f2f2;
+  --charcoal-blue: #264653ff;
+  --verdigris: #2a9d8fff;
+  --tuscan-sun: #e9c46aff;
+  --sandy-brown: #f4a261ff;
+  --burnt-peach: #e76f51ff;
+  --bg: #fdfaf3;
+  --bg-elev: #ffffff;
+  --text: var(--charcoal-blue);
+  --muted: #516b75;
+  --border: #f5e4bc;
+  --accent: #1f756b;
+  --accent-hover: var(--charcoal-blue);
+  --accent-soft: #e5f3f2;
+  --warn-bg: #fdf0e6;
+  --warn-border: var(--sandy-brown);
+  --warn-fg: var(--charcoal-blue);
+  --ok: #1f756b;
+  --ok-bg: #eaf5f4;
+  --danger: #a14d38;
+  --code-bg: #fcf8ed;
+  --lane-a: #fcf7ea;
+  --lane-b: #fef8f2;
   --toc-w: 13.5rem;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --shadow: 0 1px 2px rgba(20, 33, 61, 0.08), 0 4px 12px rgba(20, 33, 61, 0.05);
+  --shadow: 0 1px 2px rgba(38, 70, 83, 0.08), 0 4px 12px rgba(38, 70, 83, 0.05);
   --radius: 0.55rem;
   --radius-pill: 999px;
 }
@@ -58,14 +58,14 @@ body {
   right: 0;
   z-index: 40;
   height: 3px;
-  background: var(--alabaster-grey);
+  background: var(--border);
   pointer-events: none;
 }
 .read-progress-fill {
   display: block;
   height: 100%;
   width: 0;
-  background: var(--orange);
+  background: var(--sandy-brown);
 }
 
 .skip {
@@ -123,7 +123,7 @@ button, .copy-btn {
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 button:hover, .copy-btn:hover {
-  border-color: var(--prussian-blue);
+  border-color: var(--charcoal-blue);
   background: var(--accent-soft);
 }
 button:active, .copy-btn:active { transform: translateY(1px); }
@@ -197,16 +197,16 @@ nav.toc a::before {
 }
 nav.toc a:hover {
   background: var(--accent-soft);
-  border-color: var(--orange);
+  border-color: var(--verdigris);
 }
 nav.toc a[aria-current="true"] {
   background: var(--accent-soft);
-  border-color: var(--orange);
+  border-color: var(--verdigris);
 }
 nav.toc a[aria-current="true"]::before {
-  background: var(--prussian-blue);
+  background: var(--charcoal-blue);
   color: #fff;
-  border-color: var(--prussian-blue);
+  border-color: var(--charcoal-blue);
 }
 
 main { min-width: 0; }
@@ -223,17 +223,17 @@ h2::after {
   width: 3.5rem;
   height: 2px;
   margin-top: 0.45rem;
-  background: var(--orange);
+  background: var(--verdigris);
 }
 h3 { font-size: 1.05rem; margin: 1.25rem 0 0.45rem; }
 p { margin: 0 0 0.75rem; }
 a {
-  color: var(--prussian-blue);
-  text-decoration-color: var(--orange);
+  color: var(--accent);
+  text-decoration-color: var(--verdigris);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 2px;
 }
-a:hover { color: var(--black); }
+a:hover { color: var(--charcoal-blue); }
 ul, ol { margin: 0 0 0.85rem; padding-left: 1.25rem; }
 li { margin: 0 0 0.28rem; }
 code, kbd {
@@ -247,7 +247,7 @@ code, kbd {
 .callout {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--orange);
+  border-left: 3px solid var(--verdigris);
   border-radius: var(--radius);
   padding: 0.9rem 1.05rem;
   margin: 0 0 1rem;
@@ -255,7 +255,7 @@ code, kbd {
 .callout.warn {
   background: var(--warn-bg);
   border-color: var(--warn-border);
-  border-left-color: var(--orange);
+  border-left-color: var(--burnt-peach);
   color: var(--text);
 }
 .callout .label {
@@ -299,7 +299,7 @@ code, kbd {
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid var(--orange);
+  border: 1px solid var(--verdigris);
   font-weight: 700;
   font-size: 0.85rem;
   display: grid;
@@ -364,20 +364,20 @@ tr:last-child td { border-bottom: 0; }
   background: var(--bg-elev);
   border: 1.5px solid var(--text);
 }
-.legend .sym-start { width: 14px; height: 14px; border-radius: 50%; border-color: var(--prussian-blue); }
+.legend .sym-start { width: 14px; height: 14px; border-radius: 50%; border-color: var(--charcoal-blue); }
 .legend .sym-end {
   width: 14px; height: 14px; border-radius: 50%;
   box-shadow: inset 0 0 0 2px var(--bg-elev);
   border-width: 3px;
-  border-color: var(--orange);
+  border-color: var(--burnt-peach);
 }
-.legend .sym-task { width: 22px; height: 14px; border-radius: 4px; border-color: var(--prussian-blue); }
+.legend .sym-task { width: 22px; height: 14px; border-radius: 4px; border-color: var(--charcoal-blue); }
 .legend .sym-gw {
   width: 14px; height: 14px;
   transform: rotate(45deg);
   border-radius: 1px;
-  border-color: var(--orange);
-  background: var(--accent-soft);
+  border-color: var(--sandy-brown);
+  background: color-mix(in srgb, var(--tuscan-sun) 28%, var(--bg-elev));
 }
 .legend .sym-seq {
   width: 28px; height: 0;
@@ -457,7 +457,7 @@ code, kbd, a { overflow-wrap: anywhere; }
     margin: 0 -1rem 1rem;
     padding: 6px 0 0;
     border-radius: 0;
-    box-shadow: 0 1px 4px rgba(20, 33, 61, 0.06);
+    box-shadow: 0 1px 4px rgba(38, 70, 83, 0.06);
     overflow: hidden;
     font-size: 0.75rem;
   }
@@ -548,12 +548,12 @@ code, kbd, a { overflow-wrap: anywhere; }
 .bpmn-lane-line { stroke: var(--border); stroke-width: 1; }
 .bpmn-label { fill: var(--text); font-family: var(--font); }
 .bpmn-muted { fill: var(--muted); font-family: var(--font); }
-.bpmn-task { fill: var(--bg-elev); stroke: var(--prussian-blue); stroke-width: 1.7; }
-.bpmn-task-human { stroke: var(--orange); }
-.bpmn-event { fill: var(--bg-elev); stroke: var(--prussian-blue); stroke-width: 1.9; }
-.bpmn-event-end { stroke: var(--orange); stroke-width: 3.4; }
-.bpmn-gw { fill: var(--accent-soft); stroke: var(--orange); stroke-width: 1.7; }
-.bpmn-gw-x { stroke: var(--orange); stroke-width: 1.6; fill: none; }
+.bpmn-task { fill: var(--bg-elev); stroke: var(--charcoal-blue); stroke-width: 1.7; }
+.bpmn-task-human { stroke: var(--burnt-peach); }
+.bpmn-event { fill: var(--bg-elev); stroke: var(--charcoal-blue); stroke-width: 1.9; }
+.bpmn-event-end { stroke: var(--burnt-peach); stroke-width: 3.4; }
+.bpmn-gw { fill: color-mix(in srgb, var(--tuscan-sun) 28%, var(--bg-elev)); stroke: var(--sandy-brown); stroke-width: 1.7; }
+.bpmn-gw-x { stroke: var(--sandy-brown); stroke-width: 1.6; fill: none; }
 .bpmn-seq { fill: none; stroke: var(--text); stroke-width: 1.6; }
 .bpmn-msg { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 6 4; }
 .bpmn-yes { fill: var(--ok); font-family: var(--font); }
@@ -572,7 +572,7 @@ ol.timeline {
   list-style: none;
   margin: 0.4rem 0 0;
   padding: 0 0 0 1.15rem;
-  border-left: 2px solid var(--orange);
+  border-left: 2px solid var(--sandy-brown);
 }
 ol.timeline > li {
   position: relative;
@@ -590,19 +590,19 @@ ol.timeline > li::before {
   margin-left: -0.4rem;
   border-radius: 50%;
   background: var(--bg-elev);
-  border: 2px solid var(--prussian-blue);
+  border: 2px solid var(--charcoal-blue);
 }
 .tl-title {
   display: block;
   font-weight: 700;
-  color: var(--prussian-blue);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--verdigris);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 2px;
   line-height: 1.35;
 }
-.tl-title:hover { color: var(--black); }
+.tl-title:hover { color: var(--charcoal-blue); }
 .tl-who, .tl-when {
   margin: 0.12rem 0 0;
   font-size: 0.92rem;
@@ -612,14 +612,14 @@ ol.timeline > li::before {
 .tl-pr {
   margin-left: 0.2rem;
   font-weight: 650;
-  color: var(--prussian-blue);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--verdigris);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 2px;
   white-space: nowrap;
 }
-.tl-pr:hover { color: var(--black); }
+.tl-pr:hover { color: var(--charcoal-blue); }
 @media print {
   ol.timeline { border-left: 2px solid #aaa; }
   ol.timeline > li::before { box-shadow: none; }
