@@ -132,7 +132,7 @@ Principle from the talk: build the factory in layers and let rules emerge from a
 /add-plugin pstack
 ```
 
-Sources: https://github.com/cursor/plugins/blob/main/pstack/README.md and https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md (not run from this repo). Then `/setup-pstack` once, and `/poteto-mode` when the work needs rigor. The factory-to-pstack mapping is in `docs/factory/pstack.md`. If `/add-plugin` is not available, use the factory skills only; `/factory-correct` is the fallback for corrections. When pstack is installed, use `/correct` (not `/factory-correct`) and keep the rule table in `docs/factory/enforcement-table.md`.
+Sources: https://github.com/cursor/plugins/blob/main/pstack/README.md and https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md (not run from this repo). Then `/setup-pstack` once, and `/poteto-mode` when the work needs rigor. In a real project, accept the `/create-verification-skill` offer (`/factory-verify` stays the default gate; the offer is expected because it is not a `verify-*` harness). Use `/maintain-verification-skill` to keep the feature map current; it can sit in the weekly maintenance loop. The factory-to-pstack mapping is in `docs/factory/pstack.md`. If `/add-plugin` is not available, use the factory skills only; `/factory-correct` is the fallback for corrections. When pstack is installed, use `/correct` (not `/factory-correct`) and keep the rule table in `docs/factory/enforcement-table.md`.
 
 ### Step 5 - Pick isolation level for parallel agents
 - Local, cheap: worktrees. Use `agent -w <name>` or `/worktree`. Put dependency/DB setup in `.cursor/worktrees.json`. Caveat from the talk: shared DB/cache/services leak side effects.

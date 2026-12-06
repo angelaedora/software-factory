@@ -20,6 +20,9 @@ Sources (quoted verbatim, not run from this repo):
 
 Then run `/setup-pstack` once to pick models, and use `/poteto-mode` when the work needs rigor.
 
+During `/setup-pstack` in a real project (one with an app), accept the `/create-verification-skill` offer. The starter has no app, and `/factory-verify` is a gate, not a `verify-*` skill, so setup will not treat it as a harness already present — that is expected, not duplication. Generate `verify-<app>` once after you adopt the starter in a real repo. Use `/maintain-verification-skill` to keep that skill's feature map current; it can run alongside the weekly maintenance loop (`docs/factory/maintenance-loops.md`, `/factory-flag-cleanup`) if you use that loop. The formal-verification offer (`/create-formal-verification-skill`) is optional.
+
+
 ### If `/add-plugin` is not available
 
 On a setup without Cursor plugin support (an older build, a headless run that cannot install plugins, or another harness), do not invent pstack skill names. Use the factory skills only. `/factory-correct` is the fallback for the corrections loop. The rest of pstack is not vendored here.
@@ -48,7 +51,7 @@ Use these together. Factory skills write the repo artifacts and honor the gates;
 | `/factory-spec` | `/sharpen`, `/reframe`, `/architect` | Shape the request; factory-spec writes the approved spec under `docs/factory/specs/` |
 | `/factory-plan` | `/architect` | architect sketches types and structure; factory-plan writes the saved plan and stops for human approval. pstack does not treat planning as a default |
 | `/factory-implement` | `/tdd`, `/poteto-mode` | factory-implement is the repo workflow (tests first, small commits, PR); tdd and poteto-mode are the method |
-| `/factory-verify`, `verifier`, `user-tester` | `/principle-prove-it-works`, `/create-verification-skill` | factory-verify is the two-validator contract against the spec; pstack verification skills prove app behavior |
+| `/factory-verify`, `verifier`, `user-tester` | `/create-verification-skill`, `/maintain-verification-skill`, `/principle-prove-it-works` | Complementary layers, not alternatives: `/factory-verify` is the default gate (spec contract, verifier + user-tester, Evidence table). `/create-verification-skill` writes a per-project `verify-<app>` harness that user-tester uses to drive the app when present. It is not a gate and not a backup for the gate. |
 | Repeated corrections | `/correct` (not `/factory-correct`) | Same loop; the plugin skill is the one path. Table stays in `docs/factory/enforcement-table.md` |
 | `/factory-prune` | `/no-prose` | prune deletes stale factory instructions; no-prose removes prose a check now enforces |
 | PR review (Bugbot, evidence, diagrams) | `/interrogate`, `/blast-radius`, `/show-me-your-work`, `/unslop` | Factory checks are mechanical (diagrams, Owner, Evidence); pstack review skills go deeper |
