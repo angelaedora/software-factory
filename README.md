@@ -28,7 +28,7 @@ These items are marked unverified in the guide:
 <!-- timeline:start -->
 ## Timeline
 
-Latest 5 of 15 sources. The full list is in [TIMELINE.md](TIMELINE.md).
+Latest 5 of 16 sources. The full list is in [TIMELINE.md](TIMELINE.md).
 
 > ● **[All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)**<br>Lauren Tan, xAI<br>November 2026 · [PR #5](https://github.com/angelaedora/software-factory/pull/5)
 >
