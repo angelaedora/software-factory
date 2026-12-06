@@ -24,3 +24,11 @@ These items are marked unverified in the guide:
 - whether a slash skill expands inside `agent -p`
 - computer use on self-hosted workers
 - cost per run
+
+<!-- timeline:start -->
+## Timeline
+
+> ● **[Building your own software factory](https://www.youtube.com/watch?v=rnDm57Py54A)**<br>Eric Zakariasson, Cursor<br>April 2026
+
+Add a source by adding a file under `docs/timeline/`; see [TIMELINE.md](TIMELINE.md).
+<!-- timeline:end -->
