@@ -1025,6 +1025,15 @@ ol.timeline > li::before {
     <li><strong>Run the pipeline by hand, then add review and automations.</strong> Use the stages above in the IDE or CLI for a week or two, then automate one stage at a time. Turn on Bugbot, commit <code>.cursor/BUGBOT.md</code> and optionally <code>.cursor/config/bugbot.yaml</code>. Require the <code>Cursor Bugbot</code> GitHub check in branch protection. Findings default to a <code>neutral</code> conclusion, so requiring the check does not block merges on findings unless fail-on-unresolved is enabled for your organization. Optional: Security Review on sensitive paths; PR Routing &amp; Approval only after an observe period, and never on protected paths. Start automations with low-risk, read-mostly jobs (daily summary, stale flag cleanup, Slack triage) using <code>/automate</code>.</li>
     <li><strong>Close the learning loop, then scale only as review keeps up.</strong> Weekly, have an agent mine transcripts and merged-PR comments for repeated corrections and propose rules or skills (<code>/create-rule</code>, <code>/create-skill</code>). Humans approve those changes in a PR. Track runs that touch no files, loops, CI failures, reverts and review comments per PR. Move from 3 to 5 to 10 agents only while verification and review keep up.</li>
   </ol>
+  <h3 id="pstack">Recommended companion: pstack</h3>
+  <p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> (Lauren Tan, MIT) is the recommended companion plugin. Factory skills stay the repo workflow; pstack supplies the engineering method. The mapping lives in <code>docs/factory/pstack.md</code> in the starter pack.</p>
+  <p>In a Cursor chat, the install command from pstack's README and setup guide is:</p>
+  <div class="code-block">
+    <div class="code-head"><span>Cursor chat</span><span>Quoted from pstack's README; not run from this repo.</span><button type="button" class="copy-btn">Copy</button></div>
+    <pre><code>/add-plugin pstack</code></pre>
+  </div>
+  <p>Sources: <a href="https://github.com/cursor/plugins/blob/main/pstack/README.md">pstack README</a>, <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md">setup guide</a>. Then run <code>/setup-pstack</code> once, and <code>/poteto-mode</code> when the work needs rigor.</p>
+  <p>If <code>/add-plugin</code> is not available, use the factory skills only; <code>/factory-correct</code> is the fallback for the corrections loop. When pstack is installed, use <code>/correct</code> and keep the rule table in <code>docs/factory/enforcement-table.md</code>. Do not also run <code>/factory-correct</code>.</p>
   <h3>Talk idea to Cursor feature</h3>
   <table>
     <thead><tr><th>Talk idea</th><th>Cursor feature</th><th>Status</th></tr></thead>
@@ -1056,7 +1065,7 @@ ol.timeline > li::before {
   <h3 id="pack">What's in the starter pack</h3>
   <p>Copy what you need. Besides the core files quoted below, the pack now includes skills, rules, hooks, checks and loops from the later talks.</p>
   <ul>
-    <li><strong>Skills.</strong> <code>/factory-spec</code>, <code>/factory-plan</code>, <code>/factory-implement</code>, <code>/factory-verify</code> (uses the <code>verifier</code> and black-box <code>user-tester</code> subagents and pastes results into <code>## Evidence</code>), <code>/factory-promises</code> (one check per product promise), <code>/factory-readiness</code> (eight-pillar audit, no fixes in that run), <code>/factory-correct</code> (turn repeated corrections into checks; vendored from pstack, MIT; rule table in <code>docs/factory/enforcement-table.md</code>), <code>/factory-prune</code>, <code>/factory-skill-improver</code>, <code>/feature-flag</code> (defaults off; do not invent a flag system), <code>/factory-flag-cleanup</code> (human-provided list, one PR per flag), <code>/guardrail-review</code>, and <code>/pr-before-after</code>.</li>
+    <li><strong>Skills.</strong> <code>/factory-spec</code>, <code>/factory-plan</code>, <code>/factory-implement</code>, <code>/factory-verify</code> (uses the <code>verifier</code> and black-box <code>user-tester</code> subagents and pastes results into <code>## Evidence</code>), <code>/factory-promises</code> (one check per product promise), <code>/factory-readiness</code> (eight-pillar audit, no fixes in that run), <code>/factory-correct</code> (fallback if pstack is not installed; when it is, use <code>/correct</code>; rule table in <code>docs/factory/enforcement-table.md</code>), <code>/factory-prune</code>, <code>/factory-skill-improver</code>, <code>/feature-flag</code> (defaults off; do not invent a flag system), <code>/factory-flag-cleanup</code> (human-provided list, one PR per flag), <code>/guardrail-review</code>, and <code>/pr-before-after</code>.</li>
     <li><strong>Rules and PR checks.</strong> <code>corrections-become-checks.mdc</code>; PR template with Summary, Owner, Before, After and Evidence; <code>pr-diagram-check</code> (Mermaid diagrams on agent PRs) and <code>agent-pr-evidence</code> (Owner and Evidence on <code>agent-written</code> PRs).</li>
     <li><strong>Hooks.</strong> Shell, read and write guards, plus <code>guard-holdout.sh</code> (blocks reads of <code>evals/holdout/</code> on <code>beforeReadFile</code> and <code>beforeShellExecution</code>), and a <code>stop</code> hook that requires <code>make test</code>.</li>
     <li><strong>Loops and other docs.</strong> <code>outer-loop.yml</code> for slow checks (<code>make test-deep</code>); weekly capped flag cleanup; a skill-improver loop; inner/outer/meta check-loop notes; an outcome scorecard (not PR counts); worktree setup that copies <code>.env.example</code> never the real <code>.env</code>; held-out evals; a guardrail registry; and pointers to ready-made anti-slop lint rulesets.</li>
@@ -1079,7 +1088,7 @@ ol.timeline > li::before {
 └── .cursor/
     ├── hooks.json
     ├── hooks/                       # guard-shell, guard-read, guard-write, guard-holdout, require-tests, lib/log-hit.sh
-    ├── rules/                       # factory-core, crypto-boundary, corrections-become-checks, pr-description, pr-provenance
+    ├── rules/                       # factory-core, crypto-boundary, corrections-become-checks, pstack-companion, pr-description, pr-provenance
     ├── skills/                      # see What's in the starter pack above
     ├── agents/                      # verifier, security-auditor, user-tester
     ├── BUGBOT.md
@@ -1102,6 +1111,7 @@ ol.timeline > li::before {
 - Never edit: evals/, .cursor/, .github/, CODEOWNERS, anything under crypto/ or auth/ (humans only).
 - Never mark work done until `make test` and `make lint` pass; paste the output summary in the PR.
 - Prefer existing patterns: see src/example/ for the reference implementation.
+- If pstack is installed, use the mapped skills in `docs/factory/pstack.md` by name. For corrections use `/correct`, not `/factory-correct`. If pstack is not installed, follow the factory skills only.
 </code></pre>
 </div></details>
 <details class="file"><summary>.cursor/rules/factory-core.mdc</summary>

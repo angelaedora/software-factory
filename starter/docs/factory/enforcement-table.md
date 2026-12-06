@@ -1,6 +1,6 @@
 # Rule enforcement table
 
-The table `/factory-correct` asks for: each rule an agent must follow, what enforces it, and the real past mistake the check was proven against. A rule with nothing in "Enforced by" is prose only and is the first candidate for a check. Drop a row once its mistake can no longer happen.
+The table `/correct` (or `/factory-correct` when pstack is not installed) asks for: each rule an agent must follow, what enforces it, and the real past mistake the check was proven against. A rule with nothing in "Enforced by" is prose only and is the first candidate for a check. Drop a row once its mistake can no longer happen.
 
 | Rule (from) | Enforced by | Proven against (past mistake) |
 |---|---|---|
@@ -15,4 +15,4 @@ The table `/factory-correct` asks for: each rule an agent must follow, what enfo
 | Feature flag new behavior when the repo has flags (`factory-core.mdc`) | prose only | - |
 | In crypto/FIPS code agents only describe patches; humans write every line (`crypto-boundary.mdc`) | `guard-write.sh` blocks writes under `crypto/`; `fips/` and `*openssl*` files are prose only | - |
 
-"not yet recorded": the check exists but no real past mistake is logged against it. `/factory-correct` asks you to prove each check fails on one.
+"not yet recorded": the check exists but no real past mistake is logged against it. `/correct` or `/factory-correct` asks you to prove each check fails on one.

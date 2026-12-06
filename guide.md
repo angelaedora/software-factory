@@ -126,6 +126,13 @@ Principle from the talk: build the factory in layers and let rules emerge from a
 2. Subagents in `.cursor/agents/`: `verifier` (readonly) and `security-auditor` (readonly). Independent verification is the stated use case in the docs.
 3. MCP: add Linear/Notion/Datadog/Slack via `.cursor/mcp.json` or Customize so humans stop copy-pasting context (talk, 22:00). Prefer HTTP MCP for cloud agents so credentials never sit in the VM.
 4. Add a feature-flag skill (talk example) if you use flags: agents merge behind a flag, you flip it.
+5. Recommended companion: install [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan, MIT). In a Cursor chat the command from pstack's README and setup guide is:
+
+```text
+/add-plugin pstack
+```
+
+Sources: https://github.com/cursor/plugins/blob/main/pstack/README.md and https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md (not run from this repo). Then `/setup-pstack` once, and `/poteto-mode` when the work needs rigor. The factory-to-pstack mapping is in `docs/factory/pstack.md`. If `/add-plugin` is not available, use the factory skills only; `/factory-correct` is the fallback for corrections. When pstack is installed, use `/correct` (not `/factory-correct`) and keep the rule table in `docs/factory/enforcement-table.md`.
 
 ### Step 5 - Pick isolation level for parallel agents
 - Local, cheap: worktrees. Use `agent -w <name>` or `/worktree`. Put dependency/DB setup in `.cursor/worktrees.json`. Caveat from the talk: shared DB/cache/services leak side effects.
@@ -171,7 +178,7 @@ Track: runs that touched no files, loops, CI failure rates, revert rate, review 
 └── .cursor/
     ├── hooks.json
     ├── hooks/                       # guard-shell, guard-read, guard-write, guard-holdout, require-tests, lib/log-hit.sh
-    ├── rules/                       # factory-core, crypto-boundary, corrections-become-checks, pr-description, pr-provenance
+    ├── rules/                       # factory-core, crypto-boundary, corrections-become-checks, pstack-companion, pr-description, pr-provenance
     ├── skills/                      # see "Also in the starter pack" below
     ├── agents/                      # verifier, security-auditor, user-tester
     ├── BUGBOT.md
@@ -193,6 +200,7 @@ Track: runs that touched no files, loops, CI failure rates, revert rate, review 
 - Never edit: evals/, .cursor/, .github/, CODEOWNERS, anything under crypto/ or auth/ (humans only).
 - Never mark work done until `make test` and `make lint` pass; paste the output summary in the PR.
 - Prefer existing patterns: see src/example/ for the reference implementation.
+- If pstack is installed, use the mapped skills in `docs/factory/pstack.md` by name. For corrections use `/correct`, not `/factory-correct`. If pstack is not installed, follow the factory skills only.
 ```
 
 ### .cursor/rules/factory-core.mdc
@@ -383,7 +391,7 @@ Skills
 - `/factory-verify` — run the `verifier` and black-box `user-tester` subagents and paste the combined table into the PR's `## Evidence` section.
 - `/factory-promises` — propose the smallest check for each product promise in `docs/factory/promises.md` that has no check yet. One PR per promise.
 - `/factory-readiness` — audit the repo against an eight-pillar checklist and write a PASS/FAIL report. Do not make the fixes in that run.
-- `/factory-correct` — turn repeated corrections into checks (architecture, then types, then lint, then a test; prose last). Vendored from Lauren Tan's pstack `correct` skill (MIT). This repo keeps the rule table in `docs/factory/enforcement-table.md`.
+- `/factory-correct` — fallback for the corrections loop when pstack is not installed (vendored from Lauren Tan's pstack `correct` skill, MIT). When pstack is installed, use `/correct` instead. Either way, keep the rule table in `docs/factory/enforcement-table.md`.
 - `/factory-prune` — find stale or contradicted agent instructions and open a deletion PR for a human to review.
 - `/factory-skill-improver` — improve one named skill from recent PR feedback. Opens a PR; never edits itself or merges.
 - `/feature-flag` — ship new behavior behind a flag that defaults off, with tests for both states. Do not invent a flag system or flip flags in production.

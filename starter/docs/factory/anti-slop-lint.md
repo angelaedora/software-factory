@@ -16,4 +16,4 @@ Source idea: Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop
 2. Turn on one rule group at a time; fix or baseline existing violations in a separate PR.
 3. When you vendor rules, keep the upstream licence and a link to the source commit.
 
-This doc only points at third-party packs. For turning your own repeated review corrections into checks, see `/factory-correct` (separate PR).
+This doc only points at third-party packs. For turning your own repeated review corrections into checks, use `/correct` if pstack is installed, or `/factory-correct` if it is not.

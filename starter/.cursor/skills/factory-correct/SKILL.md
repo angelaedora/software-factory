@@ -1,16 +1,19 @@
 ---
 name: factory-correct
-description: "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use for /correct."
+description: "Fallback when pstack is not installed: find the mistakes agents keep repeating and make each one impossible. If pstack is installed, use /correct instead and keep the rule table in docs/factory/enforcement-table.md. Use for /factory-correct."
 disable-model-invocation: true
 ---
 <!--
 Vendored from pstack by Lauren Tan (poteto): https://github.com/cursor/plugins/tree/main/pstack
-Source file: https://github.com/cursor/plugins/blob/e5136d82418d2db3165ea1050d17577cd618cc05/pstack/skills/correct/SKILL.md (pstack 0.15.51)
+Source file: https://github.com/cursor/plugins/blob/e5136d82418d2db3165ea1050d17577cd618cc05/pstack/skills/correct/SKILL.md
+Re-checked against pstack 0.15.51 at https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb (latest pstack change as of this PR; `correct` itself last changed in e5136d82418d2db3165ea1050d17577cd618cc05).
 License: MIT, Copyright (c) 2026 Lauren Tan. Full text in LICENSE-pstack.txt next to this file.
-Changes from upstream: frontmatter name `correct` -> `factory-correct` so it cannot clash with an installed pstack; this comment; and the "Keep the rule table" section points at `docs/factory/enforcement-table.md` instead of the agent instruction file, to match this repo's always-apply rule in `.cursor/rules/corrections-become-checks.mdc`. License and the rest of the body are unchanged.
+Changes from upstream: frontmatter name `correct` -> `factory-correct` so it cannot clash with an installed pstack; this comment; a leading deferral to `/correct` when pstack is installed; the "Keep the rule table" section points at `docs/factory/enforcement-table.md` instead of the agent instruction file, to match `.cursor/rules/corrections-become-checks.mdc`. The `correct` skill body was unchanged from e5136d82418d2db3165ea1050d17577cd618cc05 through pstack 0.15.51 at aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb (2026-12-04).
 -->
 
 # Correct
+
+**If pstack is installed, stop and use `/correct` instead of this skill.** Keep the rule table in `docs/factory/enforcement-table.md` (the always-apply rule `corrections-become-checks.mdc` says so; do not write it into `AGENTS.md`). The steps below are the fallback when pstack is not available.
 
 The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
 
