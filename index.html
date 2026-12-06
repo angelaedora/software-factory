@@ -647,6 +647,61 @@ code, kbd, a { overflow-wrap: anywhere; }
 .sparkle-twinkle.d3 { animation-delay: 1.6s; }
 .sparkle-twinkle.d4 { animation-delay: 2.2s; }
 
+/* Sources timeline on the Pages site */
+ol.timeline {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0 0 0 1.15rem;
+  border-left: 2px solid transparent;
+  border-image: linear-gradient(180deg, var(--cyan-bright), var(--sakura), var(--lavender)) 1;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cyan-bright) 45%, transparent));
+}
+ol.timeline > li {
+  position: relative;
+  margin: 0 0 1.15rem;
+  padding: 0 0 0 1.15rem;
+}
+ol.timeline > li:last-child { margin-bottom: 0; }
+ol.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: -1.15rem;
+  top: 0.45rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: -0.4rem;
+  border-radius: 50%;
+  background: var(--bg-elev);
+  border: 2px solid var(--cyan-bright);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sakura) 45%, transparent), 0 0 10px color-mix(in srgb, var(--cyan-bright) 70%, transparent);
+}
+.tl-title {
+  display: block;
+  font-weight: 750;
+  color: var(--accent);
+  text-decoration: none;
+  line-height: 1.35;
+}
+.tl-title:hover { color: var(--crimson); text-decoration: underline; }
+.tl-who, .tl-when {
+  margin: 0.12rem 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.tl-when { font-size: 0.85rem; }
+.tl-pr {
+  margin-left: 0.2rem;
+  font-weight: 650;
+  color: var(--cyan);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tl-pr:hover { color: var(--crimson); text-decoration: underline; }
+@media print {
+  ol.timeline { border-image: none; border-left: 2px solid #aaa; filter: none; }
+  ol.timeline > li::before { box-shadow: none; }
+}
+
   </style>
 </head>
 <body>
@@ -673,6 +728,7 @@ code, kbd, a { overflow-wrap: anywhere; }
       <h2>Contents</h2>
       <ol>
         <li><a href="#what">What it is</a></li>
+        <li><a href="#timeline">Timeline</a></li>
         <li><a href="#pipeline">Pipeline (BPMN)</a></li>
         <li><a href="#setup">Cursor setup</a></li>
         <li><a href="#files">Starter files</a></li>
@@ -700,6 +756,20 @@ code, kbd, a { overflow-wrap: anywhere; }
   <p>What the factory is made of, in his terms: a codebase agents can copy patterns from; guardrails (rules that emerge when agents go off the rails, plus hooks and tests); enablers (skills, MCP, an environment the agent can start itself); and verification so agents can check their own work. Your job shifts from doing the work to scoping it, isolating it (he prefers a VM per agent), and watching traces.</p>
   <p>This how-to is a mapping from that talk onto current Cursor features, not a recipe Eric walked through on stage. Starter files are untested against a live repo.</p>
 </section>
+
+<!-- timeline:start -->
+<section id="timeline">
+  <h2>Timeline</h2>
+  <p>The talks and papers behind this guide, oldest to newest.</p>
+  <ol class="timeline">
+    <li>
+      <a class="tl-title" href="https://www.youtube.com/watch?v=rnDm57Py54A">Building your own software factory</a>
+      <p class="tl-who">Eric Zakariasson, Cursor</p>
+      <p class="tl-when">April 2026</p>
+    </li>
+  </ol>
+</section>
+<!-- timeline:end -->
 
 <section id="pipeline">
   <h2>The pipeline, in BPMN</h2>
