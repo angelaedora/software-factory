@@ -1,0 +1,8 @@
+---
+description: Turn repeated corrections into checks instead of more prose
+alwaysApply: true
+---
+- When a human corrects you, fix the mistake, then make it impossible next time at the highest level that works: architecture, then types, then a lint whose message names the fix, then a test. Prose is last.
+- Record the rule and what enforces it in `docs/factory/enforcement-table.md` (this repo keeps the table there, not in AGENTS.md).
+- If the rule is already in the table with nothing enforcing it, it is a repeat: add the check in the same change.
+- For a full pass over past mistakes, a human runs `/factory-correct`.
