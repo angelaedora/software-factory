@@ -28,11 +28,11 @@ These items are marked unverified in the guide:
 <!-- timeline:start -->
 ## Timeline
 
-Latest 5 of 11 sources. The full list is in [TIMELINE.md](TIMELINE.md).
+Latest 5 of 12 sources. The full list is in [TIMELINE.md](TIMELINE.md).
 
-> ● **[The Software Factory: From Bug Report to Production Code](https://www.youtube.com/watch?v=exiwa9QbQXI)**<br>Davis Palmie, Factory<br>October 2026 · [PR #8](https://github.com/angelaedora/software-factory/pull/8)
->
 > ● **[All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)**<br>Lauren Tan, xAI<br>November 2026 · [PR #5](https://github.com/angelaedora/software-factory/pull/5)
+>
+> ● **[Build the Workshop Before the Software Factory](https://www.youtube.com/watch?v=JNexz3Tbiu8)**<br>Armin Ronacher, Earendil<br>November 2026 · [PR #4](https://github.com/angelaedora/software-factory/pull/4)
 >
 > ● **[12 Rules for a Software Factory That Doesn't Ship Slop](https://www.youtube.com/watch?v=-NFMsM2y0Vk)**<br>Dex Horthy, Factory<br>November 2026 · [PR #3](https://github.com/angelaedora/software-factory/pull/3)
 >
