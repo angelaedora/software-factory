@@ -505,22 +505,59 @@ code, kbd, a { overflow-wrap: anywhere; }
   .sparkles { display: none; }
   nav.toc {
     position: sticky;
-    top: 6px;
+    top: 0;
     z-index: 8;
-    background: color-mix(in srgb, var(--bg) 72%, #fff);
+    height: 50px;
+    max-height: 50px;
+    display: flex;
+    align-items: center;
+    background: var(--bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    max-height: none;
     border: 0;
     border-bottom: 1px solid var(--border);
-    margin: 0 -1rem 1.25rem;
-    padding: 0.5rem 1rem 0.7rem;
+    margin: 0 -1rem 1rem;
+    padding: 6px 0 0;
     border-radius: 0;
     box-shadow: 0 6px 16px rgba(176, 21, 50, 0.05);
+    overflow: hidden;
+    font-size: 0.75rem;
   }
-  nav.toc ol { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.28rem; }
-  nav.toc a { padding: 0.2rem 0.55rem 0.2rem 0.22rem; }
-  nav.toc a::before { width: 1.45rem; height: 1.45rem; font-size: 0.65rem; }
+  nav.toc h2 { display: none; }
+  nav.toc ol {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.2rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    padding: 0 2.25rem 0 0.75rem;
+  }
+  nav.toc ol::-webkit-scrollbar { display: none; }
+  nav.toc li { flex: 0 0 auto; }
+  nav.toc a {
+    padding: 0.15rem 0.45rem 0.15rem 0.15rem;
+    gap: 0.28rem;
+    white-space: nowrap;
+  }
+  nav.toc a::before { width: 1.2rem; height: 1.2rem; font-size: 0.58rem; border-width: 1.25px; }
+  nav.toc::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2.25rem;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, var(--bg) 72%);
+  }
+  section { scroll-margin-top: 3.6rem; }
   .doc-list { columns: 1; }
   .meta { grid-template-columns: 1fr; }
   table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -1222,16 +1259,38 @@ agent -p --sandbox enabled -w feat-123 --output-format json "/factory-implement 
   var sections = links.map(function (a) {
     return document.getElementById(a.getAttribute("href").slice(1));
   }).filter(Boolean);
+  function tocOffset() {
+    return window.matchMedia("(max-width: 52rem)").matches ? 64 : 120;
+  }
+  function scrollActivePill(a) {
+    if (!window.matchMedia("(max-width: 52rem)").matches) return;
+    var scroller = a.closest("ol");
+    if (!scroller) return;
+    var aRect = a.getBoundingClientRect();
+    var sRect = scroller.getBoundingClientRect();
+    var pad = 40;
+    if (aRect.left < sRect.left + 8) {
+      scroller.scrollLeft += aRect.left - sRect.left - 12;
+    } else if (aRect.right > sRect.right - pad) {
+      scroller.scrollLeft += aRect.right - (sRect.right - pad);
+    }
+  }
   function updateToc() {
     var current = sections[0];
-    var y = window.scrollY + 120;
+    var y = window.scrollY + tocOffset();
     sections.forEach(function (sec) {
       if (sec.offsetTop <= y) current = sec;
     });
     links.forEach(function (a) {
       var on = current && a.getAttribute("href") === "#" + current.id;
-      if (on) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
+      if (on) {
+        if (a.getAttribute("aria-current") !== "true") {
+          a.setAttribute("aria-current", "true");
+          scrollActivePill(a);
+        }
+      } else {
+        a.removeAttribute("aria-current");
+      }
     });
   }
   window.addEventListener("scroll", updateToc, { passive: true });
