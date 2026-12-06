@@ -1018,9 +1018,9 @@ ol.timeline > li::before {
   <ol class="steps">
     <li><strong>Decide the target and the blast radius.</strong> Aim for level 3 to 4: agents write most of the code, you review PRs and traces. This is not a dark factory. Write down protected zones: crypto and FIPS-boundary code, auth, key handling, CI config, and <code>.cursor/</code>. The talk's rule: humans decide security, auth, databases and payments.</li>
     <li><strong>Make the repo agent-friendly.</strong> Add <code>AGENTS.md</code> at the root (how to build, test, lint and run; where things live; do and don't), plus nested files in sub-areas. Make start, test and lint one-liners with standard names so agents can find them. Keep reference implementations. Add <code>docs/factory/</code> for specs, plans and a short factory README with owners.</li>
-    <li><strong>Make work verifiable.</strong> One command each for unit tests, integration tests, lint and typecheck, documented in <code>AGENTS.md</code>. For UI, a Playwright suite the agent can run. Add a <code>stop</code> hook that blocks “done” until tests pass, with <code>loop_limit</code> so it cannot spin forever. Keep acceptance tests and graders outside the agent's write scope.</li>
+    <li><strong>Make work verifiable.</strong> One command each for unit tests, integration tests, lint and typecheck, documented in <code>AGENTS.md</code>. For UI, a Playwright suite the agent can run. Add a <code>stop</code> hook that blocks “done” until tests pass, with <code>loop_limit</code> so it cannot spin forever. Keep acceptance tests and graders outside the agent's write scope. Held-out tests in <code>evals/holdout/</code> are also hidden from reads (<code>.cursorignore</code> plus <code>guard-holdout.sh</code>).</li>
     <li><strong>Put guardrails in before you scale.</strong> <code>.cursor/hooks.json</code> with <code>failClosed: true</code> for protected-path writes, secret file reads and risky shell commands. CLI permissions in <code>.cursor/cli.json</code> (deny beats allow). <code>.cursorignore</code> for files the agent should never see. Server side: branch protection plus CODEOWNERS on <code>.cursor/**</code>, <code>.github/**</code>, protected code and <code>evals/</code>.</li>
-    <li><strong>Add skills, subagents and context.</strong> Skills in <code>.cursor/skills/</code>, with <code>disable-model-invocation: true</code> so they run when you invoke them. Examples below cover <code>factory-spec</code> and <code>factory-implement</code>. A read-only <code>verifier</code> subagent, plus tests and the <code>stop</code> hook, covers verification. Also add a read-only <code>security-auditor</code> subagent in <code>.cursor/agents/</code>. MCP for Linear, Notion, Datadog or Slack via <code>.cursor/mcp.json</code> or Customize; prefer HTTP MCP for cloud agents so credentials never sit in the VM. Optional feature-flag skill, as in the talk, if you use flags.</li>
+    <li><strong>Add skills, subagents and context.</strong> Skills in <code>.cursor/skills/</code>, with <code>disable-model-invocation: true</code> so they run when you invoke them. The starter pack includes <code>factory-spec</code>, <code>factory-plan</code>, <code>factory-implement</code> and <code>factory-verify</code>, plus the later-talk skills listed under Starter files. Verification uses tests, the <code>stop</code> hook, a read-only <code>verifier</code> subagent and a black-box <code>user-tester</code>. Also add a read-only <code>security-auditor</code> subagent in <code>.cursor/agents/</code>. MCP for Linear, Notion, Datadog or Slack via <code>.cursor/mcp.json</code> or Customize; prefer HTTP MCP for cloud agents so credentials never sit in the VM. Use the feature-flag skill if the repo already has a flag system.</li>
     <li><strong>Choose isolation for parallel agents.</strong> Cheap: worktrees (<code>agent -w &lt;name&gt;</code> or <code>/worktree</code>, setup in <code>.cursor/worktrees.json</code>). The talk's caveat: shared databases, caches and services leak side effects. Strong: Cloud Agents, one VM each, with <code>.cursor/environment.json</code>, Runtime Secrets, and restricted outbound domains. Review changes to <code>environment.json</code> like CI config (the docs say so). Your own hardware: <code>agent worker start</code> (add <code>--computer-use</code> if you want UI checks). Computer use on self-hosted workers at general availability is unverified; it was early access in the talk.</li>
     <li><strong>Run the pipeline by hand, then add review and automations.</strong> Use the stages above in the IDE or CLI for a week or two, then automate one stage at a time. Turn on Bugbot, commit <code>.cursor/BUGBOT.md</code> and optionally <code>.cursor/config/bugbot.yaml</code>. Require the <code>Cursor Bugbot</code> GitHub check in branch protection. Findings default to a <code>neutral</code> conclusion, so requiring the check does not block merges on findings unless fail-on-unresolved is enabled for your organization. Optional: Security Review on sensitive paths; PR Routing &amp; Approval only after an observe period, and never on protected paths. Start automations with low-risk, read-mostly jobs (daily summary, stale flag cleanup, Slack triage) using <code>/automate</code>.</li>
     <li><strong>Close the learning loop, then scale only as review keeps up.</strong> Weekly, have an agent mine transcripts and merged-PR comments for repeated corrections and propose rules or skills (<code>/create-rule</code>, <code>/create-skill</code>). Humans approve those changes in a PR. Track runs that touch no files, loops, CI failures, reverts and review comments per PR. Move from 3 to 5 to 10 agents only while verification and review keep up.</li>
@@ -1052,41 +1052,42 @@ ol.timeline > li::before {
 
 <section id="files">
   <h2>Starter repo layout and files</h2>
-  <p class="note">Starter files are untested: they are examples to copy into a repo and have not been run against a live Cursor workspace. Hooks need <code>jq</code> and should be marked executable. Hooks fail open on crash or timeout unless <code>failClosed</code> is true; set that on every security hook. Exit code 2 denies.</p>
+  <p class="note">Starter files are untested: they are examples to copy into a repo and have not been run against a live Cursor workspace. Hooks need <code>jq</code> and should be marked executable. Hooks fail open on crash or timeout unless <code>failClosed</code> is true; set that on every security hook. Exit code 2 denies. On deny, the read, shell, write and holdout guards call <code>lib/log-hit.sh</code> to append <code>.cursor/logs/guard-hits.jsonl</code> (git-ignored).</p>
+  <h3 id="pack">What's in the starter pack</h3>
+  <p>Copy what you need. Besides the core files quoted below, the pack now includes skills, rules, hooks, checks and loops from the later talks.</p>
+  <ul>
+    <li><strong>Skills.</strong> <code>/factory-spec</code>, <code>/factory-plan</code>, <code>/factory-implement</code>, <code>/factory-verify</code> (uses the <code>verifier</code> and black-box <code>user-tester</code> subagents and pastes results into <code>## Evidence</code>), <code>/factory-promises</code> (one check per product promise), <code>/factory-readiness</code> (eight-pillar audit, no fixes in that run), <code>/factory-correct</code> (turn repeated corrections into checks; vendored from pstack, MIT; rule table in <code>docs/factory/enforcement-table.md</code>), <code>/factory-prune</code>, <code>/factory-skill-improver</code>, <code>/feature-flag</code> (defaults off; do not invent a flag system), <code>/factory-flag-cleanup</code> (human-provided list, one PR per flag), <code>/guardrail-review</code>, and <code>/pr-before-after</code>.</li>
+    <li><strong>Rules and PR checks.</strong> <code>corrections-become-checks.mdc</code>; PR template with Summary, Owner, Before, After and Evidence; <code>pr-diagram-check</code> (Mermaid diagrams on agent PRs) and <code>agent-pr-evidence</code> (Owner and Evidence on <code>agent-written</code> PRs).</li>
+    <li><strong>Hooks.</strong> Shell, read and write guards, plus <code>guard-holdout.sh</code> (blocks reads of <code>evals/holdout/</code> on <code>beforeReadFile</code> and <code>beforeShellExecution</code>), and a <code>stop</code> hook that requires <code>make test</code>.</li>
+    <li><strong>Loops and other docs.</strong> <code>outer-loop.yml</code> for slow checks (<code>make test-deep</code>); weekly capped flag cleanup; a skill-improver loop; inner/outer/meta check-loop notes; an outcome scorecard (not PR counts); worktree setup that copies <code>.env.example</code> never the real <code>.env</code>; held-out evals; a guardrail registry; and pointers to ready-made anti-slop lint rulesets.</li>
+  </ul>
   <details class="file" open><summary>Repo layout</summary>
 <div class="code-block">
   <div class="code-head"><span>docs/factory layout</span><span></span><button type="button" class="copy-btn">Copy</button></div>
   <pre><code>.
 ├── AGENTS.md
 ├── CODEOWNERS                       # (or .github/CODEOWNERS) protect factory + evals
-├── docs/factory/
-│   ├── README.md                    # map of the factory, owners, how to change it
-│   ├── specs/                       # one spec per unit of work (human-approved)
-│   └── plans/                       # saved Plan Mode output
-├── evals/                           # acceptance tests / graders (agent-read-only by policy)
-├── .cursorignore
+├── docs/factory/                    # specs, plans, promises, readiness, loops, registry, scorecard
+├── evals/                           # acceptance tests (agents cannot edit)
+│   └── holdout/                     # hidden from agents
+├── .cursorignore                    # includes evals/holdout/
+├── .github/
+│   ├── pull_request_template.md     # Summary, Owner, Before, After, Evidence
+│   └── workflows/                   # pr-diagram-check, agent-pr-evidence, outer-loop
+├── oxlint.config.example.ts
+├── scripts/factory-scorecard.sh
 └── .cursor/
     ├── hooks.json
-    ├── hooks/
-    │   ├── guard-shell.sh
-    │   ├── guard-read.sh
-    │   ├── guard-write.sh
-    │   └── require-tests.sh
-    ├── rules/
-    │   ├── factory-core.mdc
-    │   └── crypto-boundary.mdc
-    ├── skills/
-    │   ├── factory-spec/SKILL.md
-    │   ├── factory-implement/SKILL.md
-    │   └── factory-verify/SKILL.md
-    ├── agents/
-    │   ├── verifier.md
-    │   └── security-auditor.md
+    ├── hooks/                       # guard-shell, guard-read, guard-write, guard-holdout, require-tests, lib/log-hit.sh
+    ├── rules/                       # factory-core, crypto-boundary, corrections-become-checks, pr-description, pr-provenance
+    ├── skills/                      # see What's in the starter pack above
+    ├── agents/                      # verifier, security-auditor, user-tester
     ├── BUGBOT.md
     ├── config/bugbot.yaml
-    ├── cli.json                     # CLI permissions (project)
-    ├── environment.json             # cloud agent env (optional)
-    └── worktrees.json               # worktree setup
+    ├── cli.json
+    ├── environment.json             # optional
+    ├── worktrees.json
+    └── worktree-setup.sh
 </code></pre>
 </div></details>
 <details class="file" open><summary>AGENTS.md</summary>
@@ -1134,10 +1135,12 @@ alwaysApply: false
   "version": 1,
   "hooks": {
     "beforeShellExecution": [
-      { "command": ".cursor/hooks/guard-shell.sh", "failClosed": true, "timeout": 10 }
+      { "command": ".cursor/hooks/guard-shell.sh", "failClosed": true, "timeout": 10 },
+      { "command": ".cursor/hooks/guard-holdout.sh", "failClosed": true, "timeout": 10 }
     ],
     "beforeReadFile": [
-      { "command": ".cursor/hooks/guard-read.sh", "failClosed": true, "timeout": 10 }
+      { "command": ".cursor/hooks/guard-read.sh", "failClosed": true, "timeout": 10 },
+      { "command": ".cursor/hooks/guard-holdout.sh", "failClosed": true, "timeout": 10 }
     ],
     "preToolUse": [
       { "command": ".cursor/hooks/guard-write.sh", "matcher": "Write", "failClosed": true, "timeout": 10 }

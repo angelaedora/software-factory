@@ -7,7 +7,7 @@ disable-model-invocation: true
 Vendored from pstack by Lauren Tan (poteto): https://github.com/cursor/plugins/tree/main/pstack
 Source file: https://github.com/cursor/plugins/blob/e5136d82418d2db3165ea1050d17577cd618cc05/pstack/skills/correct/SKILL.md (pstack 0.15.51)
 License: MIT, Copyright (c) 2026 Lauren Tan. Full text in LICENSE-pstack.txt next to this file.
-Changes from upstream: frontmatter name `correct` -> `factory-correct` so it cannot clash with an installed pstack, and this comment. Body is unmodified.
+Changes from upstream: frontmatter name `correct` -> `factory-correct` so it cannot clash with an installed pstack; this comment; and the "Keep the rule table" section points at `docs/factory/enforcement-table.md` instead of the agent instruction file, to match this repo's always-apply rule in `.cursor/rules/corrections-become-checks.mdc`. License and the rest of the body are unchanged.
 -->
 
 # Correct
@@ -33,6 +33,6 @@ Then fix the most frequent classes now, one commit each. Prove each new check fa
 
 ## Keep the rule table
 
-Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
+Last, keep a table in `docs/factory/enforcement-table.md` that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
 
 **Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.
