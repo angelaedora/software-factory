@@ -1,0 +1,42 @@
+name: pr-diagram-check
+on:
+  pull_request:
+    types: [opened, edited, synchronize, labeled, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  diagrams:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require Before/After Mermaid diagrams on agent PRs
+        shell: bash
+        run: |
+          set -euo pipefail
+          labels=$(jq -r '[.pull_request.labels[].name] | join(",")' "$GITHUB_EVENT_PATH")
+          head=$(jq -r '.pull_request.head.ref' "$GITHUB_EVENT_PATH")
+          if [[ ",$labels," != *",agent-written,"* && "$head" != factory/* ]]; then
+            echo "Not an agent PR (no agent-written label, branch not factory/*). Skipping."
+            exit 0
+          fi
+          jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH" | tr -d '\r' > body.md
+          # For a heading, pass if the next non-blank, non-comment line opens a mermaid fence
+          # whose block has at least one line after the diagram type, or says "No Before: new" (Before only).
+          check() {
+            awk -v h="$1" -v allow_new="$2" '
+              BEGIN { state=0; ok=0 }
+              state==0 && $0 ~ "^##+[ ]+" h "[ ]*$" { state=1; next }
+              state==1 && /^[ ]*$/ { next }
+              state==1 && /^[ ]*<!--.*-->[ ]*$/ { next }
+              state==1 && allow_new=="1" && /^No Before: new/ { ok=1; exit }
+              state==1 && /^```mermaid/ { state=2; n=0; next }
+              state==1 { exit }
+              state==2 && /^```/ { if (n>=2) ok=1; exit }
+              state==2 && !/^[ ]*$/ { n++ }
+              END { exit ok ? 0 : 1 }
+            ' body.md
+          }
+          fail=0
+          check "Before" 1 || { echo "::error::Missing a filled mermaid diagram (or 'No Before: new') under '## Before'."; fail=1; }
+          check "After" 0 || { echo "::error::Missing a filled mermaid diagram under '## After'."; fail=1; }
+          exit $fail
