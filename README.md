@@ -36,6 +36,8 @@ These items are marked unverified in the guide:
 >
 > ● **[The Software Factory: From Bug Report to Production Code](https://www.youtube.com/watch?v=exiwa9QbQXI)**<br>Davis Palmie, Factory<br>October 2026 · [PR #8](https://github.com/angelaedora/software-factory/pull/8)
 >
+> ● **[All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)**<br>Lauren Tan, xAI<br>November 2026 · [PR #5](https://github.com/angelaedora/software-factory/pull/5)
+>
 > ● **[12 Rules for a Software Factory That Doesn't Ship Slop](https://www.youtube.com/watch?v=-NFMsM2y0Vk)**<br>Dex Horthy, Factory<br>November 2026 · [PR #3](https://github.com/angelaedora/software-factory/pull/3)
 >
 > ● **[Stop Building Software Factories](https://www.youtube.com/watch?v=1S4hx3wgvBE)**<br>Justin McCarthy, Diffusion<br>November 2026 · [PR #1](https://github.com/angelaedora/software-factory/pull/1)
