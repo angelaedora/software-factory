@@ -11,13 +11,27 @@ The guide is published at [https://angelaedora.github.io/software-factory/](http
 - `index.html` — a single, self-contained page with a BPMN-style swimlane diagram. This is the site home page.
 - `guide.md` — the markdown version of the guide.
 - `starter/` — example factory files to copy into a project and adapt. The pack includes:
-  - **Skills:** `/factory-spec`, `/factory-plan`, `/factory-implement`, `/factory-verify`, `/factory-promises`, `/factory-readiness`, `/factory-correct` (vendored from pstack), `/factory-prune`, `/factory-skill-improver`, `/feature-flag`, `/factory-flag-cleanup`, `/guardrail-review`, and `/pr-before-after`.
+  - **Skills:** `/factory-spec`, `/factory-plan`, `/factory-implement`, `/factory-verify`, `/factory-promises`, `/factory-readiness`, `/factory-correct` (fallback if pstack is not installed; use `/correct` when it is), `/factory-prune`, `/factory-skill-improver`, `/feature-flag`, `/factory-flag-cleanup`, `/guardrail-review`, and `/pr-before-after`.
   - **Rules:** core workflow, crypto boundary, corrections-become-checks, and PR description/provenance.
   - **Hooks:** shell, read, write, and holdout guards (deny paths log hits), plus a stop hook that requires `make test`.
   - **Checks and loops:** PR template with Before/After diagrams, Owner, and Evidence; `pr-diagram-check` and `agent-pr-evidence` workflows; an optional `outer-loop` workflow for slow checks; weekly flag cleanup; a skill-improver loop; and an outcome scorecard.
   - **Also:** worktree setup, a product promises register, an agent-readiness checklist, held-out evals, a guardrail registry, and an anti-slop lint pointer.
 
 Copy what you need; the starter is an example, not a drop-in factory.
+
+## Recommended companion: pstack
+
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan, MIT) is the recommended companion plugin. Factory skills stay the repo workflow; pstack supplies the engineering method. Mapping: [`starter/docs/factory/pstack.md`](starter/docs/factory/pstack.md).
+
+In a Cursor chat, the install command from pstack's README and setup guide is:
+
+```text
+/add-plugin pstack
+```
+
+Sources: [pstack README](https://github.com/cursor/plugins/blob/main/pstack/README.md), [setup guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md). This repo did not run that command. Then `/setup-pstack` once, and `/poteto-mode` when the work needs rigor. In a real project, accept the `/create-verification-skill` offer (`/factory-verify` is the default gate, not a `verify-*` harness, so the offer is expected). Use `/maintain-verification-skill` to keep the feature map current; it can sit in the weekly maintenance loop.
+
+If `/add-plugin` is not available, use the factory skills only. `/factory-correct` is the fallback for the corrections loop. When pstack is installed, use `/correct` and keep the rule table in `docs/factory/enforcement-table.md`; do not also run `/factory-correct`.
 
 ## Untested and unverified
 

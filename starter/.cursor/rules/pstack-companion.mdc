@@ -1,0 +1,7 @@
+---
+description: Use pstack skills by name when the plugin is installed; otherwise stay on factory skills
+alwaysApply: true
+---
+- pstack is the recommended companion plugin. The mapping is in `docs/factory/pstack.md`.
+- If pstack is installed, use the mapped pstack skills by name (for example `/poteto-mode`, `/tdd`, `/correct`, `/interrogate`). For repeated corrections, use `/correct`, not `/factory-correct`. Still keep the rule table in `docs/factory/enforcement-table.md`.
+- If pstack is not installed, follow the factory skills only. Use `/factory-correct` as the fallback for the corrections loop. Do not invent or invoke pstack skill names you do not have.

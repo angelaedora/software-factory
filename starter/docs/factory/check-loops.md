@@ -6,7 +6,7 @@ Source idea: Dru Knox, "Harness Engineering: How to Build a Software Factory" (A
 |---|---|---|---|
 | Inner | Every agent turn, seconds | lint, type check, fast unit tests | `stop` hook `require-tests.sh` runs `make test` (`loop_limit: 3`) |
 | Outer | Once per PR, minutes to hours | mutation testing, slow integration/e2e, agent QA of the running app | `.github/workflows/outer-loop.yml` runs `make test-deep` |
-| Meta | Weekly | read failures and reverts, add or tune checks | `/factory-correct` or `/factory-skill-improver` if installed; otherwise by hand |
+| Meta | Weekly | read failures and reverts, add or tune checks | `/correct` if pstack is installed, otherwise `/factory-correct`; or `/factory-skill-improver`. Otherwise by hand |
 
 ## Suggested Makefile targets
 The starter has no Makefile, so this PR doesn't add one. In your project:
