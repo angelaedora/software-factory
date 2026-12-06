@@ -1,0 +1,21 @@
+name: agent-pr-evidence
+on:
+  pull_request:
+    types: [opened, edited, synchronize, labeled, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  evidence:
+    if: contains(github.event.pull_request.labels.*.name, 'agent-written')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require Evidence and Owner on agent-written PRs
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH" | tr -d '\r' > body.md
+          fail=0
+          grep -Eq '^##+[[:space:]]+Evidence[[:space:]]*$' body.md || { echo "::error::Add an '## Evidence' section (see docs/factory/pr-sections/evidence.md)."; fail=1; }
+          grep -Eq '^Owner:[[:space:]]*@[A-Za-z0-9-]+' body.md || { echo "::error::Add an 'Owner: @handle' line naming the human who owns this change."; fail=1; }
+          exit $fail
