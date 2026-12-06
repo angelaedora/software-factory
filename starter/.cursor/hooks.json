@@ -2,10 +2,12 @@
   "version": 1,
   "hooks": {
     "beforeShellExecution": [
-      { "command": ".cursor/hooks/guard-shell.sh", "failClosed": true, "timeout": 10 }
+      { "command": ".cursor/hooks/guard-shell.sh", "failClosed": true, "timeout": 10 },
+      { "command": ".cursor/hooks/guard-holdout.sh", "failClosed": true, "timeout": 10 }
     ],
     "beforeReadFile": [
-      { "command": ".cursor/hooks/guard-read.sh", "failClosed": true, "timeout": 10 }
+      { "command": ".cursor/hooks/guard-read.sh", "failClosed": true, "timeout": 10 },
+      { "command": ".cursor/hooks/guard-holdout.sh", "failClosed": true, "timeout": 10 }
     ],
     "preToolUse": [
       { "command": ".cursor/hooks/guard-write.sh", "matcher": "Write", "failClosed": true, "timeout": 10 }
