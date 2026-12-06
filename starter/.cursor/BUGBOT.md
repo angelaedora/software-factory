@@ -1,3 +1,3 @@
-- Flag any change under crypto/, fips/, auth/ unless the PR description says "HUMAN-REVIEWED".
+- Flag any change under crypto/, auth/ unless the PR description says "HUMAN-REVIEWED".
 - Flag edits to evals/, .cursor/, .github/ made in the same PR as feature code.
 - Flag disabled/weakened tests or removed assertions.

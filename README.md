@@ -12,7 +12,7 @@ The guide is published at [https://angelaedora.github.io/software-factory/](http
 - `guide.md` — the markdown version of the guide.
 - `starter/` — example factory files to copy into a project and adapt. The pack includes:
   - **Skills:** `/factory-spec`, `/factory-plan`, `/factory-implement`, `/factory-verify`, `/factory-promises`, `/factory-readiness`, `/factory-correct` (fallback if pstack is not installed; use `/correct` when it is), `/factory-prune`, `/factory-skill-improver`, `/feature-flag`, `/factory-flag-cleanup`, `/guardrail-review`, and `/pr-before-after`.
-  - **Rules:** core workflow, crypto/FIPS boundary, corrections-become-checks, and PR description/provenance.
+  - **Rules:** core workflow, crypto boundary, corrections-become-checks, and PR description/provenance.
   - **Hooks:** shell, read, write, and holdout guards (deny paths log hits), plus a stop hook that requires `make test`.
   - **Checks and loops:** PR template with Before/After diagrams, Owner, and Evidence; `pr-diagram-check` and `agent-pr-evidence` workflows; an optional `outer-loop` workflow for slow checks; weekly flag cleanup; a skill-improver loop; and an outcome scorecard.
   - **Also:** worktree setup, a product promises register, an agent-readiness checklist, held-out evals, a guardrail registry, and an anti-slop lint pointer.

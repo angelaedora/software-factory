@@ -13,6 +13,6 @@ The table `/correct` (or `/factory-correct` when pstack is not installed) asks f
 | One task = one branch = one PR; keep PRs small (`AGENTS.md`) | prose only | - |
 | Prefer existing patterns in `src/example/` (`AGENTS.md`) | prose only | - |
 | Feature flag new behavior when the repo has flags (`factory-core.mdc`) | prose only | - |
-| In crypto/FIPS code agents only describe patches; humans write every line (`crypto-boundary.mdc`) | `guard-write.sh` blocks writes under `crypto/`; `fips/` and `*openssl*` files are prose only | - |
+| In crypto code agents only describe patches; humans write every line (`crypto-boundary.mdc`) | `guard-write.sh` blocks writes under `crypto/`; `*openssl*` files are prose only | - |
 
 "not yet recorded": the check exists but no real past mistake is logged against it. `/correct` or `/factory-correct` asks you to prove each check fails on one.

@@ -99,7 +99,7 @@ Principle from the talk: build the factory in layers and let rules emerge from a
 
 ### Step 0 - Decide your target level and blast radius
 - Start at "level 3-4": agents write most code, you review PRs and watch traces. Not a dark factory.
-- Write down the protected zones (for you: crypto/FIPS-boundary code, auth, key handling, CI config, `.cursor/`).
+- Write down the protected zones (for you: crypto code, auth, key handling, CI config, `.cursor/`).
   The talk's rule: humans decide security/auth/db/payments. Everything below enforces that.
 
 ### Step 1 - Make the repo agent-friendly (primitives)
@@ -217,8 +217,8 @@ alwaysApply: true
 ### .cursor/rules/crypto-boundary.mdc
 ```md
 ---
-description: Rules for code in the crypto/FIPS boundary
-globs: crypto/**, fips/**, **/*openssl*
+description: Rules for code in the crypto boundary
+globs: crypto/**, **/*openssl*
 alwaysApply: false
 ---
 - Agents may propose changes as a patch description only; humans write or review every line here.
@@ -351,7 +351,7 @@ Report findings by severity. Do not edit files.
 
 ### .cursor/BUGBOT.md
 ```md
-- Flag any change under crypto/, fips/, auth/ unless the PR description says "HUMAN-REVIEWED".
+- Flag any change under crypto/, auth/ unless the PR description says "HUMAN-REVIEWED".
 - Flag edits to evals/, .cursor/, .github/ made in the same PR as feature code.
 - Flag disabled/weakened tests or removed assertions.
 ```
@@ -481,6 +481,5 @@ Mapping to Google "Harnesses That Improve Themselves" lessons you read earlier: 
 - Hooks are client-side; a malicious/compromised workspace or a user with edit rights can change them. Back them with server-side controls.
 - Bugbot findings default to `neutral` checks (don't block merges by default).
 - UNVERIFIED items: `.cursor/commands/`, marketplace "continual learning" plugin name/behavior, Write tool `tool_input` shape for hooks, skill slash-invocation inside `agent -p`, Cursor Computer Use on self-hosted at GA, exact cost per run.
-- Not covered by the talk: FIPS/regulated-environment specifics. For FIPS work keep the crypto boundary human-written and use agents for tests/docs/harness around it.
 
 Sources (docs, fetched 2026-11-28): /docs/context/rules, /docs/hooks, /docs/skills, /docs/subagents, /docs/cli/headless, /docs/cli/reference/parameters, /docs/cli/reference/permissions, /docs/configuration/worktrees, /docs/cloud-agent (+ /setup, /capabilities, /security-network, /automations, /self-hosted), /docs/bugbot, /docs/integrations/linear, /docs/mcp, /docs/agent/security, /docs/agent/planning.
