@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fff3f6">
   <meta name="description" content="How to set up a software factory in Cursor, based on Eric Zakariasson's talk, with a BPMN pipeline and starter files.">
   <title>Software Factory in Cursor</title>
   <style>
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #fff3f6;
   --bg-elev: #fffafc;
   --bg-frost: rgba(255, 250, 252, 0.82);
@@ -41,69 +43,6 @@
   --radius: 1.15rem;
   --radius-pill: 999px;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a1020;
-    --bg-elev: #161e32;
-    --bg-frost: rgba(16, 24, 44, 0.78);
-    --bg-glow-pink: rgba(180, 40, 90, 0.28);
-    --bg-glow-cyan: rgba(40, 170, 210, 0.22);
-    --bg-glow-lav: rgba(120, 80, 180, 0.18);
-    --text: #f6eaf0;
-    --muted: #d2b6c4;
-    --border: #3d5d78;
-    --accent: #ff9bb0;
-    --accent-soft: #2a1d32;
-    --cyan: #7ee7f5;
-    --cyan-bright: #5ad4f0;
-    --sakura: #ff9fbc;
-    --lavender: #cbb6ee;
-    --crimson: #ff5a78;
-    --warn-bg: #2c2410;
-    --warn-border: #6a5420;
-    --warn-fg: #f3cc74;
-    --ok: #86e0ac;
-    --danger: #ff8fa8;
-    --code-bg: #101828;
-    --lane-a: #2a1a28;
-    --lane-b: #142432;
-    --shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
-    --glow: 0 0 0 1px rgba(90, 212, 240, 0.4), 0 0 22px rgba(255, 90, 120, 0.22);
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0a1020;
-  --bg-elev: #161e32;
-  --bg-frost: rgba(16, 24, 44, 0.78);
-  --bg-glow-pink: rgba(180, 40, 90, 0.28);
-  --bg-glow-cyan: rgba(40, 170, 210, 0.22);
-  --bg-glow-lav: rgba(120, 80, 180, 0.18);
-  --text: #f6eaf0;
-  --muted: #d2b6c4;
-  --border: #3d5d78;
-  --accent: #ff9bb0;
-  --accent-soft: #2a1d32;
-  --cyan: #7ee7f5;
-  --cyan-bright: #5ad4f0;
-  --sakura: #ff9fbc;
-  --lavender: #cbb6ee;
-  --crimson: #ff5a78;
-  --warn-bg: #2c2410;
-  --warn-border: #6a5420;
-  --warn-fg: #f3cc74;
-  --ok: #86e0ac;
-  --danger: #ff8fa8;
-  --code-bg: #101828;
-  --lane-a: #2a1a28;
-  --lane-b: #142432;
-  --shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
-  --glow: 0 0 0 1px rgba(90, 212, 240, 0.4), 0 0 22px rgba(255, 90, 120, 0.22);
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -560,28 +499,35 @@ details.file[open] > summary::before { content: "▾ "; }
 details.file .code-block { margin: 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none; }
 .note { color: var(--muted); font-size: 0.92rem; }
 .doc-list { columns: 2; gap: 1.25rem; padding-left: 1.2rem; margin: 0 0 1rem; }
+code, kbd, a { overflow-wrap: anywhere; }
 @media (max-width: 52rem) {
   .layout { display: block; padding: 1rem 1rem 3rem; }
+  .sparkles { display: none; }
   nav.toc {
     position: sticky;
     top: 6px;
     z-index: 8;
-    background: var(--bg-frost);
+    background: color-mix(in srgb, var(--bg) 72%, #fff);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     max-height: none;
+    border: 0;
     border-bottom: 1px solid var(--border);
     margin: 0 -1rem 1.25rem;
-    padding: 0.5rem 0.75rem 0.7rem;
+    padding: 0.5rem 1rem 0.7rem;
     border-radius: 0;
-    box-shadow: var(--shadow);
+    box-shadow: 0 6px 16px rgba(176, 21, 50, 0.05);
   }
   nav.toc ol { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.28rem; }
   nav.toc a { padding: 0.2rem 0.55rem 0.2rem 0.22rem; }
   nav.toc a::before { width: 1.45rem; height: 1.45rem; font-size: 0.65rem; }
   .doc-list { columns: 1; }
   .meta { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .site-header h1 { font-size: 1.35rem; }
 }
 @media print {
-  :root, :root[data-theme="dark"] {
+  :root {
     color-scheme: light;
     --bg: #fff;
     --bg-elev: #fff;
@@ -682,9 +628,6 @@ details.file .code-block { margin: 0; border: 0; border-top: 1px solid var(--bor
       <p class="hero-kicker" aria-hidden="true">Link Start!</p>
       <h1>Software Factory in Cursor</h1>
       <p class="lede">A practical setup guide mapped from Eric Zakariasson's workshop, with a BPMN pipeline, starter files, and the guardrails that keep humans in charge of important decisions.</p>
-    </div>
-    <div class="toolbar">
-      <button type="button" id="theme-toggle" aria-pressed="false">Theme: system</button>
     </div>
     </div>
   </header>
@@ -1249,38 +1192,6 @@ agent -p --sandbox enabled -w feat-123 --output-format json "/factory-implement 
   </div>
   <script>
 (function () {
-  var root = document.documentElement;
-  var btn = document.getElementById("theme-toggle");
-  var key = "sf-theme";
-  function label(mode) {
-    if (mode === "light") return "Theme: light";
-    if (mode === "dark") return "Theme: dark";
-    return "Theme: system";
-  }
-  function apply(mode) {
-    if (mode === "light" || mode === "dark") {
-      root.setAttribute("data-theme", mode);
-      btn.setAttribute("aria-pressed", "true");
-    } else {
-      root.removeAttribute("data-theme");
-      btn.setAttribute("aria-pressed", "false");
-      mode = "system";
-    }
-    btn.textContent = label(mode);
-  }
-  var saved = null;
-  try { saved = localStorage.getItem(key); } catch (e) {}
-  apply(saved);
-  btn.addEventListener("click", function () {
-    var cur = root.getAttribute("data-theme") || "system";
-    var next = cur === "system" ? "light" : cur === "light" ? "dark" : "system";
-    apply(next);
-    try {
-      if (next === "system") localStorage.removeItem(key);
-      else localStorage.setItem(key, next);
-    } catch (e) {}
-  });
-
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var block = btn.closest(".code-block");
